@@ -1,4 +1,4 @@
-"""Train a GRU with dropout, Adam weight decay, and cosine learning-rate decay.
+"""Train a causal sequence model with AdamW and cosine learning-rate decay.
 
 Run from the starterpack root: python -m models.train --help
 Cosine annealing runs over --epochs; --patience controls early stopping only.
@@ -26,7 +26,9 @@ from tqdm import tqdm
 
 from explore_features import positive_int
 from models.gru import GRURegressor
+from models.gru_ewma import GRUEWMARegressor
 from models.loss import clipped_mse, raw_mse, smooth_l1, weighted_clipped_mse
+from models.tcn import TCNRegressor
 from utils import (
     FEATURE_COLUMNS,
     TARGET_COLUMNS,
@@ -40,6 +42,12 @@ LOSS_FUNCTIONS = {
     "clipped_mse": clipped_mse,
     "weighted_clipped_mse": weighted_clipped_mse,
     "smooth_l1": smooth_l1,
+}
+
+MODELS = {
+    "gru": GRURegressor,
+    "gru_ewma": GRUEWMARegressor,
+    "tcn": TCNRegressor,
 }
 
 
@@ -272,7 +280,18 @@ def fit(args):
         )
         args.output.mkdir(parents=True, exist_ok=True)
         (args.output / "config.json").write_text(json.dumps(config, indent=2) + "\n")
-        model = GRURegressor(args.hidden_size, args.layers, args.dropout).to(device)
+        if args.model == "tcn":
+            model_kwargs = dict(
+                channels=args.tcn_channels,
+                num_blocks=args.tcn_blocks,
+                kernel_size=args.tcn_kernel_size,
+                dropout=args.dropout,
+            )
+        else:
+            model_kwargs = dict(hidden_size=args.hidden_size, dropout=args.dropout)
+            if args.model == "gru":
+                model_kwargs["num_layers"] = args.layers
+        model = MODELS[args.model](**model_kwargs).to(device)
         optimizer = torch.optim.AdamW(
             model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay
         )
@@ -373,13 +392,33 @@ def main():
     )
     parser.add_argument("--hidden-size", type=positive_int, default=128)
     parser.add_argument(
-        "--layers", type=positive_int, default=2, help="GRU layers (default: 2)"
+        "--model",
+        choices=MODELS,
+        default="gru",
+        help="model architecture: standard GRU (default), GRU with six EWMA deviations, or TCN",
+    )
+    parser.add_argument(
+        "--layers",
+        type=positive_int,
+        help="GRU layers (default: 2 for gru; 1 for gru_ewma)",
     )
     parser.add_argument(
         "--dropout",
         type=float,
         default=0.1,
-        help="dropout before the prediction head (default: 0.1)",
+        help="model dropout probability (default: 0.1)",
+    )
+    parser.add_argument(
+        "--tcn-channels", type=positive_int, default=64,
+        help="TCN hidden channels (default: 64)",
+    )
+    parser.add_argument(
+        "--tcn-blocks", type=positive_int, default=4,
+        help="TCN residual blocks with exponentially increasing dilation (default: 4)",
+    )
+    parser.add_argument(
+        "--tcn-kernel-size", type=positive_int, default=3,
+        help="TCN convolution kernel size (default: 3)",
     )
     parser.add_argument(
         "--batch-size",
@@ -432,6 +471,10 @@ def main():
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--no-progress", action="store_true")
     args = parser.parse_args()
+    if args.layers is None:
+        args.layers = 1 if args.model == "gru_ewma" else 2
+    if args.tcn_kernel_size < 2:
+        parser.error("--tcn-kernel-size must be at least 2")
     if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
         parser.error("--learning-rate must be finite and positive")
     if not math.isfinite(args.min_delta) or args.min_delta < 0:
