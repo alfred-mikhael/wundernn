@@ -1,0 +1,452 @@
+{
+  "data": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/datasets/train.parquet",
+  "seed": 42,
+  "sequences": [
+    {
+      "row_group": 464,
+      "seq_ix": 101260699,
+      "rows": 20000
+    },
+    {
+      "row_group": 675,
+      "seq_ix": 146689610,
+      "rows": 20000
+    },
+    {
+      "row_group": 719,
+      "seq_ix": 156583272,
+      "rows": 20000
+    },
+    {
+      "row_group": 906,
+      "seq_ix": 189333543,
+      "rows": 20000
+    },
+    {
+      "row_group": 941,
+      "seq_ix": 196030370,
+      "rows": 20000
+    },
+    {
+      "row_group": 974,
+      "seq_ix": 203434860,
+      "rows": 20000
+    },
+    {
+      "row_group": 993,
+      "seq_ix": 209339311,
+      "rows": 20000
+    },
+    {
+      "row_group": 1353,
+      "seq_ix": 283837133,
+      "rows": 20000
+    },
+    {
+      "row_group": 1635,
+      "seq_ix": 341837708,
+      "rows": 20000
+    },
+    {
+      "row_group": 1748,
+      "seq_ix": 364213443,
+      "rows": 20000
+    },
+    {
+      "row_group": 1928,
+      "seq_ix": 404589979,
+      "rows": 20000
+    },
+    {
+      "row_group": 2062,
+      "seq_ix": 432348709,
+      "rows": 20000
+    },
+    {
+      "row_group": 2125,
+      "seq_ix": 444174185,
+      "rows": 20000
+    },
+    {
+      "row_group": 2403,
+      "seq_ix": 499300779,
+      "rows": 20000
+    },
+    {
+      "row_group": 2928,
+      "seq_ix": 601562078,
+      "rows": 20000
+    },
+    {
+      "row_group": 3753,
+      "seq_ix": 766491205,
+      "rows": 20000
+    },
+    {
+      "row_group": 3855,
+      "seq_ix": 787590442,
+      "rows": 20000
+    },
+    {
+      "row_group": 3888,
+      "seq_ix": 795653476,
+      "rows": 20000
+    },
+    {
+      "row_group": 3917,
+      "seq_ix": 800544116,
+      "rows": 20000
+    },
+    {
+      "row_group": 4253,
+      "seq_ix": 872650220,
+      "rows": 20000
+    },
+    {
+      "row_group": 4567,
+      "seq_ix": 932651494,
+      "rows": 20000
+    },
+    {
+      "row_group": 4628,
+      "seq_ix": 943236089,
+      "rows": 20000
+    },
+    {
+      "row_group": 4688,
+      "seq_ix": 956123811,
+      "rows": 20000
+    },
+    {
+      "row_group": 4719,
+      "seq_ix": 963686572,
+      "rows": 20000
+    },
+    {
+      "row_group": 4757,
+      "seq_ix": 971312012,
+      "rows": 20000
+    },
+    {
+      "row_group": 4763,
+      "seq_ix": 973634599,
+      "rows": 20000
+    },
+    {
+      "row_group": 4945,
+      "seq_ix": 1015267374,
+      "rows": 20000
+    },
+    {
+      "row_group": 5275,
+      "seq_ix": 1083399911,
+      "rows": 20000
+    },
+    {
+      "row_group": 5285,
+      "seq_ix": 1085360462,
+      "rows": 20000
+    },
+    {
+      "row_group": 5419,
+      "seq_ix": 1111590839,
+      "rows": 20000
+    },
+    {
+      "row_group": 5556,
+      "seq_ix": 1141999271,
+      "rows": 20000
+    },
+    {
+      "row_group": 5766,
+      "seq_ix": 1186232439,
+      "rows": 20000
+    },
+    {
+      "row_group": 5793,
+      "seq_ix": 1195511522,
+      "rows": 20000
+    },
+    {
+      "row_group": 5865,
+      "seq_ix": 1211885546,
+      "rows": 20000
+    },
+    {
+      "row_group": 6684,
+      "seq_ix": 1372335586,
+      "rows": 20000
+    },
+    {
+      "row_group": 6805,
+      "seq_ix": 1392818072,
+      "rows": 20000
+    },
+    {
+      "row_group": 6903,
+      "seq_ix": 1413983153,
+      "rows": 20000
+    },
+    {
+      "row_group": 7180,
+      "seq_ix": 1470280790,
+      "rows": 20000
+    },
+    {
+      "row_group": 7242,
+      "seq_ix": 1484983090,
+      "rows": 20000
+    },
+    {
+      "row_group": 7357,
+      "seq_ix": 1508080509,
+      "rows": 20000
+    },
+    {
+      "row_group": 7415,
+      "seq_ix": 1521433214,
+      "rows": 20000
+    },
+    {
+      "row_group": 7575,
+      "seq_ix": 1550026432,
+      "rows": 20000
+    },
+    {
+      "row_group": 7766,
+      "seq_ix": 1590210515,
+      "rows": 20000
+    },
+    {
+      "row_group": 7881,
+      "seq_ix": 1611084667,
+      "rows": 20000
+    },
+    {
+      "row_group": 7898,
+      "seq_ix": 1614947771,
+      "rows": 20000
+    },
+    {
+      "row_group": 8024,
+      "seq_ix": 1637561013,
+      "rows": 20000
+    },
+    {
+      "row_group": 8035,
+      "seq_ix": 1639537137,
+      "rows": 20000
+    },
+    {
+      "row_group": 8050,
+      "seq_ix": 1642697636,
+      "rows": 20000
+    },
+    {
+      "row_group": 8161,
+      "seq_ix": 1666909887,
+      "rows": 20000
+    },
+    {
+      "row_group": 8245,
+      "seq_ix": 1684477434,
+      "rows": 20000
+    },
+    {
+      "row_group": 8259,
+      "seq_ix": 1687389682,
+      "rows": 20000
+    },
+    {
+      "row_group": 8300,
+      "seq_ix": 1695184718,
+      "rows": 20000
+    },
+    {
+      "row_group": 8697,
+      "seq_ix": 1778093392,
+      "rows": 20000
+    },
+    {
+      "row_group": 8757,
+      "seq_ix": 1791466490,
+      "rows": 20000
+    },
+    {
+      "row_group": 8869,
+      "seq_ix": 1814924748,
+      "rows": 20000
+    },
+    {
+      "row_group": 9057,
+      "seq_ix": 1852169775,
+      "rows": 20000
+    },
+    {
+      "row_group": 9080,
+      "seq_ix": 1855741707,
+      "rows": 20000
+    },
+    {
+      "row_group": 9392,
+      "seq_ix": 1916517906,
+      "rows": 20000
+    },
+    {
+      "row_group": 9459,
+      "seq_ix": 1927108716,
+      "rows": 20000
+    },
+    {
+      "row_group": 9782,
+      "seq_ix": 1987755512,
+      "rows": 20000
+    },
+    {
+      "row_group": 9793,
+      "seq_ix": 1988889974,
+      "rows": 20000
+    },
+    {
+      "row_group": 10262,
+      "seq_ix": 2084643918,
+      "rows": 20000
+    },
+    {
+      "row_group": 10278,
+      "seq_ix": 2088136751,
+      "rows": 20000
+    },
+    {
+      "row_group": 10297,
+      "seq_ix": 2090489931,
+      "rows": 20000
+    }
+  ],
+  "features": [
+    "i0_p0",
+    "i0_p1",
+    "i0_p2",
+    "i0_p3",
+    "i0_p4",
+    "i0_p5",
+    "i0_p6",
+    "i0_p7",
+    "i0_p8",
+    "i0_p9",
+    "i0_p10",
+    "i0_p11",
+    "i0_p12",
+    "i0_p13",
+    "i0_p14",
+    "i0_p15",
+    "i0_p16",
+    "i0_p17",
+    "i0_p18",
+    "i0_p19",
+    "i0_p20",
+    "i0_p21",
+    "i0_v0",
+    "i0_v1",
+    "i0_v2",
+    "i0_v3",
+    "i0_v4",
+    "i0_v5",
+    "i0_v6",
+    "i0_v7",
+    "i0_v8",
+    "i0_v9",
+    "i0_v10",
+    "i0_v11",
+    "i0_v12",
+    "i0_v13",
+    "i0_v14",
+    "i0_v15",
+    "i0_v16",
+    "i0_v17",
+    "i0_v18",
+    "i0_v19",
+    "i0_v20",
+    "i0_v21",
+    "i0_dp0",
+    "i0_dp1",
+    "i0_dp2",
+    "i0_dp3",
+    "i0_dv0",
+    "i0_dv1",
+    "i0_dv2",
+    "i0_dv3",
+    "i1_p0",
+    "i1_p1",
+    "i1_p2",
+    "i1_p3",
+    "i1_p4",
+    "i1_p5",
+    "i1_p6",
+    "i1_p7",
+    "i1_p8",
+    "i1_p9",
+    "i1_p10",
+    "i1_p11",
+    "i1_p12",
+    "i1_p13",
+    "i1_p14",
+    "i1_p15",
+    "i1_p16",
+    "i1_p17",
+    "i1_p18",
+    "i1_p19",
+    "i1_p20",
+    "i1_p21",
+    "i1_v0",
+    "i1_v1",
+    "i1_v2",
+    "i1_v3",
+    "i1_v4",
+    "i1_v5",
+    "i1_v6",
+    "i1_v7",
+    "i1_v8",
+    "i1_v9",
+    "i1_v10",
+    "i1_v11",
+    "i1_v12",
+    "i1_v13",
+    "i1_v14",
+    "i1_v15",
+    "i1_v16",
+    "i1_v17",
+    "i1_v18",
+    "i1_v19",
+    "i1_v20",
+    "i1_v21",
+    "i1_dp0",
+    "i1_dp1",
+    "i1_dp2",
+    "i1_dp3",
+    "i1_dv0",
+    "i1_dv1",
+    "i1_dv2",
+    "i1_dv3",
+    "a0",
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7"
+  ],
+  "span": 32,
+  "alpha": 0.06060606060606061,
+  "adjust": false,
+  "initialization": "EWMA_0 = x_0; reset at every sequence boundary",
+  "recurrence": "EWMA_t = (1-alpha)*EWMA_(t-1) + alpha*x_t",
+  "deviation": "x_t - EWMA_t (signed; current row included in EWMA)",
+  "includes_warmup": true,
+  "row_selection": "all rows, including unchanged rows",
+  "correlation": "Pearson of signed EWMA deviations within each sequence",
+  "aggregation": "arithmetic mean across sequences, excluding undefined entries per pair",
+  "undefined": "zero variance in either deviation; stored as NaN",
+  "total_rows": 1280000
+}
