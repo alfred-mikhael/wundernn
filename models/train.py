@@ -9,6 +9,8 @@ import csv
 import json
 import math
 import random
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 
 import matplotlib
@@ -21,7 +23,16 @@ from tqdm import tqdm
 
 from explore_features import positive_int
 from models.gru import GRURegressor
+from models.loss import clipped_mse, raw_mse, smooth_l1, weighted_clipped_mse
 from utils import FEATURE_COLUMNS, TARGET_COLUMNS, SEQUENCE_LENGTH, GlobalAccumulator, validate_sequence
+
+
+LOSS_FUNCTIONS = {
+    "raw_mse": raw_mse,
+    "clipped_mse": clipped_mse,
+    "weighted_clipped_mse": weighted_clipped_mse,
+    "smooth_l1": smooth_l1,
+}
 
 
 def select_groups(parquet, count, rng):
@@ -33,78 +44,122 @@ def select_groups(parquet, count, rng):
     return np.sort(rng.choice(total, count or total, replace=False)).tolist()
 
 
-def load_batch(parquet, groups, validation):
+def load_batch(parquet, groups, validation, buffers=None):
     columns = ["seq_ix", "step_in_seq", "need_prediction", *FEATURE_COLUMNS, *TARGET_COLUMNS]
     if validation:
         columns.append("is_scored")
-    features, targets, masks = [], [], []
-    for group in groups:
+    if not len(groups):
+        raise ValueError("Cannot load an empty batch")
+    if buffers is None:
+        shape = (len(groups), SEQUENCE_LENGTH)
+        buffers = (
+            np.empty((*shape, len(FEATURE_COLUMNS)), dtype=np.float32),
+            np.empty((*shape, len(TARGET_COLUMNS)), dtype=np.float32),
+            np.empty(shape, dtype=bool),
+        )
+    features, targets, masks = (array[:len(groups)] for array in buffers)
+    for index, group in enumerate(groups):
         table = parquet.read_row_group(int(group), columns=columns)
         _, need = validate_sequence(table)
-        x = np.column_stack([table[c].to_numpy() for c in FEATURE_COLUMNS]).astype(np.float32)
-        y = np.column_stack([table[c].to_numpy() for c in TARGET_COLUMNS]).astype(np.float32)
+        x, y = features[index], targets[index]
+        for column, name in enumerate(FEATURE_COLUMNS):
+            x[:, column] = table[name].to_numpy()
+        for column, name in enumerate(TARGET_COLUMNS):
+            y[:, column] = table[name].to_numpy()
         if not np.isfinite(x).all() or not np.isfinite(y).all():
             raise ValueError(f"Nonfinite data in row group {group}")
-        mask = need & table["is_scored"].to_numpy().astype(bool) if validation else need
-        features.append(x)
-        targets.append(y)
-        masks.append(mask)
-    return np.stack(features), np.stack(targets), np.stack(masks)
+        masks[index] = need & table["is_scored"].to_numpy().astype(bool) if validation else need
+    return features, targets, masks
+
+
+def prefetch_batches(parquet, groups, batch_size, validation):
+    """Alternate two buffers; a yielded batch is valid until the next iteration."""
+    if not len(groups):
+        return
+    buffers = [None, None]
+    with ThreadPoolExecutor(max_workers=1) as loader:
+        future = loader.submit(load_batch, parquet, groups[:batch_size], validation)
+        slot = 0
+        for offset in range(0, len(groups), batch_size):
+            batch = future.result()
+            buffers[slot] = batch
+            next_offset = offset + batch_size
+            if next_offset < len(groups):
+                future = loader.submit(
+                    load_batch, parquet, groups[next_offset:next_offset + batch_size],
+                    validation, buffers[1 - slot],
+                )
+            yield batch
+            slot = 1 - slot
 
 
 def run_epoch(model, parquet, groups, *, batch_size, chunk_size, device,
-              optimizer=None, progress=True):
+              optimizer=None, progress=True, loss_fn=raw_mse):
     """Carry hidden state across chunks, detach for training, reset per batch.
 
-    Training MSE uses all non-warm-up rows. Validation MSE and global WP use
+    Training loss and raw MSE use all non-warm-up rows. Validation MSE and global WP use
     need_prediction AND is_scored. Every input row still updates hidden state.
+    The selected loss only affects training; reported MSE always uses raw targets.
     """
     training = optimizer is not None
     model.train(training)
     accumulator = None if training else GlobalAccumulator()
-    squared_error, elements = 0.0, 0
+    squared_error, total_loss, elements = 0.0, 0.0, 0
     steps = math.ceil(len(groups) / batch_size) * math.ceil(SEQUENCE_LENGTH / chunk_size)
     with tqdm(total=steps, desc="Train" if training else "Validate", unit="chunk",
-              disable=not progress) as bar, torch.set_grad_enabled(training):
-        for offset in range(0, len(groups), batch_size):
-            x, y, mask = load_batch(parquet, groups[offset:offset + batch_size], not training)
+              disable=not progress) as bar, torch.set_grad_enabled(training), closing(
+                  prefetch_batches(parquet, groups, batch_size, not training)) as batches:
+        for x, y, mask in batches:
             hidden = None
             predictions = np.empty_like(y) if not training else None
+            batch_totals = torch.zeros(2, dtype=torch.float64, device=device)
             for start in range(0, SEQUENCE_LENGTH, chunk_size):
                 end = min(start + chunk_size, SEQUENCE_LENGTH)
                 inputs = torch.from_numpy(x[:, start:end]).to(device)
                 labels = torch.from_numpy(y[:, start:end]).to(device)
-                selected = torch.from_numpy(mask[:, start:end]).to(device)
+                # Determine indices on CPU: CUDA boolean indexing has a dynamic
+                # output size and otherwise introduces an implicit synchronization.
+                indices = np.flatnonzero(mask[:, start:end].reshape(-1))
+                selected = torch.from_numpy(indices).to(device)
                 if training:
                     optimizer.zero_grad(set_to_none=True)
                 output, hidden = model(inputs, hidden)
                 if not torch.isfinite(output).all():
                     raise FloatingPointError("Model produced nonfinite predictions")
-                if selected.any():
-                    errors = (output[selected] - labels[selected]).square()
-                    loss = errors.mean()
+                if indices.size:
+                    selected_output = output.reshape(-1, len(TARGET_COLUMNS)).index_select(0, selected)
+                    selected_labels = labels.reshape(-1, len(TARGET_COLUMNS)).index_select(0, selected)
+                    loss = (loss_fn if training else raw_mse)(selected_output, selected_labels)
                     if not torch.isfinite(loss):
-                        raise FloatingPointError("Nonfinite MSE loss")
-                    squared_error += errors.detach().double().sum().item()
+                        raise FloatingPointError("Nonfinite loss")
+                    errors = (selected_output.detach() - selected_labels).square()
+                    batch_totals[0] += errors.double().sum()
+                    batch_totals[1] += loss.detach().double() * errors.numel()
                     elements += errors.numel()
                     if training:
                         loss.backward()
                         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0,
                                                        error_if_nonfinite=True)
                         optimizer.step()
+                    del loss, errors, selected_output, selected_labels
                 if training:
                     hidden = hidden.detach()
                 else:
                     predictions[:, start:end] = output.cpu().numpy()
                 bar.update(1)
-                if elements:
-                    bar.set_postfix(mse=f"{squared_error / elements:.5f}", refresh=False)
+            batch_error, batch_loss = batch_totals.tolist()
+            squared_error += batch_error
+            total_loss += batch_loss
+            if elements:
+                bar.set_postfix(mse=f"{squared_error / elements:.5f}", refresh=False)
             if accumulator is not None:
                 for labels, output, selected in zip(y, predictions, mask):
                     accumulator.add(labels, output, selected)
+            # Drop CPU views before the loader reuses this buffer.
+            del inputs, labels, selected, output, hidden, predictions, x, y, mask
     if not elements:
         raise ValueError("No eligible rows in the selected sequences")
-    result = {"mse": squared_error / elements}
+    result = {"mse": squared_error / elements, "loss": total_loss / elements}
     if accumulator is not None:
         result.update(accumulator.result())
     return result
@@ -116,13 +171,15 @@ def write_history(output, history):
         writer.writeheader()
         writer.writerows(history)
     epochs = [row["epoch"] for row in history]
-    figure, axes = plt.subplots(1, 2, figsize=(11, 4))
+    figure, axes = plt.subplots(1, 3, figsize=(15, 4))
     axes[0].plot(epochs, [r["train_mse"] for r in history], "o-", label="Training")
     axes[0].plot(epochs, [r["valid_mse"] for r in history], "o-", label="Validation (scored rows)")
     axes[0].set(ylabel="MSE", xlabel="Epoch", title="Loss")
     axes[0].legend()
     axes[1].plot(epochs, [r["valid_wp"] for r in history], "o-")
     axes[1].set(ylabel="Global Weighted Pearson", xlabel="Epoch", title="Validation score")
+    axes[2].step(epochs, [r["learning_rate"] for r in history], where="post")
+    axes[2].set(ylabel="Learning rate", xlabel="Epoch", title="Learning rate used", yscale="log")
     for axis in axes:
         axis.grid(alpha=.25)
     figure.tight_layout()
@@ -147,25 +204,42 @@ def fit(args):
         config = {key: str(value) if isinstance(value, Path) else value
                   for key, value in vars(args).items()}
         config.update(device=str(device), train_groups=train_groups, valid_groups=valid_groups,
-                      features=FEATURE_COLUMNS, targets=list(TARGET_COLUMNS), loss="MSE")
+                      features=FEATURE_COLUMNS, targets=list(TARGET_COLUMNS))
         args.output.mkdir(parents=True, exist_ok=True)
         (args.output / "config.json").write_text(json.dumps(config, indent=2) + "\n")
         model = GRURegressor(args.hidden_size, args.layers).to(device)
         optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
+        # Negate MSE below so both monitors use the same higher-is-better rule.
+        # PyTorch reduces after patience + 1 bad epochs; the CLI specifies the
+        # actual number of consecutive non-improving epochs before a reduction.
+        scheduler = None if args.no_lr_scheduler else torch.optim.lr_scheduler.ReduceLROnPlateau(
+            optimizer, mode="max", factor=args.lr_factor, patience=args.lr_patience - 1,
+            threshold=args.min_delta, threshold_mode="abs", min_lr=args.min_lr, eps=0,
+        )
         best, stale, history = None, 0, []
         print(f"Device: {device}; train: {len(train_groups)} sequences; validation: {len(valid_groups)}")
         settings = dict(batch_size=args.batch_size, chunk_size=args.chunk_size,
                         device=device, progress=not args.no_progress)
         for epoch in range(1, args.epochs + 1):
             print(f"Epoch {epoch}/{args.epochs}", flush=True)
+            learning_rate = optimizer.param_groups[0]["lr"]
             order = rng.permutation(train_groups).tolist()
-            training = run_epoch(model, train, order, optimizer=optimizer, **settings)
+            training = run_epoch(model, train, order, optimizer=optimizer,
+                                 loss_fn=LOSS_FUNCTIONS[args.loss], **settings)
             validation = run_epoch(model, valid, valid_groups, **settings)
-            row = dict(epoch=epoch, train_mse=training["mse"], valid_mse=validation["mse"],
+            row = dict(epoch=epoch, train_loss=training["loss"],
+                       train_mse=training["mse"], valid_mse=validation["mse"],
                        valid_wp=validation["weighted_pearson"],
-                       valid_t0_wp=validation["t0"], valid_t1_wp=validation["t1"])
+                       valid_t0_wp=validation["t0"], valid_t1_wp=validation["t1"],
+                       learning_rate=learning_rate)
             history.append(row)
             value = row["valid_wp"] if args.monitor == "wp" else -row["valid_mse"]
+            if scheduler is not None:
+                scheduler.step(value)
+            row["next_learning_rate"] = optimizer.param_groups[0]["lr"]
+            if row["next_learning_rate"] < learning_rate:
+                print(f"Validation plateau: learning rate {learning_rate:g} -> "
+                      f"{row['next_learning_rate']:g}", flush=True)
             improved = best is None or value > best + args.min_delta
             if improved:
                 best, stale = value, 0
@@ -174,8 +248,10 @@ def fit(args):
             else:
                 stale += 1
             write_history(args.output, history)
-            print(f"Train MSE {row['train_mse']:.6f}; validation MSE {row['valid_mse']:.6f}; "
-                  f"Global WP {row['valid_wp']:.6f}; patience {stale}/{args.patience}", flush=True)
+            print(f"Train loss ({args.loss}) {row['train_loss']:.6f}; "
+                  f"train MSE {row['train_mse']:.6f}; validation MSE {row['valid_mse']:.6f}; "
+                  f"Global WP {row['valid_wp']:.6f}; LR {learning_rate:g}; "
+                  f"patience {stale}/{args.patience}", flush=True)
             if stale >= args.patience:
                 print(f"Early stopping on validation {args.monitor}.")
                 break
@@ -197,7 +273,18 @@ def main():
     parser.add_argument("--patience", type=positive_int, default=5)
     parser.add_argument("--min-delta", type=float, default=0.0001)
     parser.add_argument("--monitor", choices=["wp", "mse"], default="wp")
+    parser.add_argument("--loss", choices=LOSS_FUNCTIONS, default="raw_mse",
+                        help="training objective: raw MSE (default), target-clipped MSE "
+                             "([-2, 2]), weighted clipped MSE, or Smooth L1 (beta=1)")
     parser.add_argument("--learning-rate", type=float, default=0.001)
+    parser.add_argument("--lr-patience", type=positive_int, default=2,
+                        help="reduce LR after this many non-improving validation epochs (default: 2)")
+    parser.add_argument("--lr-factor", type=float, default=0.5,
+                        help="multiply LR by this factor on a plateau (default: 0.5)")
+    parser.add_argument("--min-lr", type=float, default=1e-6,
+                        help="minimum learning rate (default: 1e-6)")
+    parser.add_argument("--no-lr-scheduler", action="store_true",
+                        help="keep the learning rate constant; early stopping still applies")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--threads", type=positive_int, default=1)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
@@ -207,6 +294,13 @@ def main():
         parser.error("--learning-rate must be finite and positive")
     if not math.isfinite(args.min_delta) or args.min_delta < 0:
         parser.error("--min-delta must be finite and nonnegative")
+    if not math.isfinite(args.lr_factor) or not 0 < args.lr_factor < 1:
+        parser.error("--lr-factor must be between 0 and 1, exclusive")
+    if not math.isfinite(args.min_lr) or not 0 < args.min_lr <= args.learning_rate:
+        parser.error("--min-lr must be positive and no greater than --learning-rate")
+    if not args.no_lr_scheduler and args.lr_patience >= args.patience:
+        print("Note: early stopping may occur before a reduced learning rate is used. "
+              "Set --patience higher than --lr-patience to allow further training.", flush=True)
     fit(args)
 
 

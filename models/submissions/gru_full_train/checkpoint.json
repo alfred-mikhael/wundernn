@@ -1,0 +1,15 @@
+{
+  "source": "models/runs/gru_full_train/best.pt",
+  "epoch": 7,
+  "metrics": {
+    "epoch": 7,
+    "train_mse": 0.8757420199159583,
+    "valid_mse": 0.7229023576426155,
+    "valid_wp": 0.6565142206053214,
+    "valid_t0_wp": 0.6509175082984247,
+    "valid_t1_wp": 0.6621109329122182,
+    "learning_rate": 0.00025,
+    "next_learning_rate": 0.00025
+  },
+  "torch_version": "2.15.0+cu132"
+}
