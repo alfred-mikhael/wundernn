@@ -25,8 +25,8 @@ import torch
 from tqdm import tqdm
 
 from explore_features import positive_int
+from models.feature_engineering import FEATURE_CALLBACKS
 from models.gru import GRURegressor
-from models.gru_ewma import GRUEWMARegressor
 from models.loss import clipped_mse, raw_mse, smooth_l1, weighted_clipped_mse
 from models.tcn import TCNRegressor
 from utils import (
@@ -34,6 +34,7 @@ from utils import (
     TARGET_COLUMNS,
     SEQUENCE_LENGTH,
     GlobalAccumulator,
+    calculate_normalization_constants,
     validate_sequence,
 )
 
@@ -46,7 +47,6 @@ LOSS_FUNCTIONS = {
 
 MODELS = {
     "gru": GRURegressor,
-    "gru_ewma": GRUEWMARegressor,
     "tcn": TCNRegressor,
 }
 
@@ -131,14 +131,22 @@ def run_epoch(
     optimizer=None,
     progress=True,
     loss_fn=raw_mse,
+    validation=True,
+    on_batch=None,
+    description=None,
 ):
     """Carry hidden state across chunks, detach for training, reset per batch.
 
     Training loss and raw MSE use all non-warm-up rows. Validation MSE and global WP use
     need_prediction AND is_scored. Every input row still updates hidden state.
     The selected loss only affects training; reported MSE always uses raw targets.
+    Inference with validation=False reads training masks without is_scored.
+    on_batch(groups, inputs, targets, mask, predictions) consumes each inference
+    batch before loader buffers are reused; it must not retain input-array views.
     """
     training = optimizer is not None
+    if training and on_batch is not None:
+        raise ValueError("on_batch is supported only for inference")
     model.train(training)
     accumulator = None if training else GlobalAccumulator()
     squared_error, total_loss, elements = 0.0, 0.0, 0
@@ -147,13 +155,13 @@ def run_epoch(
     )
     with tqdm(
         total=steps,
-        desc="Train" if training else "Validate",
+        desc=description or ("Train" if training else "Validate"),
         unit="chunk",
         disable=not progress,
     ) as bar, torch.set_grad_enabled(training), closing(
-        prefetch_batches(parquet, groups, batch_size, not training)
+        prefetch_batches(parquet, groups, batch_size, validation and not training)
     ) as batches:
-        for x, y, mask in batches:
+        for batch_index, (x, y, mask) in enumerate(batches):
             hidden = None
             predictions = np.empty_like(y) if not training else None
             batch_totals = torch.zeros(2, dtype=torch.float64, device=device)
@@ -206,6 +214,9 @@ def run_epoch(
             if accumulator is not None:
                 for labels, output, selected in zip(y, predictions, mask):
                     accumulator.add(labels, output, selected)
+            if on_batch is not None:
+                start_group = batch_index * batch_size
+                on_batch(groups[start_group:start_group + len(x)], x, y, mask, predictions)
             # Drop CPU views before the loader reuses this buffer.
             del inputs, labels, selected, output, hidden, predictions, x, y, mask
     if not elements:
@@ -252,6 +263,11 @@ def fit(args):
         raise ValueError("Training and validation must use different files")
     if args.output.exists() and any(args.output.iterdir()):
         raise FileExistsError("Output directory is not empty; choose a new --output")
+    if args.normalize:
+        if args.normalization_cache is None:
+            args.normalization_cache = args.train.with_suffix(".normalization.json")
+        if args.normalization_cache.resolve() in (args.train.resolve(), args.validation.resolve()):
+            raise ValueError("Normalization cache must differ from training and validation files")
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -265,6 +281,10 @@ def fit(args):
     with pq.ParquetFile(args.train) as train, pq.ParquetFile(args.validation) as valid:
         train_groups = select_groups(train, args.train_sequences, rng)
         valid_groups = select_groups(valid, args.valid_sequences, rng)
+        compute_features = (
+            None if args.feature_engineering == "none"
+            else FEATURE_CALLBACKS[args.feature_engineering]()
+        )
         config = {
             key: str(value) if isinstance(value, Path) else value
             for key, value in vars(args).items()
@@ -278,6 +298,21 @@ def fit(args):
             features=FEATURE_COLUMNS,
             targets=list(TARGET_COLUMNS),
         )
+        config.update(
+            model_input_count=(
+                len(FEATURE_COLUMNS) if compute_features is None
+                else compute_features.output_size
+            ),
+            feature_parameters=(
+                {"span": compute_features.span} if args.feature_engineering == "ewma" else {}
+            ),
+        )
+        if args.feature_engineering == "ewma":
+            config.update(
+                ewma_features=list(FEATURE_COLUMNS),
+                ewma_span=compute_features.span,
+                ewma_feature_definition="x_t - EWMA_t; current row included",
+            )
         args.output.mkdir(parents=True, exist_ok=True)
         (args.output / "config.json").write_text(json.dumps(config, indent=2) + "\n")
         if args.model == "tcn":
@@ -288,9 +323,17 @@ def fit(args):
                 dropout=args.dropout,
             )
         else:
-            model_kwargs = dict(hidden_size=args.hidden_size, dropout=args.dropout)
-            if args.model == "gru":
-                model_kwargs["num_layers"] = args.layers
+            model_kwargs = dict(
+                hidden_size=args.hidden_size,
+                num_layers=args.layers,
+                dropout=args.dropout,
+                compute_features=compute_features,
+            )
+        if args.normalize:
+            print(f"Loading or calculating normalization constants: {args.normalization_cache}", flush=True)
+            model_kwargs["normalization_constants"] = calculate_normalization_constants(
+                args.train, cache_path=args.normalization_cache
+            )
         model = MODELS[args.model](**model_kwargs).to(device)
         optimizer = torch.optim.AdamW(
             model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay
@@ -395,12 +438,33 @@ def main():
         "--model",
         choices=MODELS,
         default="gru",
-        help="model architecture: standard GRU (default), GRU with six EWMA deviations, or TCN",
+        help="model architecture: GRU (default) or TCN",
+    )
+    parser.add_argument(
+        "--features",
+        dest="feature_engineering",
+        choices=("none", *FEATURE_CALLBACKS),
+        default="none",
+        help="causal GRU features: none (default), span-64 EWMA deviations, "
+        "or group update flags and ages; replaces --model gru_ewma with --features ewma",
+    )
+    parser.add_argument(
+        "--normalize",
+        action="store_true",
+        help="standardize GRU inputs using all rows of --train, including warm-up "
+        "(only supported with --model gru; default: disabled)",
+    )
+    parser.add_argument(
+        "--normalization-cache",
+        type=Path,
+        help="JSON normalization cache; requires --normalize "
+        "(default: <training-file-stem>.normalization.json beside --train)",
     )
     parser.add_argument(
         "--layers",
         type=positive_int,
-        help="GRU layers (default: 2 for gru; 1 for gru_ewma)",
+        default=2,
+        help="GRU layers (default: 2; use 1 to match the previous EWMA experiment)",
     )
     parser.add_argument(
         "--dropout",
@@ -471,8 +535,12 @@ def main():
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--no-progress", action="store_true")
     args = parser.parse_args()
-    if args.layers is None:
-        args.layers = 1 if args.model == "gru_ewma" else 2
+    if args.normalization_cache is not None and not args.normalize:
+        parser.error("--normalization-cache requires --normalize")
+    if args.normalize and args.model != "gru":
+        parser.error("--normalize is only supported with --model gru")
+    if args.feature_engineering != "none" and args.model != "gru":
+        parser.error("--features is only supported with --model gru")
     if args.tcn_kernel_size < 2:
         parser.error("--tcn-kernel-size must be at least 2")
     if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:

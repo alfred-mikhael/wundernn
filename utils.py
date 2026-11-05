@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 from pathlib import Path
+import tempfile
 import numpy as np
 import pyarrow.parquet as pq
 from tqdm import tqdm
@@ -21,6 +23,108 @@ FEATURE_COLUMNS += [f"a{i}" for i in range(8)]
 TARGET_COLUMNS = ("t0", "t1")
 METRIC_CLIP = 2.0
 METRIC_SPECIFICATION = "global_wp"
+
+
+def calculate_normalization_constants(
+    dataset_path: str | Path, batch_size: int = 65_536, *,
+    cache_path: str | Path | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return training feature means and population standard deviations.
+
+    Both arrays are float64 and follow FEATURE_COLUMNS order. All rows,
+    including warm-up, contribute equally; targets and masks are not read.
+    Merge centered batch moments for stable, bounded-memory computation.
+    Constant features have zero standard deviation. Empty datasets, missing
+    features, and nonfinite feature values raise ValueError.
+    If cache_path is provided, reuse or save a JSON cache matched to the
+    dataset's resolved path, size, modification time, and feature order.
+    """
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    metadata = None
+    if cache_path is not None:
+        dataset_path = Path(dataset_path).resolve()
+        cache_path = Path(cache_path).resolve()
+        if cache_path == dataset_path:
+            raise ValueError("Normalization cache must differ from the dataset")
+        stat = dataset_path.stat()
+        metadata = {
+            "version": 1,
+            "dataset_path": str(dataset_path),
+            "size": stat.st_size,
+            "mtime_ns": stat.st_mtime_ns,
+            "features": FEATURE_COLUMNS,
+        }
+        if cache_path.exists():
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+            if cached["metadata"] == metadata:
+                mean = np.asarray(cached["mean"], dtype=np.float64)
+                std = np.asarray(cached["std"], dtype=np.float64)
+                if (
+                    mean.shape != (N_FEATURES,) or std.shape != (N_FEATURES,)
+                    or not np.isfinite(mean).all() or not np.isfinite(std).all()
+                    or (std < 0).any()
+                ):
+                    raise ValueError(f"Invalid normalization constants in {cache_path}")
+                return mean, std
+    count = 0
+    mean = np.zeros(N_FEATURES, dtype=np.float64)
+    m2 = np.zeros(N_FEATURES, dtype=np.float64)
+    with pq.ParquetFile(dataset_path) as parquet:
+        missing = set(FEATURE_COLUMNS) - set(parquet.schema_arrow.names)
+        if missing:
+            raise ValueError(f"Missing feature columns: {sorted(missing)}")
+        for batch in tqdm(
+            parquet.iter_batches(
+                batch_size=batch_size, columns=FEATURE_COLUMNS, use_threads=True
+            ),
+            total=200000000 / batch_size,
+        ):
+            if not batch.num_rows:
+                continue
+            features = np.column_stack(
+                [
+                    batch.column(name).to_numpy(zero_copy_only=False)
+                    for name in FEATURE_COLUMNS
+                ]
+            ).astype(np.float64)
+            if not np.isfinite(features).all():
+                raise ValueError("Training features contain nonfinite values")
+            batch_mean = features.mean(axis=0)
+            features -= batch_mean
+            total = count + batch.num_rows
+            delta = batch_mean - mean
+            m2 += np.sum(features**2, axis=0) + delta**2 * (
+                count * batch.num_rows / total
+            )
+            mean += delta * (batch.num_rows / total)
+            count = total
+    if not count:
+        raise ValueError("Training dataset contains no rows")
+    std = np.sqrt(m2 / count)
+    if cache_path is not None:
+        # Do not cache a scan if the source was modified while it was read.
+        stat = dataset_path.stat()
+        if (stat.st_size, stat.st_mtime_ns) != (metadata["size"], metadata["mtime_ns"]):
+            raise ValueError("Training dataset changed while calculating normalization constants")
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=cache_path.parent,
+                prefix=cache_path.name + ".", suffix=".tmp", delete=False,
+            ) as stream:
+                temporary_path = Path(stream.name)
+                json.dump(
+                    {"metadata": metadata, "mean": mean.tolist(), "std": std.tolist()},
+                    stream, indent=2, allow_nan=False,
+                )
+                stream.write("\n")
+            temporary_path.replace(cache_path)
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+    return mean, std
 
 
 @dataclass(frozen=True)

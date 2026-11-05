@@ -26,6 +26,7 @@ import pyarrow.parquet as pq
 import torch
 
 from explore_features import positive_int
+from models.feature_engineering import FEATURE_CALLBACKS
 from models.gru import GRURegressor
 from models.train import run_epoch, select_groups
 from utils import FEATURE_COLUMNS, TARGET_COLUMNS
@@ -148,7 +149,14 @@ def main():
         config = checkpoint["config"]
         if config["features"] != FEATURE_COLUMNS or config["targets"] != list(TARGET_COLUMNS):
             raise ValueError("Checkpoint feature/target order does not match this starterpack")
-        model = GRURegressor(config["hidden_size"], config["layers"])
+        feature_name = config.get("feature_engineering", "none")
+        compute_features = (
+            None if feature_name == "none"
+            else FEATURE_CALLBACKS[feature_name](**config.get("feature_parameters", {}))
+        )
+        model = GRURegressor(
+            config["hidden_size"], config["layers"], compute_features=compute_features
+        )
         model.load_state_dict(checkpoint["model_state_dict"])
         model.to(evaluation_device).eval()
         checkpoint_epoch = checkpoint["epoch"]
