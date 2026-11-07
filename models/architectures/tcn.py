@@ -36,7 +36,9 @@ class CausalResidualBlock(nn.Module):
             buffer = inputs.new_zeros(inputs.shape[0], inputs.shape[1], self.context)
         expected = (inputs.shape[0], inputs.shape[1], self.context)
         if buffer.shape != expected:
-            raise ValueError(f"Expected TCN buffer shape {expected}, got {tuple(buffer.shape)}")
+            raise ValueError(
+                f"Expected TCN buffer shape {expected}, got {tuple(buffer.shape)}"
+            )
         combined = torch.cat((buffer, inputs), dim=-1)
         residual = self.dropout(self.activation(self.convolution(combined)))
         output = self.normalization((inputs + residual).transpose(1, 2)).transpose(1, 2)
@@ -62,6 +64,8 @@ class TCNRegressor(nn.Module):
             CausalResidualBlock(channels, kernel_size, 2**index, dropout)
             for index in range(num_blocks)
         )
+        self.layernorm = nn.LayerNorm(channels)
+        self.dropout = nn.Dropout(p=dropout)
         self.head = nn.Linear(channels, len(TARGET_COLUMNS))
 
     @property
@@ -70,7 +74,9 @@ class TCNRegressor(nn.Module):
 
     def forward(self, features, hidden=None):
         if features.ndim != 3 or features.shape[-1] != N_FEATURES:
-            raise ValueError(f"Expected features with shape [batch, steps, {N_FEATURES}]")
+            raise ValueError(
+                f"Expected features with shape [batch, steps, {N_FEATURES}]"
+            )
         if features.shape[1] == 0:
             raise ValueError("Expected at least one input step")
         buffers = (None,) * len(self.blocks) if hidden is None else hidden.buffers
@@ -81,5 +87,5 @@ class TCNRegressor(nn.Module):
         for block, buffer in zip(self.blocks, buffers):
             output, buffer = block(output, buffer)
             next_buffers.append(buffer)
-        predictions = self.head(output.transpose(1, 2))
+        predictions = self.head(self.dropout(self.layernorm(output.transpose(1, 2))))
         return predictions, TCNState(tuple(next_buffers))

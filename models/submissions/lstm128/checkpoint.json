@@ -1,0 +1,23 @@
+{
+  "source": "models/runs/lstm128/best.pt",
+  "source_sha256": "ecdc70e2909683abc73650b3b18a160d705daafdb4d9fe6ee5d4f33f4e985fa1",
+  "epoch": 10,
+  "metrics": {
+    "epoch": 10,
+    "train_loss": 1.2969250206709446,
+    "train_mse": 0.9435598411406148,
+    "valid_mse": 0.8277425902662473,
+    "valid_wp": 0.6757984326642246,
+    "valid_t0_wp": 0.6708497156136581,
+    "valid_t1_wp": 0.6807471497147911,
+    "learning_rate": 0.000346146011309714,
+    "next_learning_rate": 0.0002507500000000002
+  },
+  "loss": "weighted_clipped_mse",
+  "layers": 1,
+  "hidden_size": 128,
+  "normalize": true,
+  "feature_engineering": "none",
+  "format": "ONNX",
+  "opset": 17
+}

@@ -1,0 +1,24 @@
+{
+  "source": "models/runs/gru_2layernorm_160/best.pt",
+  "source_sha256": "1b7d8c6f81ae79bf94229d099796ca05c14ae7af6c787ff93535c331d45d9276",
+  "epoch": 8,
+  "metrics": {
+    "epoch": 8,
+    "train_loss": 1.3412047969123708,
+    "train_mse": 0.9561613842014547,
+    "valid_mse": 0.8515871654542888,
+    "valid_wp": 0.6781658277135697,
+    "valid_t0_wp": 0.6736454647193572,
+    "valid_t1_wp": 0.6826861907077822,
+    "learning_rate": 3.902217351061228e-05,
+    "next_learning_rate": 1e-06
+  },
+  "loss": "weighted_clipped_mse",
+  "layers": 2,
+  "hidden_size": 160,
+  "normalize": false,
+  "feature_engineering": "none",
+  "layer_norm": "after each GRU output; recurrent states unnormalized",
+  "format": "ONNX",
+  "opset": 17
+}

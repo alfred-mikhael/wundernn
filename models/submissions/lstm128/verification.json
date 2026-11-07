@@ -1,0 +1,17 @@
+{
+  "onnx_checker": "passed",
+  "archive_integrity": "passed",
+  "isolated_archive_import": "passed",
+  "warmup_state_updates": "passed",
+  "hidden_and_cell_resets": "passed",
+  "repeatability": "passed",
+  "output_shape_dtype_finiteness": "passed",
+  "callback_vs_torch_max_abs_error": 4.112720489501953e-06,
+  "parity_validation_row_groups": [
+    0,
+    936,
+    1872
+  ],
+  "parity_rows": 60000,
+  "archive_bytes": 492392
+}

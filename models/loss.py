@@ -30,3 +30,11 @@ def weighted_clipped_mse(predictions, targets):
 def smooth_l1(predictions, targets):
     """Smooth L1 against the original targets, with transition beta=1."""
     return F.smooth_l1_loss(predictions, targets, beta=1.0)
+
+
+LOSS_FUNCTIONS = {
+    "raw_mse": raw_mse,
+    "clipped_mse": clipped_mse,
+    "weighted_clipped_mse": weighted_clipped_mse,
+    "smooth_l1": smooth_l1,
+}

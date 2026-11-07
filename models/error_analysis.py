@@ -76,8 +76,8 @@ import pyarrow.parquet as pq
 import torch
 
 from explore_features import positive_int
-from models.gru import GRURegressor
-from models.tcn import TCNRegressor
+from models.architectures.gru import GRURegressor
+from models.architectures.tcn import TCNRegressor
 from models.train import run_epoch
 from models.train_lightgbm import (
     DEFAULT_SEQUENCES_PER_STAGE,

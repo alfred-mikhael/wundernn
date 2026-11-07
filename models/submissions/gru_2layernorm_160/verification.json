@@ -1,0 +1,35 @@
+{
+  "onnx_checker": "passed",
+  "archive_integrity": "passed",
+  "isolated_archive_import": "passed",
+  "warmup_state_updates": "passed",
+  "sequence_resets": "passed",
+  "repeatability": "passed",
+  "output_shape_dtype_finiteness": "passed",
+  "callback_vs_torch_max_abs_error": 2.5525689125061035e-05,
+  "hidden_state_max_abs_error": 0.00010913610458374023,
+  "prediction_tolerance": {
+    "rtol": 0.0001,
+    "atol": 3e-05
+  },
+  "hidden_state_tolerance": {
+    "rtol": 0.0001,
+    "atol": 0.0002
+  },
+  "parity_validation_row_groups": [
+    0,
+    936,
+    1872
+  ],
+  "parity_rows": 60000,
+  "parity_weighted_pearson_abs_difference": 1.8749188490652102e-07,
+  "callback_seconds_per_sequence": [
+    1.6171815081033856,
+    1.5087777939625084,
+    1.6101084400434047
+  ],
+  "callback_microseconds_per_row": 78.93446236848831,
+  "projected_test_callback_minutes_39400000_rows": 51.83363028864066,
+  "benchmark_note": "Local single-thread CPU callback timing includes output checks; excludes Parquet IO and scoring. Scorer hardware can differ.",
+  "archive_bytes": 1068809
+}

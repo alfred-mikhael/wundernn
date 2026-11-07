@@ -7,10 +7,12 @@ from typing import NamedTuple
 
 
 from utils import N_FEATURES, TARGET_COLUMNS
+from models.feature_engineering import normalization_tensors
 
 
 class GRUFeatureState(NamedTuple):
-    hidden: torch.Tensor
+    # Recurrent state supports detach(): a tensor for GRU, a pair for LSTM.
+    hidden: object
     features: object
 
     def detach(self):
@@ -20,7 +22,7 @@ class GRUFeatureState(NamedTuple):
         )
 
 
-class GRURegressor(nn.Module):
+class RecurrentRegressor(nn.Module):
     """Standardize inputs using the tuple from calculate_normalization_constants.
 
     Constants are saved as buffers and restored with the model checkpoint.
@@ -29,53 +31,80 @@ class GRURegressor(nn.Module):
 
     Optional compute_features follows models.feature_engineering's callback
     contract and receives standardized inputs. Its augmented inputs feed both
-    the GRU and the skip connection. The returned GRUFeatureState carries both
+    the recurrent layer and the skip connection. GRUFeatureState carries both
     recurrent and feature state across chunks; pass None for a new sequence.
     """
 
     def __init__(
-        self, hidden_size=128, num_layers=2, dropout=0.0, *,
-        normalization_constants=None, compute_features=None,
+        self,
+        hidden_size=128,
+        num_layers=2,
+        dropout=0.0,
+        *,
+        normalization_constants=None,
+        compute_features=None,
     ):
         super().__init__()
-        mean, std = (
-            (torch.zeros(N_FEATURES), torch.ones(N_FEATURES))
-            if normalization_constants is None else normalization_constants
-        )
-        mean = torch.as_tensor(mean, dtype=torch.float32).detach().clone()
-        std = torch.as_tensor(std, dtype=torch.float32).detach().clone()
-        if mean.shape != (N_FEATURES,) or std.shape != (N_FEATURES,):
-            raise ValueError(f"Normalization constants must have shape ({N_FEATURES},)")
-        if not torch.isfinite(mean).all() or not torch.isfinite(std).all():
-            raise ValueError("Normalization constants must be finite")
-        if (std < 0).any():
-            raise ValueError("Standard deviations must be nonnegative")
+        mean, scale = normalization_tensors(normalization_constants)
         self.register_buffer("feature_mean", mean)
-        self.register_buffer("feature_scale", torch.where(std > 0, std, 1.0))
+        self.register_buffer("feature_scale", scale)
         self.compute_features = compute_features
         input_size = N_FEATURES
         if compute_features is not None:
             input_size = getattr(compute_features, "output_size", None)
-            if not callable(compute_features) or not isinstance(input_size, int) or input_size < 1:
-                raise ValueError("compute_features must be callable with a positive integer output_size")
-        self.gru = nn.GRU(input_size, hidden_size, num_layers, batch_first=True)
+            if (
+                not callable(compute_features)
+                or not isinstance(input_size, int)
+                or input_size < 1
+            ):
+                raise ValueError(
+                    "compute_features must be callable with a positive integer output_size"
+                )
+        # Keep architecture-specific names so existing GRU checkpoints still load.
+        self.add_module(
+            self._recurrent_name,
+            self._recurrent_class(
+                input_size,
+                hidden_size,
+                num_layers,
+                batch_first=True,
+            ),
+        )
         self.dropout = nn.Dropout(dropout)
+        self.layernorm = nn.LayerNorm(hidden_size)
         self.head1 = nn.Linear(hidden_size + input_size, 32)
         self.head2 = nn.Linear(32, len(TARGET_COLUMNS))
 
     def forward(self, features, hidden=None):
-        if features.ndim != 3 or features.shape[-1] != N_FEATURES or features.shape[1] == 0:
-            raise ValueError(f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]")
+        recurrent = getattr(self, self._recurrent_name)
+        if (
+            features.ndim != 3
+            or features.shape[-1] != N_FEATURES
+            or features.shape[1] == 0
+        ):
+            raise ValueError(
+                f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]"
+            )
         features = (features - self.feature_mean) / self.feature_scale
         feature_state = None
         if self.compute_features is not None:
             hidden, feature_state = (None, None) if hidden is None else hidden
-            expected = (*features.shape[:2], self.gru.input_size)
+            expected = (*features.shape[:2], recurrent.input_size)
             features, feature_state = self.compute_features(features, feature_state)
             if features.shape != expected:
-                raise ValueError(f"Feature callback must return features with shape {expected}")
-        output, hidden = self.gru(features, hidden)
+                raise ValueError(
+                    f"Feature callback must return features with shape {expected}"
+                )
+        output, hidden = recurrent(features, hidden)
+        output = self.layernorm(output)
         combined = torch.cat((self.dropout(output), features), dim=-1)
         if self.compute_features is not None:
             hidden = GRUFeatureState(hidden, feature_state)
         return self.head2(gelu(self.head1(combined))), hidden
+
+
+class GRURegressor(RecurrentRegressor):
+    """Causal GRU with shared input normalization, feature callbacks, and head."""
+
+    _recurrent_name = "gru"
+    _recurrent_class = nn.GRU

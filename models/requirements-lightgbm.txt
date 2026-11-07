@@ -1,2 +1,0 @@
--r ../requirements.txt
-lightgbm>=4.6,<5
