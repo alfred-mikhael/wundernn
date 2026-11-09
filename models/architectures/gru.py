@@ -75,6 +75,10 @@ class RecurrentRegressor(nn.Module):
         self.head1 = nn.Linear(hidden_size + input_size, 32)
         self.head2 = nn.Linear(32, len(TARGET_COLUMNS))
 
+    def condition_output(self, output, features):
+        """Allow readout conditioning from normalized inputs before augmentation."""
+        return output
+
     def forward(self, features, hidden=None):
         recurrent = getattr(self, self._recurrent_name)
         if (
@@ -86,6 +90,7 @@ class RecurrentRegressor(nn.Module):
                 f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]"
             )
         features = (features - self.feature_mean) / self.feature_scale
+        normalized_features = features
         feature_state = None
         if self.compute_features is not None:
             hidden, feature_state = (None, None) if hidden is None else hidden
@@ -97,6 +102,7 @@ class RecurrentRegressor(nn.Module):
                 )
         output, hidden = recurrent(features, hidden)
         output = self.layernorm(output)
+        output = self.condition_output(output, normalized_features)
         combined = torch.cat((self.dropout(output), features), dim=-1)
         if self.compute_features is not None:
             hidden = GRUFeatureState(hidden, feature_state)

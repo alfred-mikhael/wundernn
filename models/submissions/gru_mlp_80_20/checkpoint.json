@@ -1,0 +1,41 @@
+{
+  "models": [
+    {
+      "source": "models/runs/gru_ema_std/best.pt",
+      "source_sha256": "bcd1b33b0e11e71e026a7e1d41a58ce7b2926699549c07be90aa8e6fe061fc38",
+      "weight": 0.8,
+      "epoch": 23,
+      "metrics": {
+        "epoch": 23,
+        "train_loss": 1.292841867350801,
+        "train_mse": 0.9402088704514678,
+        "valid_mse": 0.8225433579555995,
+        "valid_wp": 0.680133392714493,
+        "valid_t0_wp": 0.6765936978230721,
+        "valid_t1_wp": 0.6836730876059139,
+        "learning_rate": 0.0001662692621237505,
+        "next_learning_rate": 0.0001292991596740417
+      }
+    },
+    {
+      "source": "models/runs/mlp_ema/best.pt",
+      "source_sha256": "8732790c83f5760eca2bbfb106bb144057685019aff515da6f407ea4f882f4cb",
+      "weight": 0.2,
+      "epoch": 27,
+      "metrics": {
+        "epoch": 27,
+        "train_loss": 1.3371142935087412,
+        "train_mse": 0.9502524725554655,
+        "valid_mse": 0.8162164669644357,
+        "valid_wp": 0.6747401396034403,
+        "valid_t0_wp": 0.6695605650466833,
+        "valid_t1_wp": 0.6799197141601973,
+        "learning_rate": 4.418404390752082e-05,
+        "next_learning_rate": 2.5447270110570814e-05
+      }
+    }
+  ],
+  "format": "ONNX",
+  "opset": 17,
+  "combination": "0.8 * GRU raw predictions + 0.2 * MLP raw predictions"
+}

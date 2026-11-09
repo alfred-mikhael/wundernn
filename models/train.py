@@ -506,7 +506,8 @@ def add_model_arguments(parser):
         "--model",
         choices=MODELS,
         default="gru",
-        help="model architecture: GRU (default), GRU with interlayer LayerNorm "
+        help="model architecture: GRU (default), auxiliary-conditioned GRU (gru_film), "
+        "GRU with interlayer LayerNorm "
         "and a linear head (gru_layer_norm), LSTM, TCN, Transformer, linear, ESN, or MLP",
     )
     parser.add_argument(
@@ -522,7 +523,7 @@ def add_model_arguments(parser):
         "--normalize",
         action="store_true",
         help="standardize inputs using all training rows, including warm-up "
-        "(gru, lstm, linear, esn, mlp; default: disabled)",
+        "(gru, gru_film, lstm, linear, esn, mlp; default: disabled)",
     )
     parser.add_argument(
         "--normalization-cache",

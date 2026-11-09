@@ -1,0 +1,30 @@
+{
+  "onnx_checker": "passed",
+  "parity_max_abs_error": 0.00010076165199279785,
+  "parity_validation_row_groups": [
+    0,
+    936,
+    1872
+  ],
+  "parity_rows": 60000,
+  "warmup_state_updates": "passed",
+  "sequence_resets": "passed",
+  "repeatability": "passed",
+  "output_shape_dtype_finiteness": "passed",
+  "benchmark_rows_per_pass": 20000,
+  "benchmark_seconds": [
+    3.7534871740062954,
+    3.9202410110010533,
+    4.393828663000022
+  ],
+  "mean_ms_per_row": 0.20112594746678952,
+  "rows_per_second": 4972.008895894066,
+  "minutes_per_million_rows": 3.3520991244464917,
+  "onnxruntime_version": "1.23.2",
+  "torch_version": "2.15.0+cu132",
+  "cpu_affinity": [
+    0
+  ],
+  "threads": 1,
+  "benchmark_note": "Single-core CPU; full predict callback; excludes loading, disk IO and scoring."
+}

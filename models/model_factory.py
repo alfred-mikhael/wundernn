@@ -3,6 +3,7 @@
 from models.feature_engineering import FEATURE_CALLBACKS
 from models.adaptive_ema import calibrate_adaptive_ema
 from models.architectures.gru import GRURegressor
+from models.architectures.gru_film import FiLMGRURegressor
 from models.architectures.linear_regression import LinearRegressor
 from models.architectures.esn import ESNRegressor
 from models.architectures.mlp import MLPRegressor
@@ -18,6 +19,7 @@ MODELS = {
     "linear": LinearRegressor,
     "esn": ESNRegressor,
     "gru": GRURegressor,
+    "gru_film": FiLMGRURegressor,
     "gru_layer_norm": LayerNormGRURegressor,
     "lstm": LSTMRegressor,
     "tcn": TCNRegressor,
@@ -40,10 +42,10 @@ def validate_model_options(args):
         raise ValueError("--hidden-size must be divisible by --attention-heads")
     if args.normalization_cache is not None and not args.normalize:
         raise ValueError("--normalization-cache requires --normalize")
-    if args.normalize and args.model not in ("gru", "lstm", "linear", "esn", "mlp"):
-        raise ValueError("--normalize requires gru, lstm, linear, esn, or mlp")
-    if args.feature_engineering != "none" and args.model not in ("gru", "lstm", "linear", "mlp", "tcn"):
-        raise ValueError("--features requires gru, lstm, linear, mlp, or tcn")
+    if args.normalize and args.model not in ("gru", "gru_film", "lstm", "linear", "esn", "mlp"):
+        raise ValueError("--normalize requires gru, gru_film, lstm, linear, esn, or mlp")
+    if args.feature_engineering != "none" and args.model not in ("gru", "gru_film", "lstm", "linear", "mlp", "tcn"):
+        raise ValueError("--features requires gru, gru_film, lstm, linear, mlp, or tcn")
     if getattr(args, "ema_spans", None) is not None:
         if not set(names).intersection(("ewma", "ema_std", "temporal", "adaptive_ema")):
             raise ValueError("--ema-spans requires --features ewma, ema_std, temporal, or adaptive_ema")
@@ -123,7 +125,7 @@ def model_kwargs(args, compute_features):
         num_layers=args.layers,
         dropout=args.dropout,
     )
-    if args.model in ("gru", "lstm", "mlp"):
+    if args.model in ("gru", "gru_film", "lstm", "mlp"):
         kwargs["compute_features"] = compute_features
     elif args.model == "transformer":
         kwargs.update(
