@@ -13,10 +13,12 @@ python -m models.train --help
 - `data.py`: sequence selection, Parquet loading, masks, and buffered prefetching.
 - `model_factory.py`: model registry, architecture options, and model construction.
 - `feature_engineering.py`: causal feature callbacks and their registry.
+- `adaptive_ema.py`: shared adaptive EMA recurrence and training-only calibration.
 - `loss.py`: training objectives and their registry.
 - `history.py`: shared CSV writing, epoch metrics, console reporting, learning
   curves, and timescale comparison plots.
 - `artifacts.py`: run configuration and best-checkpoint persistence.
+- `resume.py`: checkpoint loading, saved settings, history, and random-state restoration.
 - Architecture files in `architectures/` (`gru.py`, `lstm.py`, `tcn.py`, `transformer.py`, and
   `gru_layer_norm.py`): model implementations with the shared
   `forward(features, hidden=None)` interface.
@@ -27,10 +29,10 @@ Register new objectives in `loss.LOSS_FUNCTIONS`, feature callbacks in
 `model_factory.py`; the training loop does not branch on model type.
 
 The timescale experiment reuses the shared loader, trainer, scorer, CSV writer,
-plots, and model factory. Its checkpoint loader injects the saved `StudyFeatures`
+plots, model factory, and adaptive EMA recurrence. Its checkpoint loader injects the saved `StudyFeatures`
 callback into `build_model`; device setup uses `train.configure_device` without
-resetting random generators. Its sampled-row MLP probes and adaptive feature
-banks remain experiment-specific.
+resetting random generators. Its sampled-row MLP probes and study-specific
+feature selection remain experiment-specific.
 
 LightGBM keeps its NumPy feature implementation: it computes two EWMA spans for
 six columns and supports single-row CPU inference without importing PyTorch.
@@ -86,8 +88,9 @@ checkpoint and reset patience. The cosine schedule runs over `--epochs`;
 
 Each epoch updates `history.csv` and `learning_curves.png` (training/validation
 MSE, validation Global WP, and learning rate). `best.pt` holds model weights, configuration,
-epoch, and metrics for the best qualifying checkpoint; it is not an ONNX
-submission or an optimizer-resume checkpoint. For the default raw-input GRU,
+epoch, metrics, and optimization state for the best qualifying checkpoint.
+`last.pt` holds the latest completed epoch and its full resume state. Neither
+is an ONNX submission. For the default raw-input GRU,
 load on CPU with:
 
 ```python
@@ -104,6 +107,104 @@ Use `python -m models.train --help` for batch size, chunk size, device, thread,
 learning-rate, and early-stopping options. CUDA is used when available with
 `--device auto`. A fixed seed helps repeatability but does not guarantee identical
 results across hardware or library versions.
+
+## Volatility-adaptive EMA features
+
+Use the existing EMA spans with an adaptive decay rate:
+
+```bash
+python -m models.train --model tcn --features adaptive_ema \
+  --ema-spans 16 64 256 --volatility-span 256 \
+  --output models/runs/tcn_adaptive_ema
+```
+
+The feature is available for GRU, LSTM, linear, MLP, and TCN models. It retains
+the original 112 inputs and appends `input - adaptive EMA` per span, ordered by
+span then channel. Three spans produce 448 inputs. Use
+`--features adaptive_ema ema_std` to combine independent callbacks.
+
+Volatility means the exponentially weighted RMS of first differences across
+training-standardized input channels, computed separately for each sequence.
+It is an input-change proxy, not observed price-return volatility. The previous
+row's estimate determines the current half-life multiplier:
+
+```text
+ratio_t = clip(reference_volatility / volatility_(t-1), 0.25, 4)
+alpha_base = 2 / (span + 1)
+alpha_t = 1 - (1 - alpha_base) ** (1 / ratio_t)
+EMA_t = EMA_(t-1) + alpha_t * (input_t - EMA_(t-1))
+```
+
+Higher volatility shortens memory; lower volatility lengthens it. The current
+row updates the volatility estimate for the next row. EMA means start at the
+first input; volatility starts at the training reference. All rows, including
+warm-up, update state. State carries across chunks and resets at new sequences.
+`--ema-spans` defaults to 64 and requires spans >= 2 for this callback;
+`--volatility-span` defaults to 256 and controls volatility smoothing.
+
+Calibration reads up to 64 selected training sequences and samples up to 256
+within-sequence differences from each, using a local generator seeded by
+`--seed`. It reads no validation data or targets. The resulting input scales,
+reference volatility, and sampled group IDs are stored in feature metadata;
+the model also saves its calibration buffers. Resume restores these values
+without recalibration. Optional model normalization is accounted for, and
+appended deviations use the same units as the model's input features. The
+timescale study and this callback share `models/adaptive_ema.py`.
+
+Run feature and resume checks with:
+
+```bash
+python -m unittest models.test_adaptive_ema models.test_resume -v
+```
+
+## Resuming training
+
+Continue an interrupted run from its last completed epoch:
+
+```bash
+python -m models.train --resume models/runs/tcn_ema_std
+```
+
+The directory resolves to `last.pt`. Model settings, feature definitions,
+normalization buffers, training/validation sequence selections, AdamW state,
+learning-rate schedule, history, early-stopping counters, and random states are
+restored. The existing output directory is reused. An interrupted epoch is
+repeated from its beginning; partial-epoch weights in `time_limit/best.pt` are
+not resumable. An initial epoch-zero checkpoint also permits restarting when
+no epoch has completed yet. Ctrl+C during training or validation leaves the
+last completed checkpoint available.
+
+To add ten epochs after the checkpoint's epoch, including after early stopping:
+
+```bash
+python -m models.train --resume models/runs/tcn_ema_std --additional-epochs 10
+```
+
+Additional epochs retain AdamW moments and the best-validation score, reset the
+patience counter, and start a new cosine schedule at the configured initial
+learning rate. Use `--learning-rate 0.0001` to choose a different starting rate;
+`--min-lr` and `--patience` may also be overridden for this new phase. Constant-LR
+runs remain constant. Ordinary resume preserves the existing schedule exactly;
+use `--additional-epochs`, not `--epochs`, to extend training. Early stopping may
+finish the added phase before all requested epochs have run.
+
+`--output` may select a fresh directory to branch a run. Resuming `best.pt`
+defaults to a fresh sibling directory named `<run>_resumed`, retaining history
+only through that checkpoint's epoch. If a directory has no `last.pt`, its
+`best.pt` is used this way. Legacy checkpoints with optimizer and scheduler state
+can be continued, but they lack RNG state, so exact replay is not possible.
+Checkpoints without optimizer state are rejected. Existing later history is
+never silently truncated, and a branch requires its matching best checkpoint.
+
+During resume, `--device`, `--threads`, `--no-progress`, and
+`--time-limit-seconds` can be overridden; the time budget applies to the new
+invocation. Architecture, features, data selections, and other training settings
+come from the checkpoint and cannot be changed through resume. Dataset paths
+are interpreted as saved, so run from the same starterpack root. Reproducibility
+still depends on the hardware, software, and unchanged input datasets.
+
+Checkpoints are replaced atomically after writing a temporary file. Run the CPU
+resume integration checks with `python -m unittest models.test_resume -v`.
 
 ## Small causal Transformer
 

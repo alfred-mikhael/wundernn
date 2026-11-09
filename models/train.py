@@ -25,6 +25,11 @@ from models.feature_engineering import FEATURE_CALLBACKS
 from models.history import epoch_metrics, report_epoch, write_history
 from models.loss import LOSS_FUNCTIONS, raw_mse
 from models.model_factory import MODELS, build_model, validate_model_options
+from models.resume import (
+    capture_random_state, legacy_training_state, load_resume_checkpoint,
+    prepare_resume_output, restore_random_state, restored_model,
+    resume_arguments, validate_resume_output,
+)
 from utils import SEQUENCE_LENGTH, TARGET_COLUMNS, GlobalAccumulator
 
 
@@ -247,26 +252,63 @@ def create_optimizer(model, args):
         lr=args.learning_rate,
         weight_decay=args.weight_decay,
     )
-    scheduler = (
+    return optimizer, create_scheduler(optimizer, args, args.epochs)
+
+
+def create_scheduler(optimizer, args, epochs):
+    """Construct a cosine phase of the requested length, or constant LR."""
+    return (
         None
         if args.no_lr_scheduler
         else torch.optim.lr_scheduler.CosineAnnealingLR(
             optimizer,
-            T_max=args.epochs,
+            T_max=epochs,
             eta_min=args.min_lr,
         )
     )
-    return optimizer, scheduler
+
+
+def restore_optimization(optimizer, scheduler, args, checkpoint, state, rng):
+    """Continue the existing schedule or explicitly start an extra-epoch phase."""
+    optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+    if scheduler is not None:
+        scheduler.load_state_dict(checkpoint["scheduler_state_dict"])
+    if args.additional_epochs is not None:
+        for group in optimizer.param_groups:
+            group["lr"] = group["initial_lr"] = args.learning_rate
+        scheduler = create_scheduler(optimizer, args, args.additional_epochs)
+        state["stale"] = 0
+    if "random_state" in state:
+        restore_random_state(state["random_state"], rng)
+    return scheduler
+
+
+def save_training_checkpoint(model, optimizer, scheduler, args, config, state, rng, *, best=False):
+    """Save the latest complete epoch, including selection and random state."""
+    metrics = state["history"][-1] if state["history"] else {"epoch": 0}
+    training_state = {**state, "random_state": capture_random_state(rng)}
+    if best:
+        save_checkpoint(args.output, model, config, metrics, optimizer=optimizer,
+                        scheduler=scheduler, training_state=training_state)
+    save_checkpoint(args.output, model, config, metrics, optimizer=optimizer,
+                    scheduler=scheduler, filename="last.pt", training_state=training_state)
 
 
 def train_epochs(
-    model, train, valid, train_groups, valid_groups, *, args, config, device, rng
+    model, train, valid, train_groups, valid_groups, *, args, config, device, rng,
+    checkpoint=None, state=None,
 ):
     """Run optimization, validation, checkpoint selection, and early stopping."""
     optimizer, scheduler = create_optimizer(model, args)
     time_limit = getattr(args, "time_limit_seconds", None)
     deadline = None if time_limit is None else time.monotonic() + time_limit
-    best, stale, history = None, 0, []
+    if state is None:
+        state = dict(best=None, stale=0, history=[], best_epoch=None)
+    if checkpoint is not None:
+        scheduler = restore_optimization(optimizer, scheduler, args, checkpoint, state, rng)
+    history = state["history"]
+    start_epoch = 1 if checkpoint is None else checkpoint["epoch"] + 1
+    save_training_checkpoint(model, optimizer, scheduler, args, config, state, rng)
     settings = dict(
         batch_size=args.batch_size,
         chunk_size=args.chunk_size,
@@ -275,7 +317,7 @@ def train_epochs(
         deadline=deadline,
     )
     validation_has_scoring_mask = "is_scored" in valid.schema_arrow.names
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(start_epoch, args.epochs + 1):
         print(f"Epoch {epoch}/{args.epochs}", flush=True)
         learning_rate = optimizer.param_groups[0]["lr"]
         try:
@@ -306,12 +348,17 @@ def train_epochs(
                     "incomplete": True,
                     "stop_reason": "time_limit",
                 },
+                optimizer=optimizer,
+                scheduler=scheduler,
             )
             print(
                 f"Wall-clock limit reached; current weights saved to {output / 'best.pt'}. "
-                "Incomplete epoch metrics omitted; best validated checkpoint preserved.",
+                "Resume from last.pt to repeat the interrupted epoch.",
                 flush=True,
             )
+            break
+        except KeyboardInterrupt:
+            print("Training interrupted; resume from last.pt to repeat this epoch.", flush=True)
             break
         if scheduler is not None:
             scheduler.step()
@@ -325,20 +372,21 @@ def train_epochs(
         history.append(row)
         # Negate MSE so both monitors use the same higher-is-better rule.
         value = row["valid_wp"] if args.monitor == "wp" else -row["valid_mse"]
-        if best is None or value > best + args.min_delta:
-            best, stale = value, 0
-            save_checkpoint(args.output, model, config, row)
+        improved = state["best"] is None or value > state["best"] + args.min_delta
+        if improved:
+            state.update(best=value, stale=0, best_epoch=epoch)
         else:
-            stale += 1
+            state["stale"] += 1
+        save_training_checkpoint(model, optimizer, scheduler, args, config, state, rng, best=improved)
         write_history(args.output, history)
         report_epoch(
             row,
             args.loss,
-            stale,
+            state["stale"],
             args.patience,
             deadline - time.monotonic() if deadline else None,
         )
-        if stale >= args.patience:
+        if state["stale"] >= args.patience:
             print(f"Early stopping on validation {args.monitor}.")
             break
     return history
@@ -346,6 +394,10 @@ def train_epochs(
 
 def fit(args, *, train_groups=None, valid_groups=None):
     """Fit with sampled sequences or explicit disjoint sequence selections."""
+    if getattr(args, "resume", None) is not None:
+        if train_groups is not None or valid_groups is not None:
+            raise ValueError("Resume uses the checkpoint's saved sequence selections")
+        return resume_fit(args)
     same_source = validate_run(args, train_groups, valid_groups)
     device, rng = configure_runtime(args.seed, args.threads, args.device)
     with pq.ParquetFile(args.train) as train, pq.ParquetFile(args.validation) as valid:
@@ -353,7 +405,7 @@ def fit(args, *, train_groups=None, valid_groups=None):
         valid_groups = resolve_groups(valid, args.valid_sequences, rng, valid_groups)
         if same_source and set(train_groups).intersection(valid_groups):
             raise ValueError("Training and validation groups must be disjoint")
-        model, metadata = build_model(args)
+        model, metadata = build_model(args, train_groups=train_groups)
         model.to(device)
         config = write_config(args, device, train_groups, valid_groups, metadata)
         print(
@@ -373,6 +425,32 @@ def fit(args, *, train_groups=None, valid_groups=None):
         )
 
 
+def resume_fit(args):
+    """Restore a run without resampling data or recomputing normalization."""
+    args.resume, checkpoint = load_resume_checkpoint(args.resume)
+    state = checkpoint.get("training_state")
+    if state is None:
+        state = legacy_training_state(args.resume, checkpoint, args)
+    best = validate_resume_output(args, checkpoint, state)
+    device, rng = configure_runtime(args.seed, args.threads, args.device)
+    with pq.ParquetFile(args.train) as train, pq.ParquetFile(args.validation) as valid:
+        train_groups = resolve_groups(train, None, rng, checkpoint["config"]["train_groups"])
+        valid_groups = resolve_groups(valid, None, rng, checkpoint["config"]["valid_groups"])
+        if args.train.samefile(args.validation) and set(train_groups).intersection(valid_groups):
+            raise ValueError("Training and validation groups must be disjoint")
+        model, metadata = restored_model(args, checkpoint)
+        model.to(device)
+        config = write_config(args, device, train_groups, valid_groups, metadata)
+        prepare_resume_output(args, best)
+        if state["history"]:
+            write_history(args.output, state["history"])
+        print(f"Resuming epoch {checkpoint['epoch'] + 1}/{args.epochs} from {args.resume}", flush=True)
+        return train_epochs(
+            model, train, valid, train_groups, valid_groups,
+            args=args, config=config, device=device, rng=rng, checkpoint=checkpoint, state=state,
+        )
+
+
 def add_data_arguments(parser):
     """Add dataset and run-output options."""
     parser.add_argument("--train", type=Path, default=Path("datasets/train.parquet"))
@@ -380,6 +458,11 @@ def add_data_arguments(parser):
         "--validation", type=Path, default=Path("datasets/valid.parquet")
     )
     parser.add_argument("--output", type=Path, default=Path("models/runs/gru"))
+    parser.add_argument("--resume", type=Path, help="run directory or complete-epoch checkpoint")
+    parser.add_argument(
+        "--additional-epochs", type=positive_int,
+        help="resume for this many more epochs with a fresh LR schedule and patience counter",
+    )
     parser.add_argument(
         "--train-sequences", type=positive_int, help="default: all sequences"
     )
@@ -398,7 +481,11 @@ def add_baseline_arguments(parser):
     parser.add_argument("--input-scale", type=float, default=1.0)
     parser.add_argument(
         "--ema-spans", type=positive_int, nargs="+",
-        help="EMA spans in rows (default: 64); ewma accepts one, ema_std/temporal accept multiple",
+        help="EMA spans for ewma, ema_std, temporal, or adaptive_ema (default: 64; adaptive minimum: 2)",
+    )
+    parser.add_argument(
+        "--volatility-span", type=positive_int,
+        help="EW span for adaptive_ema's lagged input-change volatility (default: 256)",
     )
     parser.add_argument(
         "--lags", type=positive_int, nargs="+",
@@ -425,9 +512,10 @@ def add_model_arguments(parser):
     parser.add_argument(
         "--features",
         dest="feature_engineering",
-        choices=("none", *FEATURE_CALLBACKS),
+        choices=("none", *(name for name in FEATURE_CALLBACKS if name != "combined")),
+        nargs="+",
         default="none",
-        help="causal GRU/LSTM/linear/MLP features; temporal appends EMA means, "
+        help="causal GRU/LSTM/linear/MLP/TCN features; temporal appends EMA means, "
         "EMA standard deviations, and optional lags; ema_std appends only standard deviations",
     )
     parser.add_argument(
@@ -574,6 +662,10 @@ def parse_args(argv=None):
     add_training_arguments(parser)
     args = parser.parse_args(argv)
     try:
+        if args.resume is not None:
+            args = resume_arguments(parser, argv, args)
+        elif args.additional_epochs is not None:
+            raise ValueError("--additional-epochs requires --resume")
         validate_model_options(args)
         validate_training_options(args)
     except ValueError as error:

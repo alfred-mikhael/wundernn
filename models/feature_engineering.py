@@ -12,6 +12,7 @@ from typing import NamedTuple
 import torch
 from torch import nn
 
+from models.adaptive_ema import EMABank
 from utils import FEATURE_COLUMNS, N_FEATURES
 
 
@@ -43,18 +44,69 @@ def exponential_moving_average(features, alpha, state=None):
 
 
 class EWMAFeatures:
-    """Append x_t - EWMA_t for all inputs, including x_t in the update."""
+    """Append x_t - EWMA_t for each span, ordered by span then input.
+
+    Include the current row in every update. The legacy span argument and
+    single-span state shape remain supported for existing callers.
+    """
 
     output_size = 2 * N_FEATURES
 
-    def __init__(self, span=64):
-        if not isinstance(span, int) or span < 1:
-            raise ValueError("EWMA span must be a positive integer")
-        self.span = span
+    def __init__(self, span=None, *, spans=None):
+        if span is not None and spans is not None:
+            raise ValueError("Specify span or spans, not both")
+        self.spans = positive_offsets(
+            (64 if span is None else span,) if spans is None else spans, "spans",
+        )
+        if not self.spans:
+            raise ValueError("spans must not be empty")
+        self.span = self.spans[0] if len(self.spans) == 1 else None
+        self.output_size = N_FEATURES * (1 + len(self.spans))
 
     def __call__(self, features, state=None):
-        averages, state = exponential_moving_average(features, 2.0 / (self.span + 1), state)
-        return torch.cat((features, features - averages), dim=-1), state
+        if len(self.spans) == 1:
+            averages, state = exponential_moving_average(features, 2.0 / (self.span + 1), state)
+            return torch.cat((features, features - averages), dim=-1), state
+        expanded = features.unsqueeze(2).expand(-1, -1, len(self.spans), -1)
+        alpha = features.new_tensor([2.0 / (span + 1) for span in self.spans]).view(1, -1, 1)
+        averages, state = exponential_moving_average(expanded, alpha, state)
+        deviations = (expanded - averages).flatten(start_dim=2)
+        return torch.cat((features, deviations), dim=-1), state
+
+
+class AdaptiveEMAFeatures(nn.Module):
+    """Append deviations from a volatility-adaptive EMA in input units.
+
+    Volatility is the EW RMS of training-standardized input differences,
+    pooled across channels per sequence. The previous row's volatility sets
+    the half-life multiplier to clip(reference / volatility, 0.25, 4).
+    Calibration must be fitted on training data and is persisted in metadata.
+    """
+
+    def __init__(self, *, calibration, spans=(64,)):
+        super().__init__()
+        self.spans = positive_offsets(spans, "spans")
+        if not self.spans:
+            raise ValueError("spans must not be empty")
+        if min(self.spans) < 2:
+            raise ValueError("Adaptive EMA spans must be at least 2")
+        mean, scale = normalization_tensors((calibration["raw_mean"], calibration["raw_scale"]))
+        reference = calibration["reference_volatility"]
+        if not math.isfinite(reference) or reference <= 0:
+            raise ValueError("reference_volatility must be finite and positive")
+        positive_offsets([calibration["volatility_span"]], "volatility_span")
+        if calibration["volatility_scaling"] != "inverse" or list(calibration["horizon_ratio_bounds"]) != [0.25, 4.0]:
+            raise ValueError("Adaptive EMA requires inverse scaling with bounds [0.25, 4]")
+        self.calibration = dict(calibration, raw_mean=mean.tolist(), raw_scale=scale.tolist())
+        self.bank = EMABank([dict(span=span, adaptive=True) for span in self.spans], self.calibration)
+        self.output_size = N_FEATURES * (1 + len(self.spans))
+
+    def forward(self, features, state=None):
+        if features.ndim != 3 or features.shape[-1] != N_FEATURES or features.shape[1] == 0:
+            raise ValueError(f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]")
+        blocks, state = self.bank(features, state)
+        deviations = (blocks[:, :, 1:] * self.bank.raw_scale).flatten(start_dim=2)
+        return torch.cat((features, deviations), dim=-1), state
 
 
 class RandomEMAFeatures(nn.Module):
@@ -310,7 +362,51 @@ class MultiscaleFeatures:
         )
 
 
+class CombinedFeatureState(tuple):
+    """Independent callback states with the trainer's detach interface."""
+
+    def detach(self):
+        return CombinedFeatureState(None if state is None else state.detach() for state in self)
+
+
+class CombinedFeatures(nn.Module):
+    """Apply callbacks to the same inputs, retaining original inputs once.
+
+    Components are ordered dictionaries with name and parameters entries.
+    random_ema returns projections only; other callbacks prefix their outputs
+    with the original inputs. Overlapping engineered statistics are retained.
+    """
+
+    def __init__(self, components):
+        super().__init__()
+        self.components = components
+        self.callbacks = []
+        self.output_size = N_FEATURES
+        for index, component in enumerate(components):
+            name = component["name"]
+            if name == "combined":
+                raise ValueError("Nested combined features are not supported")
+            callback = FEATURE_CALLBACKS[name](**component.get("parameters", {}))
+            if isinstance(callback, nn.Module):
+                self.add_module(f"component_{index}", callback)
+            self.callbacks.append(callback)
+            self.output_size += callback.output_size - (0 if name == "random_ema" else N_FEATURES)
+
+    def forward(self, features, state=None):
+        states = [None] * len(self.callbacks) if state is None else state
+        if len(states) != len(self.callbacks):
+            raise ValueError("Expected one state per feature callback")
+        outputs, next_states = [features], []
+        for component, callback, previous in zip(self.components, self.callbacks, states):
+            output, next_state = callback(features, previous)
+            outputs.append(output if component["name"] == "random_ema" else output[..., N_FEATURES:])
+            next_states.append(next_state)
+        return torch.cat(outputs, dim=-1), CombinedFeatureState(next_states)
+
+
 FEATURE_CALLBACKS = {
+    "adaptive_ema": AdaptiveEMAFeatures,
+    "combined": CombinedFeatures,
     "ema_std": EMAStdFeatures,
     "lags": LagFeatures,
     "temporal": TemporalFeatures,

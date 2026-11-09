@@ -31,14 +31,29 @@ def write_config(args, device, train_groups, valid_groups, model_metadata):
     return config
 
 
-def save_checkpoint(output, model, config, metrics):
-    """Save the existing inference-checkpoint format for the best epoch."""
-    torch.save(
-        {
-            "model_state_dict": model.state_dict(),
-            "config": config,
-            "epoch": metrics["epoch"],
-            "metrics": metrics,
-        },
-        output / "best.pt",
-    )
+def save_checkpoint(
+    output, model, config, metrics, *, optimizer=None, scheduler=None,
+    filename="best.pt", training_state=None,
+):
+    """Save model and matching optimization state in one checkpoint."""
+    checkpoint = {
+        "model_state_dict": model.state_dict(),
+        "optimizer_state_dict": None if optimizer is None else optimizer.state_dict(),
+        "scheduler_state_dict": None if scheduler is None else scheduler.state_dict(),
+        "config": config,
+        "epoch": metrics["epoch"],
+        "metrics": metrics,
+    }
+    if training_state is not None:
+        checkpoint["training_state"] = training_state
+    write_checkpoint(output / filename, checkpoint)
+
+
+def write_checkpoint(path, checkpoint):
+    """Replace a checkpoint only after its temporary file is fully written."""
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    try:
+        torch.save(checkpoint, temporary)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
