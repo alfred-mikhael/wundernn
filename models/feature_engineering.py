@@ -173,6 +173,9 @@ class UpdateAgeFeatures:
 
     output_size = N_FEATURES + 16
 
+    def __init__(self, *, log_ages=True):
+        self.log_ages = log_ages
+
     def __call__(self, features, state=None):
         previous = features[:, 0] if state is None else state.previous
         initial_ages = (
@@ -195,9 +198,21 @@ class UpdateAgeFeatures:
             last_updates = torch.where(flags, positions, -initial_ages.unsqueeze(1))
             ages = positions - last_updates.cummax(dim=1).values
         return (
-            torch.cat((features, flags.to(features.dtype), ages.log1p()), dim=-1),
+            torch.cat((features, flags.to(features.dtype), ages.log1p() if self.log_ages else ages), dim=-1),
             UpdateAgeState(features[:, -1], ages[:, -1]),
         )
+
+
+class StalenessFeatures(UpdateAgeFeatures):
+    """Append eight group-change flags and eight raw row counts since change.
+
+    Groups are i0 p/v/dp/dv followed by i1 p/v/dp/dv. First-row flags and
+    ages are zero; a change resets that group's age to zero. Auxiliary inputs
+    remain in the original input block and do not define update groups.
+    """
+
+    def __init__(self):
+        super().__init__(log_ages=False)
 
 
 class EMAStatisticsState(NamedTuple):
@@ -289,6 +304,79 @@ class TemporalFeatures:
             parts.extend((means, stds))
         parts.append(lagged[..., N_FEATURES:])
         return torch.cat(parts, dim=-1), TemporalState(statistics, lag_state)
+
+
+class LocalStandardFeatures(nn.Module):
+    """Return raw inputs, locally standardized market inputs, and market EW stds.
+
+    Only the 104 instrument channels are standardized. Current-row statistics
+    are causal; means start at the first row and variances at zero. The scale
+    floor is 1% of each channel's sampled training standard deviation (with
+    the calibration's unit-scale fallback for constant channels).
+    """
+
+    market_size = N_FEATURES - 8
+    output_size = N_FEATURES + 2 * market_size
+
+    def __init__(self, calibration, span=64):
+        super().__init__()
+        positive_offsets((span,), "span")
+        if span < 2:
+            raise ValueError("Local standardization span must be at least 2")
+        self.span = span
+        self.calibration = calibration
+        scale = torch.tensor(calibration["raw_scale"], dtype=torch.float32)
+        if scale.shape != (N_FEATURES,) or not torch.isfinite(scale).all() or (scale <= 0).any():
+            raise ValueError("Expected finite positive training scales for every input")
+        self.register_buffer("scale_floor", 0.01 * scale[:self.market_size])
+
+    def forward(self, features, state=None):
+        market = features[..., :self.market_size]
+        means, stds, state = exponential_moving_statistics(market, (self.span,), state)
+        standardized = (market - means) / torch.maximum(stds, self.scale_floor)
+        return torch.cat((features, standardized, stds), dim=-1), state
+
+
+class SignedDifferencesState(NamedTuple):
+    previous: torch.Tensor
+    statistics: EMAStatisticsState
+
+    def detach(self):
+        return SignedDifferencesState(self.previous.detach(), self.statistics.detach())
+
+
+class NormalizedSignedDifferences:
+    """Append (x_t - x_(t-1)) / max(EW_std(x)_t, 1e-6) for all inputs.
+
+    The denominator is the square root of the shared exponentially weighted
+    variance of input levels, not of differences. alpha=2/(span+1); the
+    current row participates in the variance update. Initialize means from
+    the first row and variances to zero, with first-row differences zero.
+    Process warm-up and carry both previous inputs and statistics between
+    chunks. Passing state=None starts an independent sequence.
+    """
+
+    output_size = 2 * N_FEATURES
+
+    def __init__(self, span=64):
+        positive_offsets((span,), "span")
+        if span < 2:
+            raise ValueError("Signed-differences volatility span must be at least 2")
+        self.span = span
+
+    def __call__(self, features, state=None):
+        if features.ndim != 3 or features.shape[-1] != N_FEATURES or features.shape[1] == 0:
+            raise ValueError(f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]")
+        previous = features[:, 0] if state is None else state.previous
+        preceding = torch.cat((previous.unsqueeze(1), features[:, :-1]), dim=1)
+        _, stds, statistics = exponential_moving_statistics(
+            features, (self.span,), None if state is None else state.statistics,
+        )
+        differences = (features - preceding) / stds.clamp_min(1e-6)
+        return (
+            torch.cat((features, differences), dim=-1),
+            SignedDifferencesState(features[:, -1], statistics),
+        )
 
 
 class EMAStdFeatures:
@@ -405,6 +493,9 @@ class CombinedFeatures(nn.Module):
 
 
 FEATURE_CALLBACKS = {
+    "signed_differences": NormalizedSignedDifferences,
+    "staleness": StalenessFeatures,
+    "local_standard": LocalStandardFeatures,
     "adaptive_ema": AdaptiveEMAFeatures,
     "combined": CombinedFeatures,
     "ema_std": EMAStdFeatures,

@@ -49,7 +49,45 @@ class CausalResidualBlock(nn.Module):
         return output, combined[..., -self.context :]
 
 
-class TCNRegressor(nn.Module):
+class CausalTCN(nn.Module):
+    """Streaming temporal encoder with configurable input and output widths."""
+
+    def __init__(self, input_size, output_size, channels=64, num_blocks=4,
+                 kernel_size=3, dropout=0.1):
+        super().__init__()
+        if input_size <= 0 or output_size <= 0 or channels <= 0 or num_blocks <= 0 or kernel_size < 2:
+            raise ValueError("TCN widths and block count must be positive; kernel size must be at least 2")
+        self.input_projection = nn.Linear(input_size, channels)
+        self.blocks = nn.ModuleList(
+            CausalResidualBlock(channels, kernel_size, 2**index, dropout)
+            for index in range(num_blocks)
+        )
+        self.layernorm = nn.LayerNorm(channels)
+        self.dropout = nn.Dropout(p=dropout)
+        self.head = nn.Linear(channels, output_size)
+
+    @property
+    def receptive_field(self):
+        """Convolution window in rows; excludes history inside feature callbacks."""
+        return 1 + sum(block.context for block in self.blocks)
+
+    def forward(self, features, buffers=None):
+        width = self.input_projection.in_features
+        if features.ndim != 3 or features.shape[-1] != width or features.shape[1] == 0:
+            raise ValueError(f"Expected nonempty features with shape [batch, steps, {width}]")
+        buffers = (None,) * len(self.blocks) if buffers is None else buffers
+        if len(buffers) != len(self.blocks):
+            raise ValueError(f"Expected {len(self.blocks)} TCN state buffers")
+        output = self.input_projection(features).transpose(1, 2)
+        next_buffers = []
+        for block, buffer in zip(self.blocks, buffers):
+            output, buffer = block(output, buffer)
+            next_buffers.append(buffer)
+        encoded = self.head(self.dropout(self.layernorm(output.transpose(1, 2))))
+        return encoded, tuple(next_buffers)
+
+
+class TCNRegressor(CausalTCN):
     """Causal TCN with state that preserves exact context between chunks.
 
     Defaults use 64 channels and four residual blocks with dilations 1, 2, 4,
@@ -63,12 +101,6 @@ class TCNRegressor(nn.Module):
         self, channels=64, num_blocks=4, kernel_size=3, dropout=0.1,
         *, compute_features=None,
     ):
-        super().__init__()
-        if channels <= 0 or num_blocks <= 0 or kernel_size < 2:
-            raise ValueError(
-                "channels and num_blocks must be positive; kernel_size must be at least 2"
-            )
-        self.compute_features = compute_features
         input_size = (
             N_FEATURES if compute_features is None
             else getattr(compute_features, "output_size", None)
@@ -82,19 +114,10 @@ class TCNRegressor(nn.Module):
             raise ValueError(
                 "compute_features must be callable with a positive integer output_size"
             )
-        self.input_projection = nn.Linear(input_size, channels)
-        self.blocks = nn.ModuleList(
-            CausalResidualBlock(channels, kernel_size, 2**index, dropout)
-            for index in range(num_blocks)
+        super().__init__(
+            input_size, len(TARGET_COLUMNS), channels, num_blocks, kernel_size, dropout,
         )
-        self.layernorm = nn.LayerNorm(channels)
-        self.dropout = nn.Dropout(p=dropout)
-        self.head = nn.Linear(channels, len(TARGET_COLUMNS))
-
-    @property
-    def receptive_field(self):
-        """Convolution window in rows; excludes history inside feature callbacks."""
-        return 1 + sum(block.context for block in self.blocks)
+        self.compute_features = compute_features
 
     def forward(self, features, hidden=None):
         if features.ndim != 3 or features.shape[-1] != N_FEATURES:
@@ -103,9 +126,7 @@ class TCNRegressor(nn.Module):
             )
         if features.shape[1] == 0:
             raise ValueError("Expected at least one input step")
-        buffers = (None,) * len(self.blocks) if hidden is None else hidden.buffers
-        if len(buffers) != len(self.blocks):
-            raise ValueError(f"Expected {len(self.blocks)} TCN state buffers")
+        buffers = None if hidden is None else hidden.buffers
         feature_state = None if hidden is None else hidden.features
         if self.compute_features is not None:
             expected = (*features.shape[:2], self.input_projection.in_features)
@@ -114,10 +135,5 @@ class TCNRegressor(nn.Module):
                 raise ValueError(
                     f"Feature callback must return features with shape {expected}"
                 )
-        output = self.input_projection(features).transpose(1, 2)
-        next_buffers = []
-        for block, buffer in zip(self.blocks, buffers):
-            output, buffer = block(output, buffer)
-            next_buffers.append(buffer)
-        predictions = self.head(self.dropout(self.layernorm(output.transpose(1, 2))))
-        return predictions, TCNState(tuple(next_buffers), feature_state)
+        predictions, next_buffers = super().forward(features, buffers)
+        return predictions, TCNState(next_buffers, feature_state)

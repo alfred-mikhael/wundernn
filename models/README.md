@@ -108,6 +108,63 @@ learning-rate, and early-stopping options. CUDA is used when available with
 `--device auto`. A fixed seed helps repeatability but does not guarantee identical
 results across hardware or library versions.
 
+## GRU with learned TCN features
+
+`GRUWithTCNFeatures` runs a causal TCN on the input channels and appends its
+learned `k`-dimensional representation to the GRU inputs. Engineered features
+are computed once and supplied to both networks. The existing GRU prediction
+head also receives these concatenated inputs through its skip connection.
+Both networks train jointly with the selected prediction loss.
+
+```bash
+python -m models.train --model gru_tcn --tcn-features 32 \
+  --features ema_std --ema-spans 4 16 64 \
+  --loss weighted_clipped_mse --output models/runs/gru_tcn_ema_std
+```
+
+`--tcn-features` sets `k` (default 32). `--tcn-channels`, `--tcn-blocks`, and
+`--tcn-kernel-size` configure the encoder independently of the GRU's
+`--hidden-size` and `--layers`. Defaults use 64 TCN channels and four blocks,
+covering the current row plus 30 previous rows. Omit `--features` for raw
+inputs only; optional `--normalize` runs before feature engineering and both
+networks. `--dropout` applies to the TCN and existing GRU readout.
+
+TCN buffers, engineered-feature state, and GRU hidden state carry across
+chunks, detach together during training, and reset for each sequence.
+Configuration and checkpoints support the standard `--resume` workflow.
+Run the CPU checks with `python -m unittest models.test_gru_tcn -v`.
+
+## Causally standardized GRU
+
+```bash
+python -m models.train --model gru_local --ema-spans 64 \
+  --loss weighted_clipped_mse --batch-size 128 \
+  --output models/runs/gru_local64
+```
+
+This experiment uses the existing two-layer, 128-unit GRU and prediction head.
+The recurrence receives only the 104 instrument channels, transformed as
+`(input - EW mean) / max(EW std, scale_floor)`. The head receives the normalized
+GRU output, all 112 raw inputs (including unchanged a0–a7), and 104 EW standard
+deviations. Targets and predictions are not rescaled. `--normalize` and other
+feature combinations are intentionally unsupported for this experiment.
+
+One EMA span is supported, defaulting to 64 rows, with alpha `2/(span+1)`.
+Statistics include the current row, initialize means from the first row and
+variances to zero, process warm-up, carry across chunks, and reset per sequence.
+No future rows or complete-sequence statistics enter the running normalization.
+
+The channel-specific scale floor is 1% of sampled training standard deviation.
+Calibration reuses the adaptive EMA training sampler: at most 64 selected
+training sequences and 256 rows per sequence, with no validation data or targets.
+Its existing unit-scale fallback handles near-constant training channels.
+Calibration is saved in configuration and the floor is a model buffer. Resume
+reconstructs the callback from saved settings without recalibrating:
+
+```bash
+python -m models.train --resume models/runs/gru_local64
+```
+
 ## Volatility-adaptive EMA features
 
 Use the existing EMA spans with an adaptive decay rate:

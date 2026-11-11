@@ -3,7 +3,10 @@
 from models.feature_engineering import FEATURE_CALLBACKS
 from models.adaptive_ema import calibrate_adaptive_ema
 from models.architectures.gru import GRURegressor
+from models.architectures.gru_attention import AttentionGRURegressor
 from models.architectures.gru_film import FiLMGRURegressor
+from models.architectures.gru_local import LocalStandardGRURegressor
+from models.architectures.gru_tcn import GRUWithTCNFeatures
 from models.architectures.linear_regression import LinearRegressor
 from models.architectures.esn import ESNRegressor
 from models.architectures.mlp import MLPRegressor
@@ -15,10 +18,13 @@ from models.architectures.transformer import TransformerRegressor
 from utils import FEATURE_COLUMNS, calculate_normalization_constants
 
 MODELS = {
+    "gru_attention": AttentionGRURegressor,
+    "gru_local": LocalStandardGRURegressor,
     "mlp": MLPRegressor,
     "linear": LinearRegressor,
     "esn": ESNRegressor,
     "gru": GRURegressor,
+    "gru_tcn": GRUWithTCNFeatures,
     "gru_film": FiLMGRURegressor,
     "gru_layer_norm": LayerNormGRURegressor,
     "lstm": LSTMRegressor,
@@ -31,6 +37,12 @@ def validate_model_options(args):
     """Apply the default width and reject incompatible architecture options."""
     names = args.feature_engineering
     names = [names] if isinstance(names, str) else names
+    if args.model == "gru_local":
+        if names not in (["none"], ["local_standard"]):
+            raise ValueError("gru_local uses its own local_standard features")
+        names = ["local_standard"]
+    elif "local_standard" in names:
+        raise ValueError("local_standard features require --model gru_local")
     if len(set(names)) != len(names):
         raise ValueError("--features must not contain duplicates")
     if "none" in names and len(names) > 1:
@@ -38,23 +50,27 @@ def validate_model_options(args):
     args.feature_engineering = names[0] if len(names) == 1 else names
     if args.hidden_size is None:
         args.hidden_size = {"transformer": len(FEATURE_COLUMNS), "esn": 256}.get(args.model, 128)
-    if args.model == "transformer" and args.hidden_size % args.attention_heads:
+    if args.model in ("transformer", "gru_attention") and args.hidden_size % args.attention_heads:
         raise ValueError("--hidden-size must be divisible by --attention-heads")
     if args.normalization_cache is not None and not args.normalize:
         raise ValueError("--normalization-cache requires --normalize")
-    if args.normalize and args.model not in ("gru", "gru_film", "lstm", "linear", "esn", "mlp"):
-        raise ValueError("--normalize requires gru, gru_film, lstm, linear, esn, or mlp")
-    if args.feature_engineering != "none" and args.model not in ("gru", "gru_film", "lstm", "linear", "mlp", "tcn"):
-        raise ValueError("--features requires gru, gru_film, lstm, linear, mlp, or tcn")
+    if args.normalize and args.model not in ("gru", "gru_tcn", "gru_attention", "gru_film", "lstm", "linear", "esn", "mlp"):
+        raise ValueError("--normalize requires gru, gru_tcn, gru_film, lstm, linear, esn, or mlp")
+    if args.feature_engineering != "none" and args.model not in ("gru", "gru_tcn", "gru_attention", "gru_film", "gru_local", "lstm", "linear", "mlp", "tcn"):
+        raise ValueError("--features requires gru, gru_tcn, gru_film, gru_local, lstm, linear, mlp, or tcn")
     if getattr(args, "ema_spans", None) is not None:
-        if not set(names).intersection(("ewma", "ema_std", "temporal", "adaptive_ema")):
-            raise ValueError("--ema-spans requires --features ewma, ema_std, temporal, or adaptive_ema")
+        if not set(names).intersection(("ewma", "ema_std", "temporal", "adaptive_ema", "local_standard")):
+            raise ValueError("--ema-spans requires ewma, ema_std, temporal, adaptive_ema, or --model gru_local")
         if len(set(args.ema_spans)) != len(args.ema_spans):
             raise ValueError("--ema-spans must not contain duplicates")
         if "adaptive_ema" in names and min(args.ema_spans) < 2:
             raise ValueError("Adaptive EMA spans must be at least 2")
+        if "local_standard" in names and (len(args.ema_spans) != 1 or args.ema_spans[0] < 2):
+            raise ValueError("gru_local requires one EMA span of at least 2")
     if getattr(args, "volatility_span", None) is not None and "adaptive_ema" not in names:
         raise ValueError("--volatility-span requires --features adaptive_ema")
+    if getattr(args, "signed_differences_volatility", 64) < 2:
+        raise ValueError("--signed-differences-volatility must be at least 2")
     if getattr(args, "lags", None) is not None:
         if not set(names).intersection(("lags", "temporal")):
             raise ValueError("--lags requires --features lags or temporal")
@@ -98,10 +114,18 @@ def feature_metadata(name, compute_features):
         metadata["feature_parameters"] = dict(
             spans=list(compute_features.spans), calibration=compute_features.calibration,
         )
+    if name == "local_standard":
+        metadata.update(
+            feature_parameters=dict(span=compute_features.span, calibration=compute_features.calibration),
+            model_input_count=compute_features.market_size,
+            readout_context_count=len(FEATURE_COLUMNS) + compute_features.market_size,
+        )
     if name in ("ema_std", "temporal"):
         metadata["feature_parameters"]["spans"] = list(compute_features.spans)
     if name in ("lags", "temporal"):
         metadata["feature_parameters"]["lags"] = list(compute_features.lags)
+    if name == "signed_differences":
+        metadata["feature_parameters"]["span"] = compute_features.span
     return metadata
 
 
@@ -125,9 +149,12 @@ def model_kwargs(args, compute_features):
         num_layers=args.layers,
         dropout=args.dropout,
     )
-    if args.model in ("gru", "gru_film", "lstm", "mlp"):
+    if args.model in ("gru", "gru_tcn", "gru_attention", "gru_film", "gru_local", "lstm", "mlp"):
         kwargs["compute_features"] = compute_features
-    elif args.model == "transformer":
+    if args.model == "gru_tcn":
+        kwargs.update(k=args.tcn_features, tcn_channels=args.tcn_channels,
+                      tcn_blocks=args.tcn_blocks, tcn_kernel_size=args.tcn_kernel_size)
+    if args.model in ("transformer", "gru_attention"):
         kwargs.update(
             num_heads=args.attention_heads,
             window_size=args.attention_window,
@@ -145,6 +172,15 @@ def build_features(args, name, *, train_groups=None, normalization_constants=Non
             components.append(dict(name=item, parameters=feature_metadata(item, callback)["feature_parameters"]))
         return FEATURE_CALLBACKS["combined"](components)
     parameters = {}
+    if name == "signed_differences":
+        parameters["span"] = getattr(args, "signed_differences_volatility", 64)
+    if name == "local_standard":
+        if train_groups is None and getattr(args, "train_sequences", None) is not None:
+            raise ValueError("Local standardization calibration requires selected training groups")
+        parameters = dict(
+            span=(getattr(args, "ema_spans", None) or [64])[0],
+            calibration=calibrate_adaptive_ema(args.train, train_groups, seed=args.seed),
+        )
     if name in ("ewma", "ema_std", "temporal", "adaptive_ema"):
         parameters["spans"] = getattr(args, "ema_spans", None) or [64]
     if name == "adaptive_ema":
@@ -180,6 +216,9 @@ def build_model(args, *, compute_features=None, train_groups=None):
     kwargs = model_kwargs(args, compute_features)
     if normalization is not None:
         kwargs["normalization_constants"] = normalization
-    return MODELS[args.model](**kwargs), feature_metadata(
-        args.feature_engineering, compute_features
-    )
+    model = MODELS[args.model](**kwargs)
+    metadata = feature_metadata(args.feature_engineering, compute_features)
+    if args.model == "gru_tcn":
+        metadata["tcn_input_count"] = metadata["model_input_count"]
+        metadata["model_input_count"] = model.gru.input_size
+    return model, metadata

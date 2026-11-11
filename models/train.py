@@ -481,11 +481,17 @@ def add_baseline_arguments(parser):
     parser.add_argument("--input-scale", type=float, default=1.0)
     parser.add_argument(
         "--ema-spans", type=positive_int, nargs="+",
-        help="EMA spans for ewma, ema_std, temporal, or adaptive_ema (default: 64; adaptive minimum: 2)",
+        help="EMA spans for ewma, ema_std, temporal, adaptive_ema, or gru_local "
+        "(default: 64; gru_local takes one span >= 2)",
     )
     parser.add_argument(
         "--volatility-span", type=positive_int,
         help="EW span for adaptive_ema's lagged input-change volatility (default: 256)",
+    )
+    parser.add_argument(
+        "--signed-differences-volatility", type=positive_int, default=64,
+        help="EMA variance span for signed_differences (default: 64, minimum: 2); "
+        "independent of --ema-spans",
     )
     parser.add_argument(
         "--lags", type=positive_int, nargs="+",
@@ -507,6 +513,9 @@ def add_model_arguments(parser):
         choices=MODELS,
         default="gru",
         help="model architecture: GRU (default), auxiliary-conditioned GRU (gru_film), "
+        "GRU with causal readout attention (gru_attention), "
+        "GRU with learned TCN features (gru_tcn), "
+        "locally standardized GRU (gru_local), "
         "GRU with interlayer LayerNorm "
         "and a linear head (gru_layer_norm), LSTM, TCN, Transformer, linear, ESN, or MLP",
     )
@@ -523,7 +532,7 @@ def add_model_arguments(parser):
         "--normalize",
         action="store_true",
         help="standardize inputs using all training rows, including warm-up "
-        "(gru, gru_film, lstm, linear, esn, mlp; default: disabled)",
+        "(gru, gru_tcn, gru_film, lstm, linear, esn, mlp; default: disabled)",
     )
     parser.add_argument(
         "--normalization-cache",
@@ -547,13 +556,19 @@ def add_model_arguments(parser):
         "--attention-heads",
         type=positive_int,
         default=2,
-        help="Transformer attention heads; must divide model width (default: 2)",
+        help="Transformer/GRU attention heads; must divide model width (default: 2)",
     )
     parser.add_argument(
         "--attention-window",
         type=positive_int,
         default=32,
-        help="Transformer attention rows per layer, including the current row (default: 32)",
+        help="Transformer/GRU attention window including the current row (default: 32)",
+    )
+    parser.add_argument(
+        "--tcn-features",
+        type=positive_int,
+        default=32,
+        help="learned TCN feature dimension k for gru_tcn (default: 32)",
     )
     parser.add_argument(
         "--tcn-channels",
