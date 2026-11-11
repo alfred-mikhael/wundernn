@@ -1,0 +1,8 @@
+{
+  "data": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/datasets/train.parquet",
+  "sequences": 10607,
+  "max_lag": 1000,
+  "definition": "corr(t0[s], t1[s + lag])",
+  "aggregation": "Pearson over all within-sequence pairs at each lag",
+  "rows": "All rows including warm-up; no clipping or weighting"
+}

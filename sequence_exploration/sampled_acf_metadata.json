@@ -1,0 +1,24 @@
+{
+  "data": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/datasets/train.parquet",
+  "sequences": 10607,
+  "seed": 42,
+  "samples": [
+    {
+      "row_group": 946,
+      "seq_ix": 196413200
+    },
+    {
+      "row_group": 6943,
+      "seq_ix": 1421501321
+    },
+    {
+      "row_group": 8208,
+      "seq_ix": 1675942545
+    }
+  ],
+  "max_lag": 1000,
+  "rows": "All rows including warm-up; no clipping or weighting",
+  "cross_correlation": "corr(t0[s], t1[s + lag]) separately per sampled sequence",
+  "acf": "corr(target[s], target[s + lag]) pooled over all within-sequence pairs",
+  "normalization": "Lag-specific Pearson means and variances, no per-sequence centering"
+}
