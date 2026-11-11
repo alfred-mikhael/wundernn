@@ -1,7 +1,8 @@
 """Causal feature callbacks for GRURegressor.
 
 Callbacks expose output_size and accept (features, state=None), returning
-(augmented_features, next_state). Features have shape [batch, steps, 112].
+(augmented_features, next_state). Inputs default to all 112 columns; optional
+feature_columns selects an ordered subset for instrument-specific callbacks.
 State belongs to the caller, supports detach(), and resets with None at each
 sequence boundary. All rows, including warm-up, must be processed in order.
 """
@@ -20,7 +21,8 @@ def normalization_tensors(constants=None):
     """Validate training statistics and use identity scales for constant inputs."""
     mean, std = (
         (torch.zeros(N_FEATURES), torch.ones(N_FEATURES))
-        if constants is None else constants
+        if constants is None
+        else constants
     )
     mean = torch.as_tensor(mean, dtype=torch.float32).detach().clone()
     std = torch.as_tensor(std, dtype=torch.float32).detach().clone()
@@ -52,23 +54,28 @@ class EWMAFeatures:
 
     output_size = 2 * N_FEATURES
 
-    def __init__(self, span=None, *, spans=None):
+    def __init__(self, span=None, *, spans=None, feature_columns=FEATURE_COLUMNS):
         if span is not None and spans is not None:
             raise ValueError("Specify span or spans, not both")
         self.spans = positive_offsets(
-            (64 if span is None else span,) if spans is None else spans, "spans",
+            (64 if span is None else span,) if spans is None else spans,
+            "spans",
         )
         if not self.spans:
             raise ValueError("spans must not be empty")
         self.span = self.spans[0] if len(self.spans) == 1 else None
-        self.output_size = N_FEATURES * (1 + len(self.spans))
+        self.output_size = len(feature_columns) * (1 + len(self.spans))
 
     def __call__(self, features, state=None):
         if len(self.spans) == 1:
-            averages, state = exponential_moving_average(features, 2.0 / (self.span + 1), state)
+            averages, state = exponential_moving_average(
+                features, 2.0 / (self.span + 1), state
+            )
             return torch.cat((features, features - averages), dim=-1), state
         expanded = features.unsqueeze(2).expand(-1, -1, len(self.spans), -1)
-        alpha = features.new_tensor([2.0 / (span + 1) for span in self.spans]).view(1, -1, 1)
+        alpha = features.new_tensor([2.0 / (span + 1) for span in self.spans]).view(
+            1, -1, 1
+        )
         averages, state = exponential_moving_average(expanded, alpha, state)
         deviations = (expanded - averages).flatten(start_dim=2)
         return torch.cat((features, deviations), dim=-1), state
@@ -83,27 +90,50 @@ class AdaptiveEMAFeatures(nn.Module):
     Calibration must be fitted on training data and is persisted in metadata.
     """
 
-    def __init__(self, *, calibration, spans=(64,)):
+    def __init__(self, *, calibration, spans=(64,), feature_columns=FEATURE_COLUMNS):
         super().__init__()
         self.spans = positive_offsets(spans, "spans")
         if not self.spans:
             raise ValueError("spans must not be empty")
         if min(self.spans) < 2:
             raise ValueError("Adaptive EMA spans must be at least 2")
-        mean, scale = normalization_tensors((calibration["raw_mean"], calibration["raw_scale"]))
+        mean, scale = normalization_tensors(
+            (calibration["raw_mean"], calibration["raw_scale"])
+        )
         reference = calibration["reference_volatility"]
         if not math.isfinite(reference) or reference <= 0:
             raise ValueError("reference_volatility must be finite and positive")
         positive_offsets([calibration["volatility_span"]], "volatility_span")
-        if calibration["volatility_scaling"] != "inverse" or list(calibration["horizon_ratio_bounds"]) != [0.25, 4.0]:
-            raise ValueError("Adaptive EMA requires inverse scaling with bounds [0.25, 4]")
-        self.calibration = dict(calibration, raw_mean=mean.tolist(), raw_scale=scale.tolist())
-        self.bank = EMABank([dict(span=span, adaptive=True) for span in self.spans], self.calibration)
-        self.output_size = N_FEATURES * (1 + len(self.spans))
+        if calibration["volatility_scaling"] != "inverse" or list(
+            calibration["horizon_ratio_bounds"]
+        ) != [0.25, 4.0]:
+            raise ValueError(
+                "Adaptive EMA requires inverse scaling with bounds [0.25, 4]"
+            )
+        self.calibration = dict(
+            calibration, raw_mean=mean.tolist(), raw_scale=scale.tolist()
+        )
+        indices = [FEATURE_COLUMNS.index(column) for column in feature_columns]
+        branch_calibration = dict(
+            self.calibration,
+            raw_mean=mean[indices].tolist(),
+            raw_scale=scale[indices].tolist(),
+        )
+        self.bank = EMABank(
+            [dict(span=span, adaptive=True) for span in self.spans], branch_calibration
+        )
+        self.input_size = len(feature_columns)
+        self.output_size = self.input_size * (1 + len(self.spans))
 
     def forward(self, features, state=None):
-        if features.ndim != 3 or features.shape[-1] != N_FEATURES or features.shape[1] == 0:
-            raise ValueError(f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]")
+        if (
+            features.ndim != 3
+            or features.shape[-1] != self.input_size
+            or features.shape[1] == 0
+        ):
+            raise ValueError(
+                f"Expected nonempty features with shape [batch, steps, {self.input_size}]"
+            )
         blocks, state = self.bank(features, state)
         deviations = (blocks[:, :, 1:] * self.bank.raw_scale).flatten(start_dim=2)
         return torch.cat((features, deviations), dim=-1), state
@@ -123,31 +153,59 @@ class RandomEMAFeatures(nn.Module):
     tensor across chunks, including warm-up. Sampling uses a local generator.
     """
 
-    def __init__(self, num_features=1024, min_half_life=1.0, max_half_life=4096.0, seed=42):
+    def __init__(
+        self,
+        num_features=1024,
+        min_half_life=1.0,
+        max_half_life=4096.0,
+        seed=42,
+        *,
+        feature_columns=FEATURE_COLUMNS,
+    ):
         super().__init__()
-        if not isinstance(num_features, int) or isinstance(num_features, bool) or num_features < 1:
+        if (
+            not isinstance(num_features, int)
+            or isinstance(num_features, bool)
+            or num_features < 1
+        ):
             raise ValueError("num_features must be a positive integer")
-        if (not math.isfinite(min_half_life) or not math.isfinite(max_half_life)
-                or not 0 < min_half_life <= max_half_life):
-            raise ValueError("EMA half-lives must be finite with 0 < minimum <= maximum")
+        if (
+            not math.isfinite(min_half_life)
+            or not math.isfinite(max_half_life)
+            or not 0 < min_half_life <= max_half_life
+        ):
+            raise ValueError(
+                "EMA half-lives must be finite with 0 < minimum <= maximum"
+            )
         self.output_size = num_features
         self.num_features = num_features
         self.min_half_life = float(min_half_life)
         self.max_half_life = float(max_half_life)
         self.seed = seed
+        self.input_size = len(feature_columns)
         generator = torch.Generator().manual_seed(seed)
         logarithms = torch.empty(num_features).uniform_(
-            math.log(min_half_life), math.log(max_half_life), generator=generator,
+            math.log(min_half_life),
+            math.log(max_half_life),
+            generator=generator,
         )
         half_lives = logarithms.exp().clamp(min_half_life, max_half_life)
-        projection = torch.randn(N_FEATURES, num_features, generator=generator) / math.sqrt(N_FEATURES)
+        projection = torch.randn(
+            self.input_size, num_features, generator=generator
+        ) / math.sqrt(self.input_size)
         self.register_buffer("projection", projection)
         self.register_buffer("half_lives", half_lives)
         self.register_buffer("alpha", -torch.expm1(-math.log(2.0) / half_lives))
 
     def forward(self, features, state=None):
-        if features.ndim != 3 or features.shape[-1] != N_FEATURES or features.shape[1] == 0:
-            raise ValueError(f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]")
+        if (
+            features.ndim != 3
+            or features.shape[-1] != self.input_size
+            or features.shape[1] == 0
+        ):
+            raise ValueError(
+                f"Expected nonempty features with shape [batch, steps, {self.input_size}]"
+            )
         expected = (features.shape[0], self.output_size)
         if state is not None and state.shape != expected:
             raise ValueError(f"Expected EMA state with shape {expected}")
@@ -173,21 +231,27 @@ class UpdateAgeFeatures:
 
     output_size = N_FEATURES + 16
 
-    def __init__(self, *, log_ages=True):
+    def __init__(self, *, log_ages=True, feature_columns=FEATURE_COLUMNS):
         self.log_ages = log_ages
+        groups = {}
+        for index, column in enumerate(feature_columns):
+            if column.startswith("i"):
+                groups.setdefault(column.rstrip("0123456789"), []).append(index)
+        self.groups = tuple(groups.values())
+        self.output_size = len(feature_columns) + 2 * len(self.groups)
 
     def __call__(self, features, state=None):
         previous = features[:, 0] if state is None else state.previous
         initial_ages = (
-            features.new_zeros(features.shape[0], 8)
-            if state is None else state.ages + 1
+            features.new_zeros(features.shape[0], len(self.groups))
+            if state is None
+            else state.ages + 1
         )
         preceding = torch.cat((previous.unsqueeze(1), features[:, :-1]), dim=1)
-        changes = (features != preceding)[..., :104]
-        flags = torch.stack([
-            group.any(dim=-1)
-            for group in changes.split((22, 22, 4, 4, 22, 22, 4, 4), dim=-1)
-        ], dim=-1)
+        changes = features != preceding
+        flags = torch.stack(
+            [changes[..., indices].any(dim=-1) for indices in self.groups], dim=-1
+        )
         if features.shape[1] == 1:
             ages = torch.where(flags, 0.0, initial_ages.unsqueeze(1))
         else:
@@ -198,7 +262,14 @@ class UpdateAgeFeatures:
             last_updates = torch.where(flags, positions, -initial_ages.unsqueeze(1))
             ages = positions - last_updates.cummax(dim=1).values
         return (
-            torch.cat((features, flags.to(features.dtype), ages.log1p() if self.log_ages else ages), dim=-1),
+            torch.cat(
+                (
+                    features,
+                    flags.to(features.dtype),
+                    ages.log1p() if self.log_ages else ages,
+                ),
+                dim=-1,
+            ),
             UpdateAgeState(features[:, -1], ages[:, -1]),
         )
 
@@ -211,8 +282,8 @@ class StalenessFeatures(UpdateAgeFeatures):
     remain in the original input block and do not define update groups.
     """
 
-    def __init__(self):
-        super().__init__(log_ages=False)
+    def __init__(self, *, feature_columns=FEATURE_COLUMNS):
+        super().__init__(log_ages=False, feature_columns=feature_columns)
 
 
 class EMAStatisticsState(NamedTuple):
@@ -223,42 +294,109 @@ class EMAStatisticsState(NamedTuple):
         return EMAStatisticsState(self.mean.detach(), self.variance.detach())
 
 
-def exponential_moving_statistics(features, spans, state=None):
+def update_moving_variance(row, mean, variance, alpha, decay):
+    """Advance independent EW statistics using the previous mean's deviation."""
+    delta = row - mean
+    mean = mean + alpha * delta
+    variance = decay * (variance + alpha * delta.square())
+    return mean, variance
+
+
+def variance_standard_deviation(variance):
+    """Take square roots with finite gradients at zero variance."""
+    positive = variance > 0
+    stds = torch.where(positive, variance, 1.0).sqrt()
+    return torch.where(positive, stds, 0.0)
+
+
+def exponential_moving_statistics(
+    features, spans, state=None, *, return_means=True, alpha=None, decay=None,
+):
     """Causal population EW means/stds, initialized with the first row and zero variance."""
-    alpha = features.new_tensor([2.0 / (span + 1) for span in spans]).view(1, -1, 1)
-    mean = features[:, 0].unsqueeze(1).expand(-1, len(spans), -1) if state is None else state.mean
+    if alpha is None:
+        alpha = features.new_tensor([2.0 / (span + 1) for span in spans]).view(1, -1, 1)
+    if decay is None:
+        decay = 1 - alpha
+    mean = (
+        features[:, 0].unsqueeze(1).expand(-1, len(spans), -1)
+        if state is None
+        else state.mean
+    )
     variance = torch.zeros_like(mean) if state is None else state.variance
     means, variances = [], []
     for row in features.unbind(dim=1):
-        delta = row.unsqueeze(1) - mean
-        mean = mean + alpha * delta
-        variance = (1 - alpha) * (variance + alpha * delta.square())
-        means.append(mean)
+        mean, variance = update_moving_variance(
+            row.unsqueeze(1), mean, variance, alpha, decay,
+        )
+        if return_means:
+            means.append(mean)
         variances.append(variance)
-    means = torch.stack(means, dim=1).flatten(start_dim=2)
+    means = torch.stack(means, dim=1).flatten(start_dim=2) if return_means else None
     variances = torch.stack(variances, dim=1).flatten(start_dim=2)
-    positive = variances > 0
-    stds = torch.where(positive, variances, 1.0).sqrt()
-    stds = torch.where(positive, stds, 0.0)
+    stds = variance_standard_deviation(variances)
     return means, stds, EMAStatisticsState(mean, variance)
 
 
 def positive_offsets(values, name):
     """Validate an ordered collection of distinct positive row counts."""
     values = tuple(values)
-    if any(not isinstance(value, int) or isinstance(value, bool) or value < 1 for value in values):
+    if any(
+        not isinstance(value, int) or isinstance(value, bool) or value < 1
+        for value in values
+    ):
         raise ValueError(f"{name} must contain positive integers")
     if len(set(values)) != len(values):
         raise ValueError(f"{name} must not contain duplicates")
     return values
 
 
+class ExpectedMovingVarianceFeatures(EMAStatisticsState):
+    """Single-row feature state, compatible with chunked EW statistics."""
+
+    __slots__ = ()
+
+    def detach(self):
+        return ExpectedMovingVarianceFeatures(
+            self.mean.detach(), self.variance.detach()
+        )
+
+
+def exponential_moving_variance(features, alpha, state=None, *, decay=None):
+    """Return one row of variances [batch, 1, spans * channels] and its state.
+
+    alpha may be flat or shaped [1, spans, 1]. State tensors have shape
+    [batch, spans, channels]; they are never modified in place.
+    """
+    if features.ndim != 3 or features.shape[1] != 1:
+        raise ValueError("Expected single-row features with shape [batch, 1, channels]")
+    alpha = alpha.reshape(1, -1, 1)
+    decay = 1 - alpha if decay is None else decay.reshape(1, -1, 1)
+    mean = (
+        features.expand(-1, alpha.shape[1], -1)
+        if state is None
+        else state.mean
+    )
+    variance = torch.zeros_like(mean) if state is None else state.variance
+    mean, variance = update_moving_variance(features, mean, variance, alpha, decay)
+    return (
+        variance.flatten(start_dim=1).unsqueeze(1),
+        ExpectedMovingVarianceFeatures(mean, variance),
+    )
+
+
+def single_row_ema_std_features(features, alpha, decay, state=None):
+    """Keep the complete streaming feature calculation available for fusion."""
+    variance, state = exponential_moving_variance(features, alpha, state, decay=decay)
+    stds = variance_standard_deviation(variance)
+    return torch.cat((features, stds), dim=-1), state
+
+
 class LagFeatures:
     """Append inputs at requested row lags, padding missing history with the first row."""
 
-    def __init__(self, lags=(1,)):
+    def __init__(self, lags=(1,), *, feature_columns=FEATURE_COLUMNS):
         self.lags = positive_offsets(lags, "lags")
-        self.output_size = N_FEATURES * (1 + len(self.lags))
+        self.output_size = len(feature_columns) * (1 + len(self.lags))
 
     def __call__(self, features, state=None):
         if not self.lags:
@@ -266,7 +404,10 @@ class LagFeatures:
         length = max(self.lags)
         history = features[:, :1].expand(-1, length, -1) if state is None else state
         combined = torch.cat((history, features), dim=1)
-        lagged = [combined[:, length - lag:length - lag + features.shape[1]] for lag in self.lags]
+        lagged = [
+            combined[:, length - lag : length - lag + features.shape[1]]
+            for lag in self.lags
+        ]
         return torch.cat((features, *lagged), dim=-1), combined[:, -length:].clone()
 
 
@@ -289,20 +430,27 @@ class TemporalFeatures:
     only, or lags=() for statistics only. State resets at each sequence boundary.
     """
 
-    def __init__(self, spans=(64,), lags=()):
+    def __init__(self, spans=(64,), lags=(), *, feature_columns=FEATURE_COLUMNS):
         self.spans = positive_offsets(spans, "spans")
         self.lags = positive_offsets(lags, "lags")
-        self.lag_features = LagFeatures(self.lags)
-        self.output_size = self.lag_features.output_size + 2 * N_FEATURES * len(self.spans)
+        self.input_size = len(feature_columns)
+        self.lag_features = LagFeatures(self.lags, feature_columns=feature_columns)
+        self.output_size = self.lag_features.output_size + 2 * self.input_size * len(
+            self.spans
+        )
 
     def __call__(self, features, state=None):
         statistics = None if state is None else state.statistics
-        lagged, lag_state = self.lag_features(features, None if state is None else state.lags)
+        lagged, lag_state = self.lag_features(
+            features, None if state is None else state.lags
+        )
         parts = [features]
         if self.spans:
-            means, stds, statistics = exponential_moving_statistics(features, self.spans, statistics)
+            means, stds, statistics = exponential_moving_statistics(
+                features, self.spans, statistics
+            )
             parts.extend((means, stds))
-        parts.append(lagged[..., N_FEATURES:])
+        parts.append(lagged[..., self.input_size :])
         return torch.cat(parts, dim=-1), TemporalState(statistics, lag_state)
 
 
@@ -318,7 +466,7 @@ class LocalStandardFeatures(nn.Module):
     market_size = N_FEATURES - 8
     output_size = N_FEATURES + 2 * market_size
 
-    def __init__(self, calibration, span=64):
+    def __init__(self, calibration, span=64, *, feature_columns=FEATURE_COLUMNS):
         super().__init__()
         positive_offsets((span,), "span")
         if span < 2:
@@ -326,12 +474,25 @@ class LocalStandardFeatures(nn.Module):
         self.span = span
         self.calibration = calibration
         scale = torch.tensor(calibration["raw_scale"], dtype=torch.float32)
-        if scale.shape != (N_FEATURES,) or not torch.isfinite(scale).all() or (scale <= 0).any():
+        if (
+            scale.shape != (N_FEATURES,)
+            or not torch.isfinite(scale).all()
+            or (scale <= 0).any()
+        ):
             raise ValueError("Expected finite positive training scales for every input")
-        self.register_buffer("scale_floor", 0.01 * scale[:self.market_size])
+        market_columns = [
+            column for column in feature_columns if column.startswith("i")
+        ]
+        self.market_indices = [
+            feature_columns.index(column) for column in market_columns
+        ]
+        self.market_size = len(market_columns)
+        self.output_size = len(feature_columns) + 2 * self.market_size
+        indices = [FEATURE_COLUMNS.index(column) for column in market_columns]
+        self.register_buffer("scale_floor", 0.01 * scale[indices])
 
     def forward(self, features, state=None):
-        market = features[..., :self.market_size]
+        market = features[..., self.market_indices]
         means, stds, state = exponential_moving_statistics(market, (self.span,), state)
         standardized = (market - means) / torch.maximum(stds, self.scale_floor)
         return torch.cat((features, standardized, stds), dim=-1), state
@@ -358,19 +519,29 @@ class NormalizedSignedDifferences:
 
     output_size = 2 * N_FEATURES
 
-    def __init__(self, span=64):
+    def __init__(self, span=64, *, feature_columns=FEATURE_COLUMNS):
         positive_offsets((span,), "span")
         if span < 2:
             raise ValueError("Signed-differences volatility span must be at least 2")
         self.span = span
+        self.input_size = len(feature_columns)
+        self.output_size = 2 * self.input_size
 
     def __call__(self, features, state=None):
-        if features.ndim != 3 or features.shape[-1] != N_FEATURES or features.shape[1] == 0:
-            raise ValueError(f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]")
+        if (
+            features.ndim != 3
+            or features.shape[-1] != self.input_size
+            or features.shape[1] == 0
+        ):
+            raise ValueError(
+                f"Expected nonempty features with shape [batch, steps, {self.input_size}]"
+            )
         previous = features[:, 0] if state is None else state.previous
         preceding = torch.cat((previous.unsqueeze(1), features[:, :-1]), dim=1)
         _, stds, statistics = exponential_moving_statistics(
-            features, (self.span,), None if state is None else state.statistics,
+            features,
+            (self.span,),
+            None if state is None else state.statistics,
         )
         differences = (features - preceding) / stds.clamp_min(1e-6)
         return (
@@ -379,17 +550,59 @@ class NormalizedSignedDifferences:
         )
 
 
-class EMAStdFeatures:
-    """Append exponentially weighted standard deviations of every input."""
+class EMAStdFeatures(nn.Module):
+    """Append EW standard deviations with a direct single-row streaming path.
 
-    def __init__(self, spans=(64,)):
+    Coefficients are cached buffers, rebuilt from spans when the input device
+    or dtype changes. They are nonpersistent to preserve existing checkpoint
+    keys. Chunked calls retain variance history only, using the same update.
+
+    compile_streaming() opts into compiling the single-row path for this
+    instance, specializing to fixed streaming shapes by default. It is a
+    runtime setting, not saved in checkpoints; use an
+    uncompiled instance for export. Warm up fresh and carried states before
+    measuring latency. Default execution requires no compilation.
+    """
+
+    def __init__(self, spans=(64,), *, feature_columns=FEATURE_COLUMNS):
+        super().__init__()
         self.spans = positive_offsets(spans, "spans")
         if not self.spans:
             raise ValueError("spans must not be empty")
-        self.output_size = N_FEATURES * (1 + len(self.spans))
+        self.input_size = len(feature_columns)
+        self.output_size = self.input_size * (1 + len(self.spans))
+        self._rates = tuple(2.0 / (span + 1) for span in self.spans)
+        alpha = torch.tensor(self._rates, dtype=torch.float32).view(1, -1, 1)
+        self.register_buffer("alpha", alpha, persistent=False)
+        self.register_buffer("decay", 1 - alpha, persistent=False)
+        self._coefficient_key = (alpha.device, alpha.dtype)
+        self._streaming_step = single_row_ema_std_features
 
-    def __call__(self, features, state=None):
-        _, stds, state = exponential_moving_statistics(features, self.spans, state)
+    def compile_streaming(self, **options):
+        """Compile once on request; options are forwarded to torch.compile."""
+        options.setdefault("fullgraph", True)
+        options.setdefault("dynamic", False)
+        self._streaming_step = torch.compile(
+            single_row_ema_std_features, **options,
+        )
+        return self
+
+    def forward(self, features, state=None):
+        if features.ndim != 3 or features.shape[1] == 0:
+            raise ValueError(
+                "Expected nonempty features with shape [batch, steps, channels]"
+            )
+        key = (features.device, features.dtype)
+        if key != self._coefficient_key:
+            self.alpha = features.new_tensor(self._rates).view(1, -1, 1)
+            self.decay = 1 - self.alpha
+            self._coefficient_key = key
+        if features.shape[1] == 1:
+            return self._streaming_step(features, self.alpha, self.decay, state)
+        _, stds, state = exponential_moving_statistics(
+            features, self.spans, state, return_means=False,
+            alpha=self.alpha, decay=self.decay,
+        )
         return torch.cat((features, stds), dim=-1), state
 
 
@@ -400,7 +613,9 @@ class MultiscaleState(NamedTuple):
 
     def detach(self):
         return MultiscaleState(
-            self.mean.detach(), self.variance.detach(), self.updates.detach(),
+            self.mean.detach(),
+            self.variance.detach(),
+            self.updates.detach(),
         )
 
 
@@ -434,18 +649,29 @@ class MultiscaleFeatures:
     spans = (8, 64, 256)
     output_size = UpdateAgeFeatures.output_size + 2 * len(columns) * len(spans)
 
-    def __init__(self):
-        self.indices = [FEATURE_COLUMNS.index(column) for column in self.columns]
-        self.update_features = UpdateAgeFeatures()
+    def __init__(self, *, feature_columns=FEATURE_COLUMNS):
+        self.input_size = len(feature_columns)
+        self.indices = [
+            feature_columns.index(column)
+            for column in self.columns
+            if column in feature_columns
+        ]
+        self.update_features = UpdateAgeFeatures(feature_columns=feature_columns)
+        self.output_size = self.update_features.output_size + 2 * len(
+            self.indices
+        ) * len(self.spans)
 
     def __call__(self, features, state=None):
         selected = features[..., self.indices]
-        means, stds, statistics = exponential_moving_statistics(selected, self.spans, state)
+        means, stds, statistics = exponential_moving_statistics(
+            selected, self.spans, state
+        )
         updates, update_state = self.update_features(
-            features, None if state is None else state.updates,
+            features,
+            None if state is None else state.updates,
         )
         return (
-            torch.cat((features, means, stds, updates[..., N_FEATURES:]), dim=-1),
+            torch.cat((features, means, stds, updates[..., self.input_size :]), dim=-1),
             MultiscaleState(statistics.mean, statistics.variance, update_state),
         )
 
@@ -454,7 +680,9 @@ class CombinedFeatureState(tuple):
     """Independent callback states with the trainer's detach interface."""
 
     def detach(self):
-        return CombinedFeatureState(None if state is None else state.detach() for state in self)
+        return CombinedFeatureState(
+            None if state is None else state.detach() for state in self
+        )
 
 
 class CombinedFeatures(nn.Module):
@@ -465,29 +693,40 @@ class CombinedFeatures(nn.Module):
     with the original inputs. Overlapping engineered statistics are retained.
     """
 
-    def __init__(self, components):
+    def __init__(self, components, *, feature_columns=FEATURE_COLUMNS):
         super().__init__()
         self.components = components
         self.callbacks = []
-        self.output_size = N_FEATURES
+        self.input_size = len(feature_columns)
+        self.output_size = self.input_size
         for index, component in enumerate(components):
             name = component["name"]
             if name == "combined":
                 raise ValueError("Nested combined features are not supported")
-            callback = FEATURE_CALLBACKS[name](**component.get("parameters", {}))
+            callback = FEATURE_CALLBACKS[name](
+                **component.get("parameters", {}), feature_columns=feature_columns
+            )
             if isinstance(callback, nn.Module):
                 self.add_module(f"component_{index}", callback)
             self.callbacks.append(callback)
-            self.output_size += callback.output_size - (0 if name == "random_ema" else N_FEATURES)
+            self.output_size += callback.output_size - (
+                0 if name == "random_ema" else self.input_size
+            )
 
     def forward(self, features, state=None):
         states = [None] * len(self.callbacks) if state is None else state
         if len(states) != len(self.callbacks):
             raise ValueError("Expected one state per feature callback")
         outputs, next_states = [features], []
-        for component, callback, previous in zip(self.components, self.callbacks, states):
+        for component, callback, previous in zip(
+            self.components, self.callbacks, states
+        ):
             output, next_state = callback(features, previous)
-            outputs.append(output if component["name"] == "random_ema" else output[..., N_FEATURES:])
+            outputs.append(
+                output
+                if component["name"] == "random_ema"
+                else output[..., self.input_size :]
+            )
             next_states.append(next_state)
         return torch.cat(outputs, dim=-1), CombinedFeatureState(next_states)
 

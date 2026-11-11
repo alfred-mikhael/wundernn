@@ -506,7 +506,8 @@ def add_model_arguments(parser):
     parser.add_argument(
         "--hidden-size",
         type=positive_int,
-        help="model width (default: 112 Transformer, 256 ESN, 128 recurrent/MLP)",
+        help="model width, per branch for gru_split "
+        "(default: 112 Transformer, 256 ESN, 128 recurrent/MLP)",
     )
     parser.add_argument(
         "--model",
@@ -515,6 +516,7 @@ def add_model_arguments(parser):
         help="model architecture: GRU (default), auxiliary-conditioned GRU (gru_film), "
         "GRU with causal readout attention (gru_attention), "
         "GRU with learned TCN features (gru_tcn), "
+        "separate i0+a and i1+a GRUs with a joint MLP head (gru_split), "
         "locally standardized GRU (gru_local), "
         "GRU with interlayer LayerNorm "
         "and a linear head (gru_layer_norm), LSTM, TCN, Transformer, linear, ESN, or MLP",
@@ -526,13 +528,14 @@ def add_model_arguments(parser):
         nargs="+",
         default="none",
         help="causal GRU/LSTM/linear/MLP/TCN features; temporal appends EMA means, "
-        "EMA standard deviations, and optional lags; ema_std appends only standard deviations",
+        "EMA standard deviations, and optional lags; ema_std appends only standard deviations; "
+        "gru_split applies the same settings independently to both instrument branches",
     )
     parser.add_argument(
         "--normalize",
         action="store_true",
         help="standardize inputs using all training rows, including warm-up "
-        "(gru, gru_tcn, gru_film, lstm, linear, esn, mlp; default: disabled)",
+        "(gru, gru_tcn, gru_split, gru_film, lstm, linear, esn, mlp; default: disabled)",
     )
     parser.add_argument(
         "--normalization-cache",

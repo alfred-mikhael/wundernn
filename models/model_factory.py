@@ -7,6 +7,7 @@ from models.architectures.gru_attention import AttentionGRURegressor
 from models.architectures.gru_film import FiLMGRURegressor
 from models.architectures.gru_local import LocalStandardGRURegressor
 from models.architectures.gru_tcn import GRUWithTCNFeatures
+from models.architectures.gru_split import BRANCH_COLUMNS, SplitGRURegressor
 from models.architectures.linear_regression import LinearRegressor
 from models.architectures.esn import ESNRegressor
 from models.architectures.mlp import MLPRegressor
@@ -25,6 +26,7 @@ MODELS = {
     "esn": ESNRegressor,
     "gru": GRURegressor,
     "gru_tcn": GRUWithTCNFeatures,
+    "gru_split": SplitGRURegressor,
     "gru_film": FiLMGRURegressor,
     "gru_layer_norm": LayerNormGRURegressor,
     "lstm": LSTMRegressor,
@@ -41,8 +43,8 @@ def validate_model_options(args):
         if names not in (["none"], ["local_standard"]):
             raise ValueError("gru_local uses its own local_standard features")
         names = ["local_standard"]
-    elif "local_standard" in names:
-        raise ValueError("local_standard features require --model gru_local")
+    elif "local_standard" in names and args.model != "gru_split":
+        raise ValueError("local_standard features require --model gru_local or gru_split")
     if len(set(names)) != len(names):
         raise ValueError("--features must not contain duplicates")
     if "none" in names and len(names) > 1:
@@ -54,10 +56,10 @@ def validate_model_options(args):
         raise ValueError("--hidden-size must be divisible by --attention-heads")
     if args.normalization_cache is not None and not args.normalize:
         raise ValueError("--normalization-cache requires --normalize")
-    if args.normalize and args.model not in ("gru", "gru_tcn", "gru_attention", "gru_film", "lstm", "linear", "esn", "mlp"):
-        raise ValueError("--normalize requires gru, gru_tcn, gru_film, lstm, linear, esn, or mlp")
-    if args.feature_engineering != "none" and args.model not in ("gru", "gru_tcn", "gru_attention", "gru_film", "gru_local", "lstm", "linear", "mlp", "tcn"):
-        raise ValueError("--features requires gru, gru_tcn, gru_film, gru_local, lstm, linear, mlp, or tcn")
+    if args.normalize and args.model not in ("gru", "gru_tcn", "gru_split", "gru_attention", "gru_film", "lstm", "linear", "esn", "mlp"):
+        raise ValueError("--normalize requires gru, gru_tcn, gru_split, gru_film, lstm, linear, esn, or mlp")
+    if args.feature_engineering != "none" and args.model not in ("gru", "gru_tcn", "gru_split", "gru_attention", "gru_film", "gru_local", "lstm", "linear", "mlp", "tcn"):
+        raise ValueError("--features requires gru, gru_tcn, gru_split, gru_film, gru_local, lstm, linear, mlp, or tcn")
     if getattr(args, "ema_spans", None) is not None:
         if not set(names).intersection(("ewma", "ema_std", "temporal", "adaptive_ema", "local_standard")):
             raise ValueError("--ema-spans requires ewma, ema_std, temporal, adaptive_ema, or --model gru_local")
@@ -66,7 +68,7 @@ def validate_model_options(args):
         if "adaptive_ema" in names and min(args.ema_spans) < 2:
             raise ValueError("Adaptive EMA spans must be at least 2")
         if "local_standard" in names and (len(args.ema_spans) != 1 or args.ema_spans[0] < 2):
-            raise ValueError("gru_local requires one EMA span of at least 2")
+            raise ValueError("local_standard requires one EMA span of at least 2")
     if getattr(args, "volatility_span", None) is not None and "adaptive_ema" not in names:
         raise ValueError("--volatility-span requires --features adaptive_ema")
     if getattr(args, "signed_differences_volatility", 64) < 2:
@@ -151,6 +153,13 @@ def model_kwargs(args, compute_features):
     )
     if args.model in ("gru", "gru_tcn", "gru_attention", "gru_film", "gru_local", "lstm", "mlp"):
         kwargs["compute_features"] = compute_features
+    if args.model == "gru_split" and compute_features is not None:
+        metadata = feature_metadata(args.feature_engineering, compute_features)
+        name = metadata.get("feature_engineering", args.feature_engineering)
+        kwargs["compute_features"] = tuple(
+            FEATURE_CALLBACKS[name](**metadata["feature_parameters"], feature_columns=columns)
+            for columns in BRANCH_COLUMNS
+        )
     if args.model == "gru_tcn":
         kwargs.update(k=args.tcn_features, tcn_channels=args.tcn_channels,
                       tcn_blocks=args.tcn_blocks, tcn_kernel_size=args.tcn_kernel_size)
@@ -179,7 +188,10 @@ def build_features(args, name, *, train_groups=None, normalization_constants=Non
             raise ValueError("Local standardization calibration requires selected training groups")
         parameters = dict(
             span=(getattr(args, "ema_spans", None) or [64])[0],
-            calibration=calibrate_adaptive_ema(args.train, train_groups, seed=args.seed),
+            calibration=calibrate_adaptive_ema(
+                args.train, train_groups, seed=args.seed,
+                normalization_constants=normalization_constants,
+            ),
         )
     if name in ("ewma", "ema_std", "temporal", "adaptive_ema"):
         parameters["spans"] = getattr(args, "ema_spans", None) or [64]
@@ -221,4 +233,9 @@ def build_model(args, *, compute_features=None, train_groups=None):
     if args.model == "gru_tcn":
         metadata["tcn_input_count"] = metadata["model_input_count"]
         metadata["model_input_count"] = model.gru.input_size
+    if args.model == "gru_split":
+        metadata.pop("readout_context_count", None)
+        metadata["branch_input_counts"] = [branch.gru.input_size for branch in model.branches]
+        metadata["model_input_count"] = sum(metadata["branch_input_counts"])
+        metadata["branch_features"] = [list(columns) for columns in BRANCH_COLUMNS]
     return model, metadata
