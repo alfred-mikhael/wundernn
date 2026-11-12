@@ -10,10 +10,12 @@ from models.architectures.gru import GRUFeatureState
 from models.feature_engineering import normalization_tensors
 from utils import FEATURE_COLUMNS, N_FEATURES, TARGET_COLUMNS
 
-
 BRANCH_COLUMNS = tuple(
-    tuple(column for column in FEATURE_COLUMNS
-          if column.startswith((f"i{instrument}_", "a")))
+    tuple(
+        column
+        for column in FEATURE_COLUMNS
+        if column.startswith((f"i{instrument}_", "a"))
+    )
     for instrument in range(2)
 )
 
@@ -34,9 +36,15 @@ class InstrumentGRU(nn.Module):
         self.compute_features = compute_features
         if compute_features is not None:
             input_size = getattr(compute_features, "output_size", None)
-            if (not callable(compute_features) or not isinstance(input_size, int)
-                    or isinstance(input_size, bool) or input_size < 1):
-                raise ValueError("compute_features must be callable with a positive integer output_size")
+            if (
+                not callable(compute_features)
+                or not isinstance(input_size, int)
+                or isinstance(input_size, bool)
+                or input_size < 1
+            ):
+                raise ValueError(
+                    "compute_features must be callable with a positive integer output_size"
+                )
         self.gru = nn.GRU(input_size, hidden_size, num_layers, batch_first=True)
         self.layernorm = nn.LayerNorm(hidden_size)
         self.dropout = nn.Dropout(dropout)
@@ -47,7 +55,9 @@ class InstrumentGRU(nn.Module):
             expected = (*features.shape[:2], self.gru.input_size)
             features, feature_state = self.compute_features(features, feature_state)
             if features.shape != expected:
-                raise ValueError(f"Feature callback must return features with shape {expected}")
+                raise ValueError(
+                    f"Feature callback must return features with shape {expected}"
+                )
         output, hidden = self.gru(features, hidden)
         output = self.dropout(self.layernorm(output))
         return output, features, GRUFeatureState(hidden, feature_state)
@@ -67,30 +77,47 @@ class SplitGRURegressor(nn.Module):
     resets both branches, and SplitGRUState.detach supports chunked training.
     """
 
-    def __init__(self, hidden_size=128, num_layers=2, dropout=0.0, *,
-                 normalization_constants=None, compute_features=None):
+    def __init__(
+        self,
+        hidden_size=128,
+        num_layers=2,
+        dropout=0.0,
+        *,
+        normalization_constants=None,
+        compute_features=None,
+    ):
         super().__init__()
         mean, scale = normalization_tensors(normalization_constants)
         self.register_buffer("feature_mean", mean)
         self.register_buffer("feature_scale", scale)
         callbacks = (None, None) if compute_features is None else compute_features
         if not isinstance(callbacks, (tuple, list)) or len(callbacks) != 2:
-            raise ValueError("compute_features must contain one callback per instrument")
-        self.branches = nn.ModuleList([
-            InstrumentGRU(len(columns), hidden_size, num_layers, dropout, callback)
-            for columns, callback in zip(BRANCH_COLUMNS, callbacks)
-        ])
+            raise ValueError(
+                "compute_features must contain one callback per instrument"
+            )
+        self.branches = nn.ModuleList(
+            [
+                InstrumentGRU(len(columns), hidden_size, num_layers, dropout, callback)
+                for columns, callback in zip(BRANCH_COLUMNS, callbacks)
+            ]
+        )
         self.indices = tuple(
             tuple(FEATURE_COLUMNS.index(column) for column in columns)
             for columns in BRANCH_COLUMNS
         )
         input_size = sum(branch.gru.input_size for branch in self.branches)
-        self.head1 = nn.Linear(2 * hidden_size + input_size, 32)
-        self.head2 = nn.Linear(32, len(TARGET_COLUMNS))
+        self.head1 = nn.Linear(2 * hidden_size + input_size, 64)
+        self.head2 = nn.Linear(64, len(TARGET_COLUMNS))
 
     def forward(self, features, hidden=None):
-        if features.ndim != 3 or features.shape[-1] != N_FEATURES or features.shape[1] == 0:
-            raise ValueError(f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]")
+        if (
+            features.ndim != 3
+            or features.shape[-1] != N_FEATURES
+            or features.shape[1] == 0
+        ):
+            raise ValueError(
+                f"Expected nonempty features with shape [batch, steps, {N_FEATURES}]"
+            )
         features = (features - self.feature_mean) / self.feature_scale
         states = (None, None) if hidden is None else hidden
         if len(states) != 2:
