@@ -17,7 +17,15 @@ class LocalStandardGRURegressor(nn.Module):
     No target normalization or output rescaling is applied.
     """
 
-    def __init__(self, hidden_size=128, num_layers=2, dropout=0.0, *, compute_features):
+    def __init__(
+        self,
+        hidden_size=128,
+        num_layers=2,
+        dropout=0.0,
+        head_size=32,
+        *,
+        compute_features,
+    ):
         super().__init__()
         if not isinstance(compute_features, LocalStandardFeatures):
             raise ValueError("gru_local requires LocalStandardFeatures")
@@ -26,8 +34,10 @@ class LocalStandardGRURegressor(nn.Module):
         self.gru = nn.GRU(width, hidden_size, num_layers, batch_first=True)
         self.layernorm = nn.LayerNorm(hidden_size)
         self.dropout = nn.Dropout(dropout)
-        self.head1 = nn.Linear(hidden_size + N_FEATURES + width, 32)
-        self.head2 = nn.Linear(32, len(TARGET_COLUMNS))
+        if not isinstance(head_size, int) or isinstance(head_size, bool) or head_size < 1:
+            raise ValueError("head_size must be a positive integer")
+        self.head1 = nn.Linear(hidden_size + N_FEATURES + width, head_size)
+        self.head2 = nn.Linear(head_size, len(TARGET_COLUMNS))
 
     def forward(self, features, hidden=None):
         if features.ndim != 3 or features.shape[-1] != N_FEATURES or features.shape[1] == 0:

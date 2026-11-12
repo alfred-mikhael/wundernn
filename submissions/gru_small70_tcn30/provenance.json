@@ -1,0 +1,40 @@
+{
+  "weights": {
+    "gru_ema_std_small": 0.7,
+    "gru_tcn_ema_std": 0.3
+  },
+  "checkpoints": [
+    {
+      "name": "gru_tcn_ema_std",
+      "epoch": 25,
+      "sha256": "2b315d9223242f43dfc7187584a943b1e5073be00e359068544d1c3add734f70",
+      "saved_wp": 0.6759258867709848
+    },
+    {
+      "name": "gru_ema_std_small",
+      "epoch": 20,
+      "sha256": "79d2378c6504e707665f06b747089319b5552cae8280d466e3dece44cb05bec6",
+      "saved_wp": 0.67735016723032
+    }
+  ],
+  "full_validation_metrics": {
+    "t0": 0.6762627559604675,
+    "t1": 0.6842701334952369,
+    "weighted_pearson": 0.6802664447278521,
+    "blocks": 1873,
+    "blocks_with_scored_rows": 1873,
+    "selected_rows": 3528273,
+    "effective_scored_rows": 3528273,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+  },
+  "files_sha256": {
+    "solution.py": "e39e3c0642f99116072ab32f5cd841dacbd3052705c0214bdee1de6d0d9bc970",
+    "small.onnx": "43a32b67f46777a977cad6f6358bb4b8162b6cbae2c57e50f77e06e982e19f60",
+    "tcn.onnx": "16f98313df4d28fd2703d4b234706dfc376114f5086f932fd56263c32f4aafeb"
+  }
+}

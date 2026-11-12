@@ -1,0 +1,25 @@
+{
+  "source": "experiments/mlp_ema/best.pt",
+  "source_sha256": "8732790c83f5760eca2bbfb106bb144057685019aff515da6f407ea4f882f4cb",
+  "epoch": 27,
+  "metrics": {
+    "epoch": 27,
+    "train_loss": 1.3371142935087412,
+    "train_mse": 0.9502524725554655,
+    "valid_mse": 0.8162164669644357,
+    "valid_wp": 0.6747401396034403,
+    "valid_t0_wp": 0.6695605650466833,
+    "valid_t1_wp": 0.6799197141601973,
+    "learning_rate": 4.418404390752082e-05,
+    "next_learning_rate": 2.5447270110570814e-05
+  },
+  "format": "ONNX",
+  "opset": 17,
+  "feature_parameters": {
+    "spans": [
+      16,
+      64,
+      256
+    ]
+  }
+}

@@ -63,7 +63,8 @@ class AttentionGRURegressor(GRURegressor):
     """Reuse GRU normalization, feature callbacks, dropout, and skip-connected head."""
 
     def __init__(self, hidden_size=128, num_layers=2, dropout=0.0, *, num_heads=2,
-                 window_size=32, normalization_constants=None, compute_features=None):
-        super().__init__(hidden_size, num_layers, dropout,
+                 window_size=32, head_size=32, normalization_constants=None,
+                 compute_features=None):
+        super().__init__(hidden_size, num_layers, dropout, head_size,
                          normalization_constants=normalization_constants, compute_features=compute_features)
         self.gru = AttentiveGRULayer(self.gru, num_heads, window_size)

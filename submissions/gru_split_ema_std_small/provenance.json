@@ -1,0 +1,32 @@
+{
+  "checkpoint": "experiments/gru_split_ema_std_small/best.pt",
+  "checkpoint_sha256": "826f0dea764296aced4b6b208bb7e9dbdbf67153aebd3a459c66a56b43bc07ad",
+  "epoch": 22,
+  "architecture": "gru_split",
+  "hidden_size": 96,
+  "layers": 1,
+  "ema_spans": [
+    4,
+    64
+  ],
+  "normalize": false,
+  "onnx_opset": 17,
+  "model_sha256": "957ef9f775ceb4a235858ef85da8581a89c8f514b30e195ec9c81b2e693f0764",
+  "recorded_full_validation_metrics": {
+    "mse": 0.8317413494219151,
+    "loss": 0.8317413527169166,
+    "t0": 0.6715932415269358,
+    "t1": 0.6775301983415609,
+    "weighted_pearson": 0.6745617199342484,
+    "blocks": 1873,
+    "blocks_with_scored_rows": 1873,
+    "selected_rows": 3528273,
+    "effective_scored_rows": 3528273,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+  }
+}

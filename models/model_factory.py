@@ -1,7 +1,10 @@
 """Model selection, architecture options, and feature metadata for training."""
 
-from models.feature_engineering import FEATURE_CALLBACKS
-from models.adaptive_ema import calibrate_adaptive_ema
+from models.config import MODELS_WITH_CONFIGURABLE_HEAD
+from models.feature_engineering import (
+    calibrate_adaptive_ema,
+    create_feature_engineering,
+)
 from models.architectures.gru import GRURegressor
 from models.architectures.gru_attention import AttentionGRURegressor
 from models.architectures.gru_film import FiLMGRURegressor
@@ -52,6 +55,11 @@ def validate_model_options(args):
     args.feature_engineering = names[0] if len(names) == 1 else names
     if args.hidden_size is None:
         args.hidden_size = {"transformer": len(FEATURE_COLUMNS), "esn": 256}.get(args.model, 128)
+    head_size = getattr(args, "head_size", None)
+    if head_size is not None and args.model not in MODELS_WITH_CONFIGURABLE_HEAD:
+        raise ValueError(f"--head-size is not supported by --model {args.model}")
+    if head_size is None and args.model in MODELS_WITH_CONFIGURABLE_HEAD:
+        args.head_size = 64 if args.model == "gru_split" else 32
     if args.model in ("transformer", "gru_attention") and args.hidden_size % args.attention_heads:
         raise ValueError("--hidden-size must be divisible by --attention-heads")
     if args.normalization_cache is not None and not args.normalize:
@@ -151,13 +159,20 @@ def model_kwargs(args, compute_features):
         num_layers=args.layers,
         dropout=args.dropout,
     )
+    if args.model in MODELS_WITH_CONFIGURABLE_HEAD:
+        head_size = getattr(args, "head_size", None)
+        kwargs["head_size"] = (
+            64 if args.model == "gru_split" else 32
+        ) if head_size is None else head_size
     if args.model in ("gru", "gru_tcn", "gru_attention", "gru_film", "gru_local", "lstm", "mlp"):
         kwargs["compute_features"] = compute_features
     if args.model == "gru_split" and compute_features is not None:
         metadata = feature_metadata(args.feature_engineering, compute_features)
         name = metadata.get("feature_engineering", args.feature_engineering)
         kwargs["compute_features"] = tuple(
-            FEATURE_CALLBACKS[name](**metadata["feature_parameters"], feature_columns=columns)
+            create_feature_engineering(
+                name, metadata["feature_parameters"], feature_columns=columns,
+            )
             for columns in BRANCH_COLUMNS
         )
     if args.model == "gru_tcn":
@@ -179,7 +194,7 @@ def build_features(args, name, *, train_groups=None, normalization_constants=Non
             callback = build_features(args, item, train_groups=train_groups,
                                       normalization_constants=normalization_constants)
             components.append(dict(name=item, parameters=feature_metadata(item, callback)["feature_parameters"]))
-        return FEATURE_CALLBACKS["combined"](components)
+        return create_feature_engineering("combined", {"components": components})
     parameters = {}
     if name == "signed_differences":
         parameters["span"] = getattr(args, "signed_differences_volatility", 64)
@@ -208,7 +223,7 @@ def build_features(args, name, *, train_groups=None, normalization_constants=Non
     if name == "random_ema":
         parameters = dict(num_features=args.ema_features, min_half_life=args.ema_min_half_life,
                           max_half_life=args.ema_max_half_life, seed=args.seed)
-    return FEATURE_CALLBACKS[name](**parameters)
+    return create_feature_engineering(name, parameters)
 
 
 def build_model(args, *, compute_features=None, train_groups=None):
@@ -238,4 +253,6 @@ def build_model(args, *, compute_features=None, train_groups=None):
         metadata["branch_input_counts"] = [branch.gru.input_size for branch in model.branches]
         metadata["model_input_count"] = sum(metadata["branch_input_counts"])
         metadata["branch_features"] = [list(columns) for columns in BRANCH_COLUMNS]
+    if hasattr(model, "head1"):
+        metadata["head_size"] = model.head1.out_features
     return model, metadata

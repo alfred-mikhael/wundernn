@@ -1,0 +1,29 @@
+{
+  "parity_max_abs_error": 1.9878149032592773e-05,
+  "parity_validation_row_groups": [
+    0,
+    936,
+    1872
+  ],
+  "parity_rows": 60000,
+  "warmup_state_updates": "passed",
+  "sequence_resets": "passed",
+  "repeatability": "passed",
+  "output_shape_dtype_finiteness": "passed",
+  "benchmark_rows_per_pass": 20000,
+  "benchmark_seconds": [
+    1.7092292589950375,
+    1.7834039709996432,
+    1.7199866620067041
+  ],
+  "rows_per_second": 11510.526614854129,
+  "projected_test_minutes": 57.04922881801516,
+  "benchmark_note": "Single-core full callback; excludes loading, disk IO and scoring.",
+  "onnx_checker": "passed",
+  "onnxruntime_version": "1.31.1",
+  "torch_version": "2.15.0+cu132",
+  "threads": 1,
+  "cpu_affinity": [
+    0
+  ]
+}

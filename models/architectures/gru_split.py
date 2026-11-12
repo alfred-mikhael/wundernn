@@ -82,6 +82,7 @@ class SplitGRURegressor(nn.Module):
         hidden_size=128,
         num_layers=2,
         dropout=0.0,
+        head_size=64,
         *,
         normalization_constants=None,
         compute_features=None,
@@ -106,8 +107,10 @@ class SplitGRURegressor(nn.Module):
             for columns in BRANCH_COLUMNS
         )
         input_size = sum(branch.gru.input_size for branch in self.branches)
-        self.head1 = nn.Linear(2 * hidden_size + input_size, 64)
-        self.head2 = nn.Linear(64, len(TARGET_COLUMNS))
+        if not isinstance(head_size, int) or isinstance(head_size, bool) or head_size < 1:
+            raise ValueError("head_size must be a positive integer")
+        self.head1 = nn.Linear(2 * hidden_size + input_size, head_size)
+        self.head2 = nn.Linear(head_size, len(TARGET_COLUMNS))
 
     def forward(self, features, hidden=None):
         if (

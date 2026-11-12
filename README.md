@@ -41,7 +41,16 @@ See [METRIC.md](METRIC.md) for the full scoring reference.
 - `utils.py`: callback types and input-column definitions.
 - `METRIC.md`: scoring specification and reference functions.
 - `baseline/`: ready-to-run stateful ONNX baseline (inference only).
+- `models/`: sequence-model architectures, training engine, feature pipelines,
+  command-line entry points, and the shared checkpoint loader.
+- `scripts/`: experiment and analysis entry points.
+- `experiments/`: training runs and PyTorch checkpoints.
+- `submissions/`: generated submission models and archives.
+- `analysis/`: generated analysis reports.
 - `docs/`: competition website documentation.
+
+See [Sequence model training](models/README.md) for training, evaluation,
+checkpoint loading, and experiment commands.
 
 ## Baseline
 
@@ -76,4 +85,3 @@ Package the solution and its required model files in one ZIP, with
 
 The environment is Linux with Python 3.11, local SSD storage and no internet
 access.
-

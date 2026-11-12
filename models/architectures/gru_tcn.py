@@ -46,7 +46,7 @@ class GRUWithTCNFeatures(GRURegressor):
     together for truncated backpropagation, and reset when hidden=None.
     """
 
-    def __init__(self, hidden_size=128, num_layers=2, dropout=0.1, *, k=32,
+    def __init__(self, hidden_size=128, num_layers=2, dropout=0.1, head_size=32, *, k=32,
                  tcn_channels=64, tcn_blocks=4, tcn_kernel_size=3,
                  normalization_constants=None, compute_features=None):
         temporal_features = TCNFeatures(
@@ -54,7 +54,7 @@ class GRUWithTCNFeatures(GRURegressor):
             kernel_size=tcn_kernel_size, dropout=dropout, compute_features=compute_features,
         )
         super().__init__(
-            hidden_size, num_layers, dropout,
+            hidden_size, num_layers, dropout, head_size,
             normalization_constants=normalization_constants,
             compute_features=temporal_features,
         )

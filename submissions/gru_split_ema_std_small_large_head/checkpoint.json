@@ -1,0 +1,27 @@
+{
+  "source": "experiments/gru_split_ema_std_small_large_head/best.pt",
+  "source_sha256": "8e238c1d683660e0547ebd02f04f8f38962aad1dae3c58866555aa3347126d50",
+  "epoch": 19,
+  "metrics": {
+    "epoch": 19,
+    "train_loss": 1.3161493935386772,
+    "train_mse": 0.9465666570990073,
+    "valid_mse": 0.8121955821576752,
+    "valid_wp": 0.6783022924584055,
+    "valid_t0_wp": 0.6741497004806742,
+    "valid_t1_wp": 0.6824548844361367,
+    "learning_rate": 0.00034614601130971383,
+    "next_learning_rate": 0.0002973350467836379
+  },
+  "format": "ONNX",
+  "opset": 17,
+  "hidden_size": 64,
+  "layers": 1,
+  "head_width": 64,
+  "feature_parameters": {
+    "spans": [
+      16,
+      256
+    ]
+  }
+}

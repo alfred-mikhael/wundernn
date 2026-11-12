@@ -1,0 +1,56 @@
+{
+  "validation_row_groups": [
+    160,
+    166,
+    809,
+    820,
+    1222,
+    1306,
+    1444,
+    1606
+  ],
+  "rows_checked": 160000,
+  "max_absolute_prediction_error": 0.00013250112533569336,
+  "onnx_subset_metrics": {
+    "t0": 0.6976705776977908,
+    "t1": 0.5459117872543786,
+    "weighted_pearson": 0.6217911824760847,
+    "blocks": 8,
+    "blocks_with_scored_rows": 8,
+    "selected_rows": 13560,
+    "effective_scored_rows": 13560,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+  },
+  "pytorch_subset_metrics": {
+    "t0": 0.6976707206489751,
+    "t1": 0.545912039860071,
+    "weighted_pearson": 0.621791380254523,
+    "blocks": 8,
+    "blocks_with_scored_rows": 8,
+    "selected_rows": 13560,
+    "effective_scored_rows": 13560,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+  },
+  "warmup_and_output_contract_passed": true,
+  "sequence_reset_and_repeatability_passed": true,
+  "cpu_threads": 1,
+  "inference_seconds": 40.01963530899957,
+  "microseconds_per_row": 250.1227206812473,
+  "archive": "submissions/gru_ema_std_submission.zip",
+  "archive_bytes": 1268152,
+  "archive_sha256": "a16b9b81fe67b3b3b51264e7ff2d83c310013810459b30b6a44fcca45e27f00c",
+  "documented_test_rows": 39400000,
+  "projected_test_minutes_on_local_hardware": 164.2472532473524,
+  "competition_time_limit_minutes": 60,
+  "runtime_note": "Local projection exceeds the time limit; scorer hardware performance is unverified. Full precision is retained because tested alternative graphs did not provide sufficient speedup."
+}

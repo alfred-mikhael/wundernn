@@ -40,6 +40,7 @@ class RecurrentRegressor(nn.Module):
         hidden_size=128,
         num_layers=2,
         dropout=0.0,
+        head_size=32,
         *,
         normalization_constants=None,
         compute_features=None,
@@ -72,8 +73,10 @@ class RecurrentRegressor(nn.Module):
         )
         self.dropout = nn.Dropout(dropout)
         self.layernorm = nn.LayerNorm(hidden_size)
-        self.head1 = nn.Linear(hidden_size + input_size, 32)
-        self.head2 = nn.Linear(32, len(TARGET_COLUMNS))
+        if not isinstance(head_size, int) or isinstance(head_size, bool) or head_size < 1:
+            raise ValueError("head_size must be a positive integer")
+        self.head1 = nn.Linear(hidden_size + input_size, head_size)
+        self.head2 = nn.Linear(head_size, len(TARGET_COLUMNS))
 
     def condition_output(self, output, features):
         """Allow readout conditioning from normalized inputs before augmentation."""

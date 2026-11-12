@@ -9,43 +9,49 @@ python -m models.train --help
 
 ## Code layout
 
-- `train.py`: generic chunk/batch/epoch training, validation, early stopping, and CLI.
+- `engine.py`: reusable chunk, batch, and epoch execution for training and evaluation.
+- `training.py`: optimizer, early-stopping, resume, and checkpoint orchestration.
+- `cli/`: argument parsing and command-line entry points for training and evaluation.
+- `train.py` and `evaluate.py`: compatibility entry points for `python -m` commands.
 - `data.py`: sequence selection, Parquet loading, masks, and buffered prefetching.
 - `model_factory.py`: model registry, architecture options, and model construction.
-- `feature_engineering.py`: causal feature callbacks and their registry.
-- `adaptive_ema.py`: shared adaptive EMA recurrence and training-only calibration.
+- `feature_engineering/`: causal transforms, adaptive EMA calibration, composition,
+  the shared feature interface, and optional one-row `torch.compile` support.
 - `loss.py`: training objectives and their registry.
 - `history.py`: shared CSV writing, epoch metrics, console reporting, learning
   curves, and timescale comparison plots.
 - `artifacts.py`: run configuration and best-checkpoint persistence.
 - `resume.py`: checkpoint loading, saved settings, history, and random-state restoration.
+- `utils.py`: the single construction and loading path for saved PyTorch models.
 - Architecture files in `architectures/` (`gru.py`, `lstm.py`, `tcn.py`, `transformer.py`, and
   `gru_layer_norm.py`): model implementations with the shared
   `forward(features, hidden=None)` interface.
+
+Experiment entry points live in `scripts/`: `scripts.error_analysis`,
+`scripts.investigate_timescales`, and `scripts.predict_residual`. Generated data
+lives outside the Python packages under `experiments`,
+`submissions`, and `analysis`.
 
 Register new objectives in `loss.LOSS_FUNCTIONS`, feature callbacks in
 `feature_engineering.FEATURE_CALLBACKS`, and architectures in
 `model_factory.MODELS`. Architecture-specific construction belongs in
 `model_factory.py`; the training loop does not branch on model type.
 
-The timescale experiment reuses the shared loader, trainer, scorer, CSV writer,
-plots, model factory, and adaptive EMA recurrence. Its checkpoint loader injects the saved `StudyFeatures`
-callback into `build_model`; device setup uses `train.configure_device` without
-resetting random generators. Its sampled-row MLP probes and study-specific
-feature selection remain experiment-specific.
+The timescale experiment reuses the shared model loader, trainer, execution
+engine, scorer, CSV writer, plots, model factory, and adaptive EMA recurrence.
+Its loader injects the saved `StudyFeatures` callback through `models.utils`;
+device setup uses `models.training.configure_device` without resetting random
+generators. Its sampled-row MLP probes and study-specific feature selection
+remain experiment-specific.
 
-LightGBM keeps its NumPy feature implementation: it computes two EWMA spans for
-six columns and supports single-row CPU inference without importing PyTorch.
 The recurrent EWMA callback is differentiable and uses all 112 columns. The
 timescale banks additionally support normalized inputs and adaptive decay;
 their Torch and NumPy implementations serve training and CPU caching,
 respectively. These feature definitions and execution requirements differ, so
-they are not interchangeable. `lightgbm_model.py` delegates feature computation
-to `lightgbm_features.py`.
+they are not interchangeable.
 
-Previous experiments are archived in `runs/old_runs.zip`, with paths relative
-to `runs/`. Extract selected runs there when needed. New experiments should use
-fresh output directories.
+Existing experiments are stored under `experiments`. Use a fresh output
+directory for each new experiment.
 
 ## Training
 
@@ -53,7 +59,7 @@ When ready to train, an example subset run is:
 
 ```bash
 python -m models.train --train-sequences 128 --valid-sequences 32 \
-  --output models/runs/gru_subset
+  --output experiments/gru_subset
 ```
 
 Omit the sequence limits to use the full datasets. Subsets are sampled once,
@@ -61,8 +67,11 @@ recorded in `config.json`, and held fixed across epochs. Only training sequence
 order is shuffled each epoch. Use a new output directory for each experiment.
 
 The default model is a two-layer, 128-unit causal GRU with dropout and a
-two-target nonlinear head that also receives the current inputs. It takes the
-original 112 features; normalization and causal feature callbacks are optional.
+two-target nonlinear head that also receives the current inputs. The head width
+is configurable with `--head-size`; it defaults to 64 for `gru_split` and 32
+for the other recurrent architectures that use this nonlinear head. The model
+takes the original 112 features; normalization and causal feature callbacks
+are optional.
 Training uses AdamW, raw-target MSE by default, gradient clipping, and contiguous 256-row
 chunks. Hidden state carries between chunks and is detached after each training
 chunk (truncated backpropagation). Each batch contains independent complete
@@ -90,18 +99,26 @@ Each epoch updates `history.csv` and `learning_curves.png` (training/validation
 MSE, validation Global WP, and learning rate). `best.pt` holds model weights, configuration,
 epoch, metrics, and optimization state for the best qualifying checkpoint.
 `last.pt` holds the latest completed epoch and its full resume state. Neither
-is an ONNX submission. For the default raw-input GRU,
-load on CPU with:
+is an ONNX submission. Load any saved PyTorch architecture through the shared
+loader:
 
 ```python
-import torch
-from models.architectures.gru import GRURegressor
+from models.utils import load_model
 
-checkpoint = torch.load("models/runs/gru_subset/best.pt", map_location="cpu", weights_only=True)
-model = GRURegressor(checkpoint["config"]["hidden_size"], checkpoint["config"]["layers"])
-model.load_state_dict(checkpoint["model_state_dict"])
-model.eval()
+loaded = load_model("experiments/gru_subset", device="cpu")
+model = loaded.model
 ```
+
+`load_model` accepts a run directory, checkpoint path, or checkpoint mapping.
+For file-based loads, an adjacent `config.json` is authoritative. Every saved
+GRU/LSTM-family configuration must contain a positive `head_size`; the loader
+does not infer it from weight shapes. Legacy run configurations in
+`experiments` have been updated explicitly. A copied legacy checkpoint needs
+its matching updated `config.json` before it can be loaded by path.
+`load_model` compiles the composed one-row feature pipeline lazily by default,
+so the pipeline remains one Python call per streamed row. Pass
+`compile_features=False`, or `--no-compile-features` to
+`python -m models.evaluate`, for export or eager debugging.
 
 Use `python -m models.train --help` for batch size, chunk size, device, thread,
 learning-rate, and early-stopping options. CUDA is used when available with
@@ -119,7 +136,7 @@ Both networks train jointly with the selected prediction loss.
 ```bash
 python -m models.train --model gru_tcn --tcn-features 32 \
   --features ema_std --ema-spans 4 16 64 \
-  --loss weighted_clipped_mse --output models/runs/gru_tcn_ema_std
+  --loss weighted_clipped_mse --output experiments/gru_tcn_ema_std
 ```
 
 `--tcn-features` sets `k` (default 32). `--tcn-channels`, `--tcn-blocks`, and
@@ -132,14 +149,14 @@ networks. `--dropout` applies to the TCN and existing GRU readout.
 TCN buffers, engineered-feature state, and GRU hidden state carry across
 chunks, detach together during training, and reset for each sequence.
 Configuration and checkpoints support the standard `--resume` workflow.
-Run the CPU checks with `python -m unittest models.test_gru_tcn -v`.
+Run the CPU checks with `python -m unittest discover -s tests -v`.
 
 ## Causally standardized GRU
 
 ```bash
 python -m models.train --model gru_local --ema-spans 64 \
   --loss weighted_clipped_mse --batch-size 128 \
-  --output models/runs/gru_local64
+  --output experiments/gru_local64
 ```
 
 This experiment uses the existing two-layer, 128-unit GRU and prediction head.
@@ -162,7 +179,7 @@ Calibration is saved in configuration and the floor is a model buffer. Resume
 reconstructs the callback from saved settings without recalibrating:
 
 ```bash
-python -m models.train --resume models/runs/gru_local64
+python -m models.train --resume experiments/gru_local64
 ```
 
 ## Volatility-adaptive EMA features
@@ -172,7 +189,7 @@ Use the existing EMA spans with an adaptive decay rate:
 ```bash
 python -m models.train --model tcn --features adaptive_ema \
   --ema-spans 16 64 256 --volatility-span 256 \
-  --output models/runs/tcn_adaptive_ema
+  --output experiments/tcn_adaptive_ema
 ```
 
 The feature is available for GRU, LSTM, linear, MLP, and TCN models. It retains
@@ -206,12 +223,13 @@ reference volatility, and sampled group IDs are stored in feature metadata;
 the model also saves its calibration buffers. Resume restores these values
 without recalibration. Optional model normalization is accounted for, and
 appended deviations use the same units as the model's input features. The
-timescale study and this callback share `models/adaptive_ema.py`.
+timescale study and model callbacks share the implementation in
+`models/feature_engineering/`.
 
 Run feature and resume checks with:
 
 ```bash
-python -m unittest models.test_adaptive_ema models.test_resume -v
+python -m unittest discover -s tests -v
 ```
 
 ## Resuming training
@@ -219,7 +237,7 @@ python -m unittest models.test_adaptive_ema models.test_resume -v
 Continue an interrupted run from its last completed epoch:
 
 ```bash
-python -m models.train --resume models/runs/tcn_ema_std
+python -m models.train --resume experiments/tcn_ema_std
 ```
 
 The directory resolves to `last.pt`. Model settings, feature definitions,
@@ -234,7 +252,7 @@ last completed checkpoint available.
 To add ten epochs after the checkpoint's epoch, including after early stopping:
 
 ```bash
-python -m models.train --resume models/runs/tcn_ema_std --additional-epochs 10
+python -m models.train --resume experiments/tcn_ema_std --additional-epochs 10
 ```
 
 Additional epochs retain AdamW moments and the best-validation score, reset the
@@ -261,7 +279,7 @@ are interpreted as saved, so run from the same starterpack root. Reproducibility
 still depends on the hardware, software, and unchanged input datasets.
 
 Checkpoints are replaced atomically after writing a temporary file. Run the CPU
-resume integration checks with `python -m unittest models.test_resume -v`.
+integration checks with `python -m unittest discover -s tests -v`.
 
 ## Small causal Transformer
 
@@ -269,7 +287,7 @@ From the starterpack root:
 
 ```bash
 python -m models.train --model transformer --loss weighted_clipped_mse \
-  --output models/runs/transformer_112_window32
+  --output experiments/transformer_112_window32
 ```
 
 Defaults are two blocks, width 112, two attention heads, a feed-forward width
@@ -288,22 +306,15 @@ cached representations; it does not recompute the previous rows. Two blocks
 with 32-row attention have a maximum raw-input receptive field of 63 rows.
 Training uses a dense band mask within each chunk; the default 256-row chunks
 bound its attention memory. This is a trainable model, not a packaged submission.
-Training performs validation each epoch; the standalone `models.evaluate`
-PyTorch loader currently supports GRU checkpoints only. Use the model below
-with `models.train.run_epoch` for separate Transformer checkpoint evaluation.
+Training performs validation each epoch. The standalone `models.evaluate`
+command uses the same shared PyTorch loader and `models.engine.run_epoch` as
+the other architectures.
 
 To reload a Transformer checkpoint:
 
 ```python
-from models.architectures.transformer import TransformerRegressor
+from models.utils import load_model
 
-checkpoint = torch.load("models/runs/transformer_112_window32/best.pt",
-                        map_location="cpu", weights_only=True)
-config = checkpoint["config"]
-model = TransformerRegressor(
-    config["hidden_size"], config["layers"], config["dropout"],
-    num_heads=config["attention_heads"], window_size=config["attention_window"],
-)
-model.load_state_dict(checkpoint["model_state_dict"])
-model.eval()
+loaded = load_model("experiments/transformer_112_window32", device="cpu")
+model = loaded.model
 ```

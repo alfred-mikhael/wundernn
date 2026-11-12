@@ -1,0 +1,28 @@
+{
+  "archive": "submissions/gru_small70_tcn30_submission.zip",
+  "archive_bytes": 1838272,
+  "sha256": "c60fcddfeda3ba3c86db9b73f9c5596f2e3d32eca2648c4450ca6d7fed236001",
+  "validation_groups": [
+    160,
+    1222
+  ],
+  "rows_checked": 40000,
+  "max_absolute_error": 4.056096076965332e-05,
+  "warmup_output_and_reset_checks_passed": true,
+  "deterministic_replay_passed": true,
+  "local_inference_seconds": 15.793177651939914,
+  "checkpoints": [
+    {
+      "name": "gru_tcn_ema_std",
+      "epoch": 25,
+      "sha256": "2b315d9223242f43dfc7187584a943b1e5073be00e359068544d1c3add734f70",
+      "saved_wp": 0.6759258867709848
+    },
+    {
+      "name": "gru_ema_std_small",
+      "epoch": 20,
+      "sha256": "79d2378c6504e707665f06b747089319b5552cae8280d466e3dece44cb05bec6",
+      "saved_wp": 0.67735016723032
+    }
+  ]
+}

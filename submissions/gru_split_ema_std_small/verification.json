@@ -1,0 +1,27 @@
+{
+  "source": "ZIP-extracted solution; CPU ONNX versus PyTorch; independent calls per row",
+  "sequences": [
+    {
+      "sequence": 0,
+      "rows": 20000,
+      "predictions": 19901,
+      "max_absolute_error": 3.7416815757751465e-05
+    },
+    {
+      "sequence": 1,
+      "rows": 20000,
+      "predictions": 19901,
+      "max_absolute_error": 5.27501106262207e-05
+    },
+    {
+      "sequence": 0,
+      "rows": 256,
+      "predictions": 157,
+      "max_absolute_error": 1.0132789611816406e-06
+    }
+  ],
+  "warmup_returns_none": true,
+  "sequence_reset_verified": true,
+  "tolerance": 0.0001,
+  "checkpoint_sha256": "826f0dea764296aced4b6b208bb7e9dbdbf67153aebd3a459c66a56b43bc07ad"
+}

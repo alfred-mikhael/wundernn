@@ -7,6 +7,8 @@ import torch
 
 from utils import FEATURE_COLUMNS, TARGET_COLUMNS
 
+from models.config import CONFIG_SCHEMA_VERSION
+
 
 def write_config(args, device, train_groups, valid_groups, model_metadata):
     """Record resolved settings and sequence selections for a new run."""
@@ -15,6 +17,7 @@ def write_config(args, device, train_groups, valid_groups, model_metadata):
         for key, value in vars(args).items()
     }
     config.update(
+        config_schema_version=CONFIG_SCHEMA_VERSION,
         optimizer="AdamW",
         lr_scheduler="constant" if args.no_lr_scheduler else "cosine",
         device=str(device),

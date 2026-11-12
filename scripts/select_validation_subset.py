@@ -8,16 +8,11 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
+from models.cli.arguments import positive_int
+
 
 DEFAULT_INPUT = Path("datasets/valid.parquet")
 DEFAULT_OUTPUT = Path("datasets/valid_64.parquet")
-
-
-def positive_int(value: str) -> int:
-    number = int(value)
-    if number <= 0:
-        raise argparse.ArgumentTypeError("must be a positive integer")
-    return number
 
 
 def select_sequences(
