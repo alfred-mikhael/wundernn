@@ -1,0 +1,84 @@
+{
+  "checkpoints": [
+    {
+      "name": "gru_tcn_ema_std",
+      "epoch": 25,
+      "sha256": "2b315d9223242f43dfc7187584a943b1e5073be00e359068544d1c3add734f70",
+      "saved_wp": 0.6759258867709848
+    },
+    {
+      "name": "gru_ema_std_small",
+      "epoch": 20,
+      "sha256": "79d2378c6504e707665f06b747089319b5552cae8280d466e3dece44cb05bec6",
+      "saved_wp": 0.67735016723032
+    }
+  ],
+  "validation": "datasets/valid.parquet",
+  "blend": "Blend raw predictions before applying the official scorer's clipping",
+  "metrics": {
+    "gru_tcn_ema_std": {
+      "t0": 0.6716410362030671,
+      "t1": 0.6802107373358374,
+      "weighted_pearson": 0.6759258867694522,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 3528273,
+      "effective_scored_rows": 3528273,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "gru_ema_std_small": {
+      "t0": 0.6733404632568016,
+      "t1": 0.6813598712482413,
+      "weighted_pearson": 0.6773501672525215,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 3528273,
+      "effective_scored_rows": 3528273,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "tcn70_small30": {
+      "t0": 0.6753720125868768,
+      "t1": 0.68376521061657,
+      "weighted_pearson": 0.6795686116017234,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 3528273,
+      "effective_scored_rows": 3528273,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "tcn30_small70": {
+      "t0": 0.6762627559604675,
+      "t1": 0.6842701334952369,
+      "weighted_pearson": 0.6802664447278521,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 3528273,
+      "effective_scored_rows": 3528273,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    }
+  },
+  "improvement_over_best_single": {
+    "tcn70_small30": 0.0022184443492019312,
+    "tcn30_small70": 0.002916277475330631
+  }
+}

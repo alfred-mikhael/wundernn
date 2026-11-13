@@ -1,0 +1,755 @@
+{
+  "checkpoint": "experiments/gru_tcn_ema_std/best.pt",
+  "checkpoint_sha256": "2b315d9223242f43dfc7187584a943b1e5073be00e359068544d1c3add734f70",
+  "epoch": 25,
+  "saved_metrics": {
+    "epoch": 25,
+    "train_loss": 1.3204984615417652,
+    "train_mse": 0.9503818166597484,
+    "valid_mse": 0.8470619758256669,
+    "valid_wp": 0.6759258867709848,
+    "valid_t0_wp": 0.671641036197126,
+    "valid_t1_wp": 0.6802107373448434,
+    "learning_rate": 0.000346146,
+    "next_learning_rate": 0.0003376996761866035
+  },
+  "evaluated_metrics": {
+    "mse": 0.8470619758315999,
+    "loss": 0.8470619774545259,
+    "t0": 0.6716410362030671,
+    "t1": 0.6802107373358374,
+    "weighted_pearson": 0.6759258867694522,
+    "blocks": 1873,
+    "blocks_with_scored_rows": 1873,
+    "selected_rows": 3528273,
+    "effective_scored_rows": 3528273,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+  },
+  "position_metrics": [
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 99,
+      "end_step_exclusive": 500,
+      "t0": 0.6701696563510127,
+      "t1": 0.7206508263849839,
+      "weighted_pearson": 0.6954102413679983,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1604,
+      "selected_rows": 73657,
+      "effective_scored_rows": 73657,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 500,
+      "end_step_exclusive": 1000,
+      "t0": 0.6539925123988202,
+      "t1": 0.7054528841203112,
+      "weighted_pearson": 0.6797226982595657,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1658,
+      "selected_rows": 88554,
+      "effective_scored_rows": 88554,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 1000,
+      "end_step_exclusive": 1500,
+      "t0": 0.5804357527013752,
+      "t1": 0.6762468289411602,
+      "weighted_pearson": 0.6283412908212677,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1652,
+      "selected_rows": 89019,
+      "effective_scored_rows": 89019,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 1500,
+      "end_step_exclusive": 2000,
+      "t0": 0.6371147875727924,
+      "t1": 0.6892037769452843,
+      "weighted_pearson": 0.6631592822590384,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1650,
+      "selected_rows": 90248,
+      "effective_scored_rows": 90248,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 2000,
+      "end_step_exclusive": 2500,
+      "t0": 0.6811654918354637,
+      "t1": 0.6891602880249215,
+      "weighted_pearson": 0.6851628899301926,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1646,
+      "selected_rows": 88272,
+      "effective_scored_rows": 88272,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 2500,
+      "end_step_exclusive": 3000,
+      "t0": 0.6768663558853525,
+      "t1": 0.6712151931871307,
+      "weighted_pearson": 0.6740407745362416,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1659,
+      "selected_rows": 86680,
+      "effective_scored_rows": 86680,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 3000,
+      "end_step_exclusive": 3500,
+      "t0": 0.7102792639151578,
+      "t1": 0.6965743450309755,
+      "weighted_pearson": 0.7034268044730667,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1646,
+      "selected_rows": 85928,
+      "effective_scored_rows": 85928,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 3500,
+      "end_step_exclusive": 4000,
+      "t0": 0.6969388301082053,
+      "t1": 0.6617654870502712,
+      "weighted_pearson": 0.6793521585792383,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1638,
+      "selected_rows": 85917,
+      "effective_scored_rows": 85917,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 4000,
+      "end_step_exclusive": 4500,
+      "t0": 0.6667693941698787,
+      "t1": 0.6909767860829628,
+      "weighted_pearson": 0.6788730901264207,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1628,
+      "selected_rows": 86347,
+      "effective_scored_rows": 86347,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 4500,
+      "end_step_exclusive": 5000,
+      "t0": 0.6396951943220824,
+      "t1": 0.6975266834790425,
+      "weighted_pearson": 0.6686109389005624,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1636,
+      "selected_rows": 87598,
+      "effective_scored_rows": 87598,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 5000,
+      "end_step_exclusive": 5500,
+      "t0": 0.6818675227050235,
+      "t1": 0.6704373733311538,
+      "weighted_pearson": 0.6761524480180887,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1663,
+      "selected_rows": 88647,
+      "effective_scored_rows": 88647,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 5500,
+      "end_step_exclusive": 6000,
+      "t0": 0.5810097446832304,
+      "t1": 0.6567707663778808,
+      "weighted_pearson": 0.6188902555305555,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1681,
+      "selected_rows": 89299,
+      "effective_scored_rows": 89299,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 6000,
+      "end_step_exclusive": 6500,
+      "t0": 0.6378004983630868,
+      "t1": 0.6734571198811746,
+      "weighted_pearson": 0.6556288091221307,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1653,
+      "selected_rows": 87406,
+      "effective_scored_rows": 87406,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 6500,
+      "end_step_exclusive": 7000,
+      "t0": 0.6690493769968211,
+      "t1": 0.6643019864728227,
+      "weighted_pearson": 0.6666756817348218,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1663,
+      "selected_rows": 86739,
+      "effective_scored_rows": 86739,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 7000,
+      "end_step_exclusive": 7500,
+      "t0": 0.6742913849665103,
+      "t1": 0.6137011674144373,
+      "weighted_pearson": 0.6439962761904738,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1683,
+      "selected_rows": 89122,
+      "effective_scored_rows": 89122,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 7500,
+      "end_step_exclusive": 8000,
+      "t0": 0.6847832748475754,
+      "t1": 0.7129215370677592,
+      "weighted_pearson": 0.6988524059576673,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1653,
+      "selected_rows": 84814,
+      "effective_scored_rows": 84814,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 8000,
+      "end_step_exclusive": 8500,
+      "t0": 0.6994420183507724,
+      "t1": 0.6435465279112166,
+      "weighted_pearson": 0.6714942731309945,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1680,
+      "selected_rows": 83277,
+      "effective_scored_rows": 83277,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 8500,
+      "end_step_exclusive": 9000,
+      "t0": 0.6985281054471782,
+      "t1": 0.6154330592164982,
+      "weighted_pearson": 0.6569805823318382,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1659,
+      "selected_rows": 91736,
+      "effective_scored_rows": 91736,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 9000,
+      "end_step_exclusive": 9500,
+      "t0": 0.6653171805840651,
+      "t1": 0.6700662091647045,
+      "weighted_pearson": 0.6676916948743847,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1664,
+      "selected_rows": 88419,
+      "effective_scored_rows": 88419,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 9500,
+      "end_step_exclusive": 10000,
+      "t0": 0.6657861043114608,
+      "t1": 0.7106072096553493,
+      "weighted_pearson": 0.688196656983405,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1674,
+      "selected_rows": 87040,
+      "effective_scored_rows": 87040,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 10000,
+      "end_step_exclusive": 10500,
+      "t0": 0.6600277810507896,
+      "t1": 0.6796331865273689,
+      "weighted_pearson": 0.6698304837890793,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1679,
+      "selected_rows": 89220,
+      "effective_scored_rows": 89220,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 10500,
+      "end_step_exclusive": 11000,
+      "t0": 0.6916207311055438,
+      "t1": 0.6846445378639654,
+      "weighted_pearson": 0.6881326344847546,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1671,
+      "selected_rows": 91001,
+      "effective_scored_rows": 91001,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 11000,
+      "end_step_exclusive": 11500,
+      "t0": 0.6903825318665737,
+      "t1": 0.6781851765266981,
+      "weighted_pearson": 0.6842838541966358,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1658,
+      "selected_rows": 90960,
+      "effective_scored_rows": 90960,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 11500,
+      "end_step_exclusive": 12000,
+      "t0": 0.6726675078988064,
+      "t1": 0.6920858715120175,
+      "weighted_pearson": 0.682376689705412,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1671,
+      "selected_rows": 90249,
+      "effective_scored_rows": 90249,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 12000,
+      "end_step_exclusive": 12500,
+      "t0": 0.6790173848521408,
+      "t1": 0.6717560573236387,
+      "weighted_pearson": 0.6753867210878898,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1657,
+      "selected_rows": 87510,
+      "effective_scored_rows": 87510,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 12500,
+      "end_step_exclusive": 13000,
+      "t0": 0.6977493032552967,
+      "t1": 0.702565524436166,
+      "weighted_pearson": 0.7001574138457314,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1668,
+      "selected_rows": 92164,
+      "effective_scored_rows": 92164,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 13000,
+      "end_step_exclusive": 13500,
+      "t0": 0.6793730179374258,
+      "t1": 0.7316589666479294,
+      "weighted_pearson": 0.7055159922926776,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1648,
+      "selected_rows": 88239,
+      "effective_scored_rows": 88239,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 13500,
+      "end_step_exclusive": 14000,
+      "t0": 0.7100365408968186,
+      "t1": 0.7012573759694657,
+      "weighted_pearson": 0.7056469584331422,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1647,
+      "selected_rows": 84422,
+      "effective_scored_rows": 84422,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 14000,
+      "end_step_exclusive": 14500,
+      "t0": 0.67503169011597,
+      "t1": 0.7222055542724919,
+      "weighted_pearson": 0.698618622194231,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1639,
+      "selected_rows": 87573,
+      "effective_scored_rows": 87573,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 14500,
+      "end_step_exclusive": 15000,
+      "t0": 0.6707471942632133,
+      "t1": 0.6811287867431084,
+      "weighted_pearson": 0.6759379905031608,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1670,
+      "selected_rows": 86636,
+      "effective_scored_rows": 86636,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 15000,
+      "end_step_exclusive": 15500,
+      "t0": 0.6627508022273993,
+      "t1": 0.6942594671769993,
+      "weighted_pearson": 0.6785051347021993,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1666,
+      "selected_rows": 86774,
+      "effective_scored_rows": 86774,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 15500,
+      "end_step_exclusive": 16000,
+      "t0": 0.6389035825030732,
+      "t1": 0.6478366441263571,
+      "weighted_pearson": 0.6433701133147152,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1647,
+      "selected_rows": 88356,
+      "effective_scored_rows": 88356,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 16000,
+      "end_step_exclusive": 16500,
+      "t0": 0.6661070462425732,
+      "t1": 0.6457768477872817,
+      "weighted_pearson": 0.6559419470149275,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1663,
+      "selected_rows": 89056,
+      "effective_scored_rows": 89056,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 16500,
+      "end_step_exclusive": 17000,
+      "t0": 0.6807290671885847,
+      "t1": 0.6794255349983918,
+      "weighted_pearson": 0.6800773010934882,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1659,
+      "selected_rows": 89429,
+      "effective_scored_rows": 89429,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 17000,
+      "end_step_exclusive": 17500,
+      "t0": 0.6724578708676424,
+      "t1": 0.6778565264029086,
+      "weighted_pearson": 0.6751571986352756,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1665,
+      "selected_rows": 90566,
+      "effective_scored_rows": 90566,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 17500,
+      "end_step_exclusive": 18000,
+      "t0": 0.6814613809644625,
+      "t1": 0.6967492172599362,
+      "weighted_pearson": 0.6891052991121993,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1653,
+      "selected_rows": 93599,
+      "effective_scored_rows": 93599,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 18000,
+      "end_step_exclusive": 18500,
+      "t0": 0.6825672581024538,
+      "t1": 0.7300672424655602,
+      "weighted_pearson": 0.7063172502840069,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1657,
+      "selected_rows": 90799,
+      "effective_scored_rows": 90799,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 18500,
+      "end_step_exclusive": 19000,
+      "t0": 0.6915457235414487,
+      "t1": 0.6415608120539154,
+      "weighted_pearson": 0.666553267797682,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1663,
+      "selected_rows": 91777,
+      "effective_scored_rows": 91777,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 19000,
+      "end_step_exclusive": 19500,
+      "t0": 0.7031675540498897,
+      "t1": 0.6702379550628532,
+      "weighted_pearson": 0.6867027545563715,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1681,
+      "selected_rows": 92111,
+      "effective_scored_rows": 92111,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru_tcn_ema_std",
+      "start_step": 19500,
+      "end_step_exclusive": 20000,
+      "t0": 0.70063211685677,
+      "t1": 0.6654121154832233,
+      "weighted_pearson": 0.6830221161699966,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1629,
+      "selected_rows": 89113,
+      "effective_scored_rows": 89113,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    }
+  ]
+}

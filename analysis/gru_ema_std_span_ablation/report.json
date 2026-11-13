@@ -1,0 +1,135 @@
+{
+  "checkpoint": "experiments/gru_ema_std/best.pt",
+  "epoch": 23,
+  "row_groups": [
+    158,
+    164,
+    174,
+    238,
+    340,
+    372,
+    425,
+    690,
+    751,
+    799,
+    809,
+    829,
+    838,
+    843,
+    931,
+    953,
+    975,
+    1019,
+    1202,
+    1207,
+    1289,
+    1331,
+    1364,
+    1411,
+    1426,
+    1458,
+    1459,
+    1537,
+    1561,
+    1585,
+    1728,
+    1807
+  ],
+  "method": "Zero one EMA-std span block in both recurrent inputs and readout; no retraining",
+  "caveats": "Subset diagnostic; zero replacement can be out of distribution and spans are correlated",
+  "results": [
+    {
+      "zeroed_span": null,
+      "metrics": {
+        "mse": 0.7601823739469206,
+        "loss": 0.7601823768924916,
+        "t0": 0.6912020870082729,
+        "t1": 0.6934258527873524,
+        "weighted_pearson": 0.6923139698978127,
+        "blocks": 32,
+        "blocks_with_scored_rows": 32,
+        "selected_rows": 48853,
+        "effective_scored_rows": 48853,
+        "metric_clip": [
+          -2.0,
+          2.0
+        ],
+        "metric_specification": "global_wp",
+        "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+      },
+      "elapsed_seconds": 29.49635093699908
+    },
+    {
+      "zeroed_span": 4,
+      "metrics": {
+        "mse": 0.7292640507555848,
+        "loss": 0.729264047693956,
+        "t0": 0.6743343253961472,
+        "t1": 0.6805279024519554,
+        "weighted_pearson": 0.6774311139240513,
+        "blocks": 32,
+        "blocks_with_scored_rows": 32,
+        "selected_rows": 48853,
+        "effective_scored_rows": 48853,
+        "metric_clip": [
+          -2.0,
+          2.0
+        ],
+        "metric_specification": "global_wp",
+        "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+      },
+      "elapsed_seconds": 25.14582744697691,
+      "wp_drop": 0.014882855973761377,
+      "t0_drop": 0.016867761612125665,
+      "t1_drop": 0.01289795033539698
+    },
+    {
+      "zeroed_span": 16,
+      "metrics": {
+        "mse": 0.7255022614363025,
+        "loss": 0.7255022626100934,
+        "t0": 0.6869619317486237,
+        "t1": 0.6875233719596783,
+        "weighted_pearson": 0.687242651854151,
+        "blocks": 32,
+        "blocks_with_scored_rows": 32,
+        "selected_rows": 48853,
+        "effective_scored_rows": 48853,
+        "metric_clip": [
+          -2.0,
+          2.0
+        ],
+        "metric_specification": "global_wp",
+        "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+      },
+      "elapsed_seconds": 26.284107971994672,
+      "wp_drop": 0.005071318043661677,
+      "t0_drop": 0.004240155259649159,
+      "t1_drop": 0.005902480827674084
+    },
+    {
+      "zeroed_span": 64,
+      "metrics": {
+        "mse": 0.8908541277659564,
+        "loss": 0.890854132437031,
+        "t0": 0.6451534246511728,
+        "t1": 0.6662686908370964,
+        "weighted_pearson": 0.6557110577441345,
+        "blocks": 32,
+        "blocks_with_scored_rows": 32,
+        "selected_rows": 48853,
+        "effective_scored_rows": 48853,
+        "metric_clip": [
+          -2.0,
+          2.0
+        ],
+        "metric_specification": "global_wp",
+        "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+      },
+      "elapsed_seconds": 26.94616432499606,
+      "wp_drop": 0.03660291215367817,
+      "t0_drop": 0.046048662357100145,
+      "t1_drop": 0.02715716195025597
+    }
+  ]
+}

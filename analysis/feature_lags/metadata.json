@@ -1,0 +1,534 @@
+{
+  "data": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/datasets/train.parquet",
+  "seed": 42,
+  "sequences": [
+    {
+      "row_group": 77,
+      "seq_ix": 17032544
+    },
+    {
+      "row_group": 394,
+      "seq_ix": 83762370
+    },
+    {
+      "row_group": 461,
+      "seq_ix": 98940892
+    },
+    {
+      "row_group": 671,
+      "seq_ix": 146168506
+    },
+    {
+      "row_group": 714,
+      "seq_ix": 155296539
+    },
+    {
+      "row_group": 805,
+      "seq_ix": 171963173
+    },
+    {
+      "row_group": 839,
+      "seq_ix": 177977556
+    },
+    {
+      "row_group": 901,
+      "seq_ix": 188595468
+    },
+    {
+      "row_group": 935,
+      "seq_ix": 195124763
+    },
+    {
+      "row_group": 968,
+      "seq_ix": 202023932
+    },
+    {
+      "row_group": 987,
+      "seq_ix": 207530266
+    },
+    {
+      "row_group": 1027,
+      "seq_ix": 217238236
+    },
+    {
+      "row_group": 1213,
+      "seq_ix": 257044517
+    },
+    {
+      "row_group": 1344,
+      "seq_ix": 281799586
+    },
+    {
+      "row_group": 1371,
+      "seq_ix": 288512773
+    },
+    {
+      "row_group": 1478,
+      "seq_ix": 310867650
+    },
+    {
+      "row_group": 1481,
+      "seq_ix": 311369987
+    },
+    {
+      "row_group": 1625,
+      "seq_ix": 340914619
+    },
+    {
+      "row_group": 1697,
+      "seq_ix": 353032962
+    },
+    {
+      "row_group": 1738,
+      "seq_ix": 360858004
+    },
+    {
+      "row_group": 1917,
+      "seq_ix": 403060097
+    },
+    {
+      "row_group": 1999,
+      "seq_ix": 418704976
+    },
+    {
+      "row_group": 2049,
+      "seq_ix": 428531992
+    },
+    {
+      "row_group": 2113,
+      "seq_ix": 440649990
+    },
+    {
+      "row_group": 2115,
+      "seq_ix": 441170235
+    },
+    {
+      "row_group": 2388,
+      "seq_ix": 496837474
+    },
+    {
+      "row_group": 2395,
+      "seq_ix": 497539375
+    },
+    {
+      "row_group": 2533,
+      "seq_ix": 526066268
+    },
+    {
+      "row_group": 2601,
+      "seq_ix": 538569659
+    },
+    {
+      "row_group": 2910,
+      "seq_ix": 598162942
+    },
+    {
+      "row_group": 2934,
+      "seq_ix": 602384707
+    },
+    {
+      "row_group": 3049,
+      "seq_ix": 627855373
+    },
+    {
+      "row_group": 3300,
+      "seq_ix": 678041719
+    },
+    {
+      "row_group": 3435,
+      "seq_ix": 703839543
+    },
+    {
+      "row_group": 3485,
+      "seq_ix": 712878741
+    },
+    {
+      "row_group": 3730,
+      "seq_ix": 763661401
+    },
+    {
+      "row_group": 3832,
+      "seq_ix": 783638081
+    },
+    {
+      "row_group": 3865,
+      "seq_ix": 790580426
+    },
+    {
+      "row_group": 3893,
+      "seq_ix": 796458142
+    },
+    {
+      "row_group": 3907,
+      "seq_ix": 799911136
+    },
+    {
+      "row_group": 4096,
+      "seq_ix": 836941812
+    },
+    {
+      "row_group": 4227,
+      "seq_ix": 866511292
+    },
+    {
+      "row_group": 4332,
+      "seq_ix": 887916692
+    },
+    {
+      "row_group": 4539,
+      "seq_ix": 926513355
+    },
+    {
+      "row_group": 4600,
+      "seq_ix": 939437306
+    },
+    {
+      "row_group": 4616,
+      "seq_ix": 941528422
+    },
+    {
+      "row_group": 4659,
+      "seq_ix": 950145157
+    },
+    {
+      "row_group": 4691,
+      "seq_ix": 956883946
+    },
+    {
+      "row_group": 4728,
+      "seq_ix": 965262562
+    },
+    {
+      "row_group": 4734,
+      "seq_ix": 966894583
+    },
+    {
+      "row_group": 4861,
+      "seq_ix": 997346763
+    },
+    {
+      "row_group": 4884,
+      "seq_ix": 1003219727
+    },
+    {
+      "row_group": 4915,
+      "seq_ix": 1009608334
+    },
+    {
+      "row_group": 4953,
+      "seq_ix": 1016225417
+    },
+    {
+      "row_group": 4992,
+      "seq_ix": 1024866214
+    },
+    {
+      "row_group": 4995,
+      "seq_ix": 1025158024
+    },
+    {
+      "row_group": 5021,
+      "seq_ix": 1029719829
+    },
+    {
+      "row_group": 5243,
+      "seq_ix": 1077616975
+    },
+    {
+      "row_group": 5253,
+      "seq_ix": 1078629874
+    },
+    {
+      "row_group": 5356,
+      "seq_ix": 1100297577
+    },
+    {
+      "row_group": 5386,
+      "seq_ix": 1104452297
+    },
+    {
+      "row_group": 5522,
+      "seq_ix": 1134370068
+    },
+    {
+      "row_group": 5731,
+      "seq_ix": 1177344424
+    },
+    {
+      "row_group": 5758,
+      "seq_ix": 1184510429
+    },
+    {
+      "row_group": 5830,
+      "seq_ix": 1203054072
+    },
+    {
+      "row_group": 5885,
+      "seq_ix": 1215058267
+    },
+    {
+      "row_group": 5959,
+      "seq_ix": 1228501309
+    },
+    {
+      "row_group": 5994,
+      "seq_ix": 1235496539
+    },
+    {
+      "row_group": 6025,
+      "seq_ix": 1241949779
+    },
+    {
+      "row_group": 6644,
+      "seq_ix": 1364046665
+    },
+    {
+      "row_group": 6652,
+      "seq_ix": 1365155526
+    },
+    {
+      "row_group": 6735,
+      "seq_ix": 1380226403
+    },
+    {
+      "row_group": 6763,
+      "seq_ix": 1385682641
+    },
+    {
+      "row_group": 6861,
+      "seq_ix": 1406299931
+    },
+    {
+      "row_group": 6938,
+      "seq_ix": 1421074782
+    },
+    {
+      "row_group": 7038,
+      "seq_ix": 1439250676
+    },
+    {
+      "row_group": 7072,
+      "seq_ix": 1447491727
+    },
+    {
+      "row_group": 7085,
+      "seq_ix": 1450801285
+    },
+    {
+      "row_group": 7137,
+      "seq_ix": 1461905823
+    },
+    {
+      "row_group": 7198,
+      "seq_ix": 1476190892
+    },
+    {
+      "row_group": 7218,
+      "seq_ix": 1479752401
+    },
+    {
+      "row_group": 7245,
+      "seq_ix": 1486951364
+    },
+    {
+      "row_group": 7313,
+      "seq_ix": 1500995677
+    },
+    {
+      "row_group": 7370,
+      "seq_ix": 1512034575
+    },
+    {
+      "row_group": 7398,
+      "seq_ix": 1517720361
+    },
+    {
+      "row_group": 7466,
+      "seq_ix": 1532647416
+    },
+    {
+      "row_group": 7529,
+      "seq_ix": 1544636377
+    },
+    {
+      "row_group": 7719,
+      "seq_ix": 1576738752
+    },
+    {
+      "row_group": 7833,
+      "seq_ix": 1602470190
+    },
+    {
+      "row_group": 7850,
+      "seq_ix": 1606133708
+    },
+    {
+      "row_group": 7975,
+      "seq_ix": 1628487177
+    },
+    {
+      "row_group": 7986,
+      "seq_ix": 1630546993
+    },
+    {
+      "row_group": 8001,
+      "seq_ix": 1633128831
+    },
+    {
+      "row_group": 8111,
+      "seq_ix": 1658016892
+    },
+    {
+      "row_group": 8114,
+      "seq_ix": 1658688423
+    },
+    {
+      "row_group": 8195,
+      "seq_ix": 1673464890
+    },
+    {
+      "row_group": 8209,
+      "seq_ix": 1676369447
+    },
+    {
+      "row_group": 8249,
+      "seq_ix": 1684910198
+    },
+    {
+      "row_group": 8260,
+      "seq_ix": 1687500063
+    },
+    {
+      "row_group": 8268,
+      "seq_ix": 1688776011
+    },
+    {
+      "row_group": 8329,
+      "seq_ix": 1702323640
+    },
+    {
+      "row_group": 8394,
+      "seq_ix": 1717082638
+    },
+    {
+      "row_group": 8433,
+      "seq_ix": 1724947077
+    },
+    {
+      "row_group": 8507,
+      "seq_ix": 1738964107
+    },
+    {
+      "row_group": 8517,
+      "seq_ix": 1740230251
+    },
+    {
+      "row_group": 8644,
+      "seq_ix": 1765328005
+    },
+    {
+      "row_group": 8704,
+      "seq_ix": 1779153610
+    },
+    {
+      "row_group": 8795,
+      "seq_ix": 1800783955
+    },
+    {
+      "row_group": 8796,
+      "seq_ix": 1800857896
+    },
+    {
+      "row_group": 8810,
+      "seq_ix": 1802950670
+    },
+    {
+      "row_group": 8815,
+      "seq_ix": 1804073474
+    },
+    {
+      "row_group": 8898,
+      "seq_ix": 1821722380
+    },
+    {
+      "row_group": 9002,
+      "seq_ix": 1841190462
+    },
+    {
+      "row_group": 9025,
+      "seq_ix": 1847574173
+    },
+    {
+      "row_group": 9067,
+      "seq_ix": 1854158174
+    },
+    {
+      "row_group": 9335,
+      "seq_ix": 1903162700
+    },
+    {
+      "row_group": 9401,
+      "seq_ix": 1917967482
+    },
+    {
+      "row_group": 9496,
+      "seq_ix": 1934230040
+    },
+    {
+      "row_group": 9549,
+      "seq_ix": 1946813332
+    },
+    {
+      "row_group": 9723,
+      "seq_ix": 1978673582
+    },
+    {
+      "row_group": 9733,
+      "seq_ix": 1979676126
+    },
+    {
+      "row_group": 9929,
+      "seq_ix": 2015373671
+    },
+    {
+      "row_group": 10200,
+      "seq_ix": 2072663691
+    },
+    {
+      "row_group": 10216,
+      "seq_ix": 2075466144
+    },
+    {
+      "row_group": 10235,
+      "seq_ix": 2079524648
+    },
+    {
+      "row_group": 10569,
+      "seq_ix": 2141009388
+    },
+    {
+      "row_group": 10599,
+      "seq_ix": 2146056929
+    },
+    {
+      "row_group": 10606,
+      "seq_ix": 2147388464
+    }
+  ],
+  "definition": "Pearson corr(feature[t], target[t + lag])",
+  "aggregation": "Arithmetic mean of absolute per-sequence correlations",
+  "undefined": "Excluded from averages and rankings; valid_sequences reports count",
+  "rows": "All overlapping rows including warm-up; no clipping or weighting",
+  "lags": [
+    0,
+    512
+  ],
+  "array_axes": [
+    "sequence",
+    "target",
+    "lag",
+    "feature"
+  ],
+  "array_values": "Signed per-sequence Pearson correlations",
+  "ties": "Feature order within each lag; lag then feature order across lags"
+}

@@ -1,0 +1,109 @@
+{
+  "backend": "ONNX Runtime CPU, one thread, stateful single-row inference",
+  "local_microseconds_per_row": {
+    "gru_tcn_ema_std": [
+      406.6740492009558,
+      315.2493240078911,
+      226.4406425994821
+    ],
+    "gru_ema_std_small": [
+      208.27438440173864,
+      368.8084264053032,
+      132.77294400613755
+    ],
+    "gru_ema_std": [
+      229.64491720777005,
+      208.16824360517785,
+      274.3336644023657
+    ],
+    "ensemble": [
+      867.6951499888673,
+      408.35048460867256,
+      487.2158315964043
+    ]
+  },
+  "local_medians": {
+    "gru_tcn_ema_std": 315.2493240078911,
+    "gru_ema_std_small": 208.27438440173864,
+    "gru_ema_std": 229.64491720777005,
+    "ensemble": 487.2158315964043
+  },
+  "server_reference": {
+    "model": "gru_ema_std",
+    "minutes": 46,
+    "rows": 39400000
+  },
+  "estimated_server_microseconds_per_row": {
+    "gru_tcn_ema_std": 96.1634834022006,
+    "gru_ema_std_small": 63.53190564500244,
+    "gru_ema_std": 70.0507614213198,
+    "ensemble": 148.62005392860863
+  },
+  "estimated_server_total_minutes": {
+    "gru_tcn_ema_std": 63.14735410077839,
+    "gru_ema_std_small": 41.719284706884935,
+    "gru_ema_std": 46.00000000000001,
+    "ensemble": 97.59383541311966
+  },
+  "export_max_errors": {
+    "gru_tcn_ema_std": 2.5033950805664062e-06,
+    "gru_ema_std_small": 1.5348196029663086e-06,
+    "gru_ema_std": 2.250075340270996e-06
+  },
+  "caveat": "Server estimates assume the relative speed of these graphs transfers from local hardware; weights do not reduce the cost of evaluating both models.",
+  "post_validation_benchmark": {
+    "rounds_microseconds_per_row": [
+      {
+        "ensemble": 675.652145803906,
+        "gru_ema_std": 219.98041219776496,
+        "gru_tcn_ema_std": 377.9718426056206,
+        "gru_ema_std_small": 154.88235499942675,
+        "ensemble_reference_ratio": 3.0714195825603183
+      },
+      {
+        "gru_ema_std_small": 171.24260800192133,
+        "gru_tcn_ema_std": 311.78616960532963,
+        "gru_ema_std": 228.19110819837078,
+        "ensemble": 624.6894504060037,
+        "ensemble_reference_ratio": 2.7375713950385374
+      },
+      {
+        "ensemble": 667.9139174055308,
+        "gru_ema_std": 250.257492007222,
+        "gru_tcn_ema_std": 317.8203215938993,
+        "gru_ema_std_small": 203.46943519543856,
+        "ensemble_reference_ratio": 2.668906780965646
+      },
+      {
+        "gru_ema_std_small": 175.60397560009733,
+        "gru_tcn_ema_std": 358.903916797135,
+        "gru_ema_std": 283.77368060173467,
+        "ensemble": 579.0037581929937,
+        "ensemble_reference_ratio": 2.0403715981173143
+      },
+      {
+        "ensemble": 538.2650397950783,
+        "gru_ema_std": 178.3304237993434,
+        "gru_tcn_ema_std": 289.418681000825,
+        "gru_ema_std_small": 149.30176959605888,
+        "ensemble_reference_ratio": 3.0183578793079735
+      }
+    ],
+    "local_medians": {
+      "gru_tcn_ema_std": 317.8203215938993,
+      "gru_ema_std_small": 171.24260800192133,
+      "gru_ema_std": 228.19110819837078,
+      "ensemble": 624.6894504060037
+    },
+    "median_paired_ensemble_reference_ratio": 2.7375713950385374,
+    "estimated_server_ensemble_microseconds_per_row": 191.76896066767418,
+    "estimated_server_ensemble_minutes": 125.92828417177272,
+    "estimated_server_minutes_each_repeat": [
+      141.28530079777465,
+      125.92828417177272,
+      122.76971192441972,
+      93.85709351339645,
+      138.84446244816678
+    ]
+  }
+}

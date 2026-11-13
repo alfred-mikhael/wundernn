@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>MLP_EMA target quartile analysis</title>
+<style>body{font:16px/1.6 system-ui;max-width:1050px;margin:40px auto;padding:0 24px;color:#182536}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:10px;border-bottom:1px solid #ccd5df}th:first-child,td:first-child{text-align:left}img{width:100%}code{background:#edf1f5;padding:2px 5px}</style>
+<h1>MLP_EMA: performance across signed target quartiles</h1>
+<p>Evaluated <code>experiments/mlp_ema/best.pt</code>, trained with <code>weighted_clipped_mse</code>, on all 1,873 validation sequences and 3,528,273 scored rows.</p>
+<table><thead><tr><th>Signed quartile</th><th>t0 WP</th><th>t1 WP</th><th>Average WP</th><th>MAE</th><th>MSE</th><th>Zero-prediction MSE</th></tr></thead><tbody>
+<tr><td>Q1: lowest values</td><td>0.251820</td><td>0.250569</td><td>0.251194</td><td>0.534389</td><td>0.514440</td><td>1.415376</td></tr>
+<tr><td>Q2</td><td>0.203478</td><td>0.180857</td><td>0.192168</td><td>0.530156</td><td>0.445388</td><td>0.123149</td></tr>
+<tr><td>Q3</td><td>0.085253</td><td>0.081921</td><td>0.083587</td><td>0.593393</td><td>0.517215</td><td>0.132540</td></tr>
+<tr><td>Q4: highest values</td><td>0.059204</td><td>0.063990</td><td>0.061597</td><td>0.908034</td><td>1.320168</td><td>1.566299</td></tr>
+</tbody></table>
+<img src="quartile_scores.png" alt="Weighted Pearson and mean absolute error by signed target quartile">
+<h2>Interpretation</h2>
+<p>Performance is asymmetric: Q1 has the strongest within-quartile correlation, while Q4 has the weakest correlation and largest errors. Mean prediction bias (prediction minus clipped target) is +0.2815 in Q1 and −0.7385 in Q4, indicating predictions pulled toward the center, especially in the upper tail.</p>
+<p>Middle-quartile MSE is substantially worse than the zero-prediction baseline, while tail MSE improves on that baseline. This is consistent with an objective that trades central accuracy for tail accuracy, but it does not establish that the loss caused overfitting. A matched model trained with an unweighted loss, plus train-versus-validation comparisons, would be needed to test that explanation.</p>
+<p>Within-quartile correlations have restricted target ranges and can become zero after clipping collapses target variance. They should not be compared directly with the pooled global validation WP of <strong>0.674740</strong>.</p>
+<h2>Method and ties</h2>
+<p>For each sequence and each target separately, select rows where <code>need_prediction AND is_scored</code>, then compute the 25th, 50th and 75th percentiles of raw signed targets. Boundaries are inclusive on the upper side: Q1 ≤ p25, Q2 (p25,p50], Q3 (p50,p75], Q4 &gt; p75. Equal target values stay together in the lower bin; ties can produce unequal bin sizes or empty bins.</p>
+<p>Compute the repository's reference weighted Pearson within each nonempty bin, clipping targets and predictions to [−2,2] and weighting by absolute clipped target. Average these scores equally across contributing sequences, then average t0 and t1 equally. Nonempty bins with degenerate correlation receive the reference score of zero; empty bins are omitted.</p>
+<table><thead><tr><th>Contributing sequences</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr></thead><tbody><tr><td>t0</td><td>1873</td><td>1520</td><td>1485</td><td>1871</td></tr><tr><td>t1</td><td>1873</td><td>1477</td><td>1553</td><td>1871</td></tr></tbody></table>
+<p>Different contributing sequence sets limit direct quartile comparisons. MAE, MSE and bias use raw predictions against clipped targets, matching the training objective's error definition. Zero-prediction MSE uses the same rows and averaging. Loss-weight shares in the CSV are averaged over nonempty bins and therefore need not sum to one across quartiles.</p>
+<h2>Files and reproduction</h2>
+<ul><li><a href="average_scores.csv">Average scores across targets</a></li><li><a href="quartile_metrics.csv">Per-target averages and sequence counts</a></li><li><a href="sequence_quartile_metrics.csv">Per-sequence metrics and boundaries</a></li><li><a href="metadata.json">Checkpoint and evaluation metadata</a></li><li><a href="analyze.py">Reproducible analysis script</a></li></ul>
+<p>Run from the starterpack directory: <code>PYTHONPATH=. python analysis/overfit_to_extremes/analyze.py</code>. This regenerates CSVs, metadata and the chart. This HTML records the interpretation of this run.</p>
+</html>
