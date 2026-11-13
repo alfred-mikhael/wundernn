@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import random
 import time
+from functools import partial
 
 import numpy as np
 import pyarrow.parquet as pq
@@ -13,7 +14,7 @@ from models.artifacts import save_checkpoint, write_config
 from models.data import resolve_groups
 from models.engine import TrainingTimeLimitReached, run_epoch
 from models.history import epoch_metrics, report_epoch, write_history
-from models.loss import LOSS_FUNCTIONS
+from models.loss import LOSS_FUNCTIONS, cosine_loss_alpha
 from models.model_factory import build_model
 from models.resume import (
     capture_random_state, legacy_training_state, load_resume_checkpoint,
@@ -115,6 +116,22 @@ def save_training_checkpoint(model, optimizer, scheduler, args, config, state, r
                     scheduler=scheduler, filename="last.pt", training_state=training_state)
 
 
+def prepare_loss_schedule(args, state, start_epoch):
+    """Persist cosine phase boundaries so ordinary resumes preserve the schedule."""
+    if args.loss != "weighted_clipped_mse":
+        return None
+    if "loss_alpha_schedule" not in state or getattr(args, "additional_epochs", None) is not None:
+        state["loss_alpha_schedule"] = dict(
+            initial=getattr(args, "loss_alpha", 1.0),
+            final=getattr(args, "loss_alpha_final", None),
+            start_epoch=start_epoch,
+            epochs=args.epochs - start_epoch + 1,
+        )
+    for row in state["history"]:
+        row.setdefault("loss_alpha", 1.0)
+    return state["loss_alpha_schedule"]
+
+
 def train_epochs(
     model, train, valid, train_groups, valid_groups, *, args, config, device, rng,
     checkpoint=None, state=None,
@@ -129,6 +146,7 @@ def train_epochs(
         scheduler = restore_optimization(optimizer, scheduler, args, checkpoint, state, rng)
     history = state["history"]
     start_epoch = 1 if checkpoint is None else checkpoint["epoch"] + 1
+    loss_schedule = prepare_loss_schedule(args, state, start_epoch)
     save_training_checkpoint(model, optimizer, scheduler, args, config, state, rng)
     settings = dict(
         batch_size=args.batch_size,
@@ -141,13 +159,18 @@ def train_epochs(
     for epoch in range(start_epoch, args.epochs + 1):
         print(f"Epoch {epoch}/{args.epochs}", flush=True)
         learning_rate = optimizer.param_groups[0]["lr"]
+        loss_fn = LOSS_FUNCTIONS[args.loss]
+        if loss_schedule is not None:
+            alpha = cosine_loss_alpha(epoch=epoch, **loss_schedule)
+            loss_fn = partial(loss_fn, alpha=alpha)
+            print(f"Loss alpha: {alpha:.6g}", flush=True)
         try:
             training = run_epoch(
                 model,
                 train,
                 rng.permutation(train_groups).tolist(),
                 optimizer=optimizer,
-                loss_fn=LOSS_FUNCTIONS[args.loss],
+                loss_fn=loss_fn,
                 **settings,
             )
             validation = run_epoch(
@@ -190,6 +213,8 @@ def train_epochs(
             learning_rate,
             optimizer.param_groups[0]["lr"],
         )
+        if loss_schedule is not None:
+            row["loss_alpha"] = alpha
         history.append(row)
         # Negate MSE so both monitors use the same higher-is-better rule.
         value = row["valid_wp"] if args.monitor == "wp" else -row["valid_mse"]

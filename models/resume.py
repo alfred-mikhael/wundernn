@@ -36,6 +36,8 @@ def resume_arguments(parser, argv, initial):
     config = checkpoint["config"]
     destinations = {action.dest for action in parser._actions}
     defaults = {key: value for key, value in config.items() if key in destinations}
+    defaults.setdefault("loss_alpha", 1.0)
+    defaults.setdefault("loss_alpha_final", None)
     if defaults.get("feature_engineering") == "combined":
         defaults["feature_engineering"] = [c["name"] for c in config["feature_parameters"]["components"]]
     defaults.update(

@@ -95,6 +95,22 @@ selection remain separate. Improvements must exceed `--min-delta` to save a
 checkpoint and reset patience. The cosine schedule runs over `--epochs`;
 `--no-lr-scheduler` keeps the learning rate constant.
 
+For `weighted_clipped_mse`, `--loss-alpha` controls weights
+`abs(clip(target, -2, 2)) ** alpha`, normalized separately per target.
+The default `1` preserves the original loss; `0` gives unweighted MSE against
+clipped targets, including rows whose target is zero. Predictions stay unclipped.
+Exponents must be finite and nonnegative.
+
+Add `--loss-alpha-final` to interpolate alpha with a cosine schedule, independently
+of the learning-rate schedule. For example, `--loss-alpha 0 --loss-alpha-final 1`
+starts with clipped MSE and gradually increases emphasis on large targets.
+The first epoch uses the initial alpha and the last planned epoch uses the final
+alpha; a one-epoch run uses the initial alpha. Early stopping may end the schedule
+sooner. The current alpha is printed and saved in `history.csv` and checkpoints.
+Ordinary resume preserves the phase; `--additional-epochs` starts a new phase
+over the extra epochs using the saved initial and final alpha settings, like the
+fresh learning-rate phase. Legacy checkpoints default to constant alpha 1.
+
 Each epoch updates `history.csv` and `learning_curves.png` (training/validation
 MSE, validation Global WP, and learning rate). `best.pt` holds model weights, configuration,
 epoch, metrics, and optimization state for the best qualifying checkpoint.

@@ -203,8 +203,16 @@ def add_training_arguments(parser):
         "--loss",
         choices=LOSS_FUNCTIONS,
         default="weighted_clipped_mse",
-        help="training objective: raw MSE (default), target-clipped MSE "
-        "([-2, 2]), weighted clipped MSE, or Smooth L1 (beta=1)",
+        help="training objective: raw MSE, target-clipped MSE "
+        "([-2, 2]), weighted clipped MSE (default), or Smooth L1 (beta=1)",
+    )
+    parser.add_argument(
+        "--loss-alpha", type=float, default=1.0,
+        help="nonnegative exponent for weighted clipped MSE (default: 1; 0 gives clipped MSE)",
+    )
+    parser.add_argument(
+        "--loss-alpha-final", type=float,
+        help="enable epoch-based cosine interpolation from --loss-alpha to this exponent",
     )
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument(
@@ -232,6 +240,14 @@ def add_training_arguments(parser):
 
 def validate_training_options(args):
     """Validate numeric optimization settings."""
+    for name in ("loss_alpha", "loss_alpha_final"):
+        value = getattr(args, name)
+        if value is not None and (not math.isfinite(value) or value < 0):
+            raise ValueError(f"--{name.replace('_', '-')} must be finite and nonnegative")
+    if args.loss != "weighted_clipped_mse" and (
+        args.loss_alpha != 1.0 or args.loss_alpha_final is not None
+    ):
+        raise ValueError("Loss alpha options require --loss weighted_clipped_mse")
     time_limit = getattr(args, "time_limit_seconds", None)
     if time_limit is not None and (not math.isfinite(time_limit) or time_limit <= 0):
         raise ValueError("--time-limit-seconds must be finite and positive")
