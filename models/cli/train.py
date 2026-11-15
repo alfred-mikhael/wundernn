@@ -14,6 +14,9 @@ from models.training import fit
 
 def add_data_arguments(parser):
     """Add dataset and run-output options."""
+    parser.add_argument("--loader-workers", type=int, default=1,
+                        help="PyArrow column-read threads (default: 1; 0 disables Arrow threading); "
+                        "one background thread prefetches the next batch")
     parser.add_argument("--train", type=Path, default=Path("datasets/train.parquet"))
     parser.add_argument(
         "--validation", type=Path, default=Path("datasets/valid.parquet")
@@ -47,8 +50,10 @@ def add_baseline_arguments(parser):
         "--ema-spans",
         type=positive_int,
         nargs="+",
-        help="EMA spans for ewma, ema_std, temporal, adaptive_ema, or gru_local "
-        "(default: 64; gru_local takes one span >= 2)",
+        help="EMA spans for ewma, ema_std, temporal, adaptive_ema, lag_profile, or gru_local "
+        "(default: 64; lag_profile: 16 256, at least two distinct spans >= 2; "
+        "gru_local takes one span >= 2). lag_profile uses shortest/longest for "
+        "relative volatility and longest for standardized level",
     )
     parser.add_argument(
         "--volatility-span",
@@ -185,6 +190,11 @@ def add_training_arguments(parser):
     )
     parser.add_argument("--epochs", type=positive_int, default=30)
     parser.add_argument(
+        "--weight-averaging", action="store_true",
+        help="save best.pt with 20/60/20 percent weights from epochs k-1/k/k+1; "
+        "missing neighbors use epoch k; resume training from last.pt",
+    )
+    parser.add_argument(
         "--time-limit-seconds",
         type=float,
         default=None,
@@ -240,6 +250,8 @@ def add_training_arguments(parser):
 
 def validate_training_options(args):
     """Validate numeric optimization settings."""
+    if args.loader_workers < 0:
+        raise ValueError("--loader-workers must be nonnegative")
     for name in ("loss_alpha", "loss_alpha_final"):
         value = getattr(args, name)
         if value is not None and (not math.isfinite(value) or value < 0):

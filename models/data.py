@@ -1,8 +1,13 @@
-"""Sequence selection and buffered Parquet loading for model training."""
+"""Sequence selection and double-buffered Parquet loading for model training."""
 
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing, contextmanager, nullcontext
+from pathlib import Path
 
 import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
+import torch
 
 from utils import FEATURE_COLUMNS, SEQUENCE_LENGTH, TARGET_COLUMNS, validate_sequence
 
@@ -35,7 +40,20 @@ def resolve_groups(parquet, count, rng, groups=None) -> list[int]:
     return list(map(int, selected))
 
 
-def load_batch(parquet, groups, validation, buffers=None):
+def allocate_batch_buffers(batch_size, *, pin_memory=False):
+    """Allocate final CPU storage once; NumPy views can fill it without copying."""
+    shape = (batch_size, SEQUENCE_LENGTH)
+    return tuple(
+        torch.empty(size, dtype=dtype, device="cpu", pin_memory=pin_memory)
+        for size, dtype in (
+            ((*shape, len(FEATURE_COLUMNS)), torch.float32),
+            ((*shape, len(TARGET_COLUMNS)), torch.float32),
+            (shape, torch.bool),
+        )
+    )
+
+
+def load_batch(parquet, groups, validation, buffers=None, *, use_threads=True):
     """Load whole sequences and their eligible-row masks into reusable arrays."""
     columns = [
         "seq_ix",
@@ -49,15 +67,10 @@ def load_batch(parquet, groups, validation, buffers=None):
     if not len(groups):
         raise ValueError("Cannot load an empty batch")
     if buffers is None:
-        shape = (len(groups), SEQUENCE_LENGTH)
-        buffers = (
-            np.empty((*shape, len(FEATURE_COLUMNS)), dtype=np.float32),
-            np.empty((*shape, len(TARGET_COLUMNS)), dtype=np.float32),
-            np.empty(shape, dtype=bool),
-        )
+        buffers = tuple(tensor.numpy() for tensor in allocate_batch_buffers(len(groups)))
     features, targets, masks = (array[: len(groups)] for array in buffers)
     for index, group in enumerate(groups):
-        table = parquet.read_row_group(int(group), columns=columns)
+        table = parquet.read_row_group(int(group), columns=columns, use_threads=use_threads)
         _, need = validate_sequence(table)
         x, y = features[index], targets[index]
         for column, name in enumerate(FEATURE_COLUMNS):
@@ -72,25 +85,68 @@ def load_batch(parquet, groups, validation, buffers=None):
     return features, targets, masks
 
 
-def prefetch_batches(parquet, groups, batch_size, validation):
-    """Alternate two buffers; a yielded batch is valid until the next iteration."""
-    if not len(groups):
-        return
-    buffers = [None, None]
+@contextmanager
+def parquet_read_threads(count):
+    """Temporarily size Arrow's process-wide column-read pool for this loader."""
+    previous = pa.cpu_count()
+    if count:
+        pa.set_cpu_count(count)
+    try:
+        yield
+    finally:
+        if count:
+            pa.set_cpu_count(previous)
+
+
+def buffered_batches(parquet, groups, batch_size, validation, *, use_threads, pin_memory):
+    """Prefetch one batch into the other buffer; reuse only after consumption."""
+    buffers = [
+        allocate_batch_buffers(min(batch_size, len(groups) - offset), pin_memory=pin_memory)
+        for offset in (0, batch_size) if offset < len(groups)
+    ]
+    arrays = [tuple(tensor.numpy() for tensor in batch) for batch in buffers]
+    copy_stream = torch.cuda.current_stream() if pin_memory else None
     with ThreadPoolExecutor(max_workers=1) as loader:
-        future = loader.submit(load_batch, parquet, groups[:batch_size], validation)
-        slot = 0
-        for offset in range(0, len(groups), batch_size):
-            batch = future.result()
-            buffers[slot] = batch
+        future = loader.submit(load_batch, parquet, groups[:batch_size], validation,
+                               arrays[0], use_threads=use_threads)
+        for index, offset in enumerate(range(0, len(groups), batch_size)):
+            future.result()
+            slot = index % 2
             next_offset = offset + batch_size
             if next_offset < len(groups):
                 future = loader.submit(
-                    load_batch,
-                    parquet,
-                    groups[next_offset : next_offset + batch_size],
-                    validation,
-                    buffers[1 - slot],
+                    load_batch, parquet, groups[next_offset:next_offset + batch_size],
+                    validation, arrays[1 - slot], use_threads=use_threads,
                 )
-            yield batch
-            slot = 1 - slot
+            count = min(batch_size, len(groups) - offset)
+            try:
+                yield tuple(tensor[:count] for tensor in buffers[slot])
+            finally:
+                # Non-blocking copies must finish before the loader overwrites the source.
+                if copy_stream is not None:
+                    copy_stream.synchronize()
+
+
+def create_data_loader(source, groups, batch_size, validation, *,
+                       num_workers=0, pin_memory=False):
+    """Yield borrowed tensor views, valid until advancing or closing the iterator.
+
+    One background thread fills at most two buffers. num_workers controls Arrow
+    column-read threads, with zero disabling Arrow threading. Pinned transfers
+    must use the CUDA stream current when iteration starts.
+    """
+    if batch_size < 1 or num_workers < 0:
+        raise ValueError("Batch size must be positive and thread count nonnegative")
+    if not len(groups):
+        return
+    reader = pq.ParquetFile(source) if isinstance(source, (str, Path)) else nullcontext(source)
+    with reader as parquet, parquet_read_threads(num_workers):
+        yield from buffered_batches(parquet, groups, batch_size, validation,
+                                    use_threads=num_workers > 0, pin_memory=pin_memory)
+
+
+def prefetch_batches(parquet, groups, batch_size, validation):
+    """Yield borrowed NumPy views for existing analysis consumers."""
+    with closing(create_data_loader(parquet, groups, batch_size, validation)) as batches:
+        for batch in batches:
+            yield tuple(tensor.numpy() for tensor in batch)

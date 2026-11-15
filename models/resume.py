@@ -46,11 +46,19 @@ def resume_arguments(parser, argv, initial):
     )
     parser.set_defaults(**defaults)
     args = parser.parse_args(argv)
-    mutable = {"resume", "output", "additional_epochs", "device", "threads", "no_progress", "time_limit_seconds"}
+    mutable = {"resume", "output", "additional_epochs", "device", "threads", "no_progress", "time_limit_seconds", "loader_workers"}
     if args.additional_epochs is not None:
         mutable.update(("learning_rate", "min_lr", "patience"))
     for key, value in defaults.items():
         if key not in mutable and str(getattr(args, key)) != str(value):
+            if key == "loss_alpha":
+                warnings.warn(
+                    f"Changing --loss-alpha from {value} to {args.loss_alpha} when "
+                    "resuming; the loss-alpha schedule will restart at the resumed epoch.",
+                    UserWarning,
+                    stacklevel=2,
+                )
+                continue
             raise ValueError(f"Cannot change --{key.replace('_', '-')} when resuming")
     args.resume = path
     if args.additional_epochs is not None:

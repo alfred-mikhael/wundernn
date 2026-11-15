@@ -69,10 +69,12 @@ def validate_model_options(args):
     if args.feature_engineering != "none" and args.model not in ("gru", "gru_tcn", "gru_split", "gru_attention", "gru_film", "gru_local", "lstm", "linear", "mlp", "tcn"):
         raise ValueError("--features requires gru, gru_tcn, gru_split, gru_film, gru_local, lstm, linear, mlp, or tcn")
     if getattr(args, "ema_spans", None) is not None:
-        if not set(names).intersection(("ewma", "ema_std", "temporal", "adaptive_ema", "local_standard")):
-            raise ValueError("--ema-spans requires ewma, ema_std, temporal, adaptive_ema, or --model gru_local")
+        if not set(names).intersection(("ewma", "ema_std", "temporal", "adaptive_ema", "local_standard", "lag_profile")):
+            raise ValueError("--ema-spans requires ewma, ema_std, temporal, adaptive_ema, lag_profile, or --model gru_local")
         if len(set(args.ema_spans)) != len(args.ema_spans):
             raise ValueError("--ema-spans must not contain duplicates")
+        if "lag_profile" in names and (len(args.ema_spans) < 2 or min(args.ema_spans) < 2):
+            raise ValueError("lag_profile requires at least two distinct EMA spans >= 2")
         if "adaptive_ema" in names and min(args.ema_spans) < 2:
             raise ValueError("Adaptive EMA spans must be at least 2")
         if "local_standard" in names and (len(args.ema_spans) != 1 or args.ema_spans[0] < 2):
@@ -120,6 +122,12 @@ def feature_metadata(name, compute_features):
             key: getattr(compute_features, key)
             for key in ("num_features", "min_half_life", "max_half_life", "seed")
         }
+    if name == "lag_profile":
+        metadata["feature_parameters"] = dict(
+            spans=list(compute_features.spans),
+            selected_columns=list(compute_features.selected_columns),
+            epsilon=compute_features.epsilon,
+        )
     if name == "adaptive_ema":
         metadata["feature_parameters"] = dict(
             spans=list(compute_features.spans), calibration=compute_features.calibration,
@@ -210,6 +218,8 @@ def build_features(args, name, *, train_groups=None, normalization_constants=Non
         )
     if name in ("ewma", "ema_std", "temporal", "adaptive_ema"):
         parameters["spans"] = getattr(args, "ema_spans", None) or [64]
+    if name == "lag_profile":
+        parameters["spans"] = getattr(args, "ema_spans", None) or [16, 256]
     if name == "adaptive_ema":
         if train_groups is None and getattr(args, "train_sequences", None) is not None:
             raise ValueError("Adaptive EMA calibration requires the selected training groups")

@@ -111,6 +111,27 @@ Ordinary resume preserves the phase; `--additional-epochs` starts a new phase
 over the extra epochs using the saved initial and final alpha settings, like the
 fresh learning-rate phase. Legacy checkpoints default to constant alpha 1.
 
+Training and validation use two reusable CPU buffers through `models.data`.
+One background thread fills the next batch while the current batch is consumed,
+using the already-open Parquet reader. CUDA buffers are allocated in pinned memory
+up front and filled through NumPy views, avoiding full-batch staging and
+interprocess copies. Transfers retain `non_blocking=True` on the compute stream;
+that stream is synchronized before a consumed buffer can be refilled. PyTorch's
+pinned allocator may round storage sizes up, so two buffers can reserve more than
+twice their tensor sizes (about 8 GiB for features at batch size 256).
+
+`--loader-workers` controls PyArrow's column-read/decode threads (default: 1),
+not worker processes or prefetch depth. Zero disables Arrow threading while
+retaining the background prefetch thread. Arrow's CPU pool is process-wide;
+the previous size is restored when the iterator finishes or closes. Copying
+decoded columns into the buffers is done by the single background thread.
+The setting can be changed when resuming. Batches preserve sequence order and
+include the final partial batch. Tensor batches and the NumPy views returned by
+`prefetch_batches` are borrowed storage, valid until the iterator advances;
+consumers retaining data must copy it. Close iterators on early exit to finish
+pending reads and release resources. Pinned consumers must submit transfers on
+the CUDA stream current when iteration starts.
+
 Each epoch updates `history.csv` and `learning_curves.png` (training/validation
 MSE, validation Global WP, and learning rate). `best.pt` holds model weights, configuration,
 epoch, metrics, and optimization state for the best qualifying checkpoint.

@@ -16,6 +16,8 @@ def epoch_metrics(epoch, training, validation, learning_rate, next_learning_rate
         train_mse=training["mse"],
         valid_mse=validation["mse"],
         valid_wp=validation["weighted_pearson"],
+        valid_unscored_wp=validation.get("unscored_weighted_pearson", float("nan")),
+        valid_all_wp=validation.get("all_weighted_pearson", float("nan")),
         valid_t0_wp=validation["t0"],
         valid_t1_wp=validation["t1"],
         learning_rate=learning_rate,
@@ -24,9 +26,10 @@ def epoch_metrics(epoch, training, validation, learning_rate, next_learning_rate
 
 
 def write_csv(path, rows):
-    """Write ordered report rows using the first row's column order."""
+    """Write all columns, including metrics introduced after a resumed epoch."""
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        fields = list(dict.fromkeys(key for row in rows for key in row))
+        writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
 
@@ -50,7 +53,15 @@ def plot_history(path, history):
     )
     axes[0].set(ylabel="MSE", xlabel="Epoch", title="Loss")
     axes[0].legend()
-    axes[1].plot(epochs, [r["valid_wp"] for r in history], "o-")
+    for key, label in (
+        ("valid_wp", "Scored rows"),
+        ("valid_unscored_wp", "Unscored rows"),
+        ("valid_all_wp", "All eligible rows"),
+    ):
+        axes[1].plot(
+            epochs, [r.get(key, float("nan")) for r in history], "o-", label=label,
+        )
+    axes[1].legend()
     axes[1].set(
         ylabel="Global Weighted Pearson",
         xlabel="Epoch",
@@ -126,7 +137,10 @@ def report_epoch(row, loss_name, stale, patience, time_remaining):
     print(
         f"Train loss ({loss_name}) {row['train_loss']:.6f}; "
         f"train MSE {row['train_mse']:.6f}; validation MSE {row['valid_mse']:.6f}; "
-        f"Global WP {row['valid_wp']:.6f}; LR {learning_rate:g}; "
+        f"Global WP (scored) {row['valid_wp']:.6f}; "
+        f"WP (unscored) {row.get('valid_unscored_wp', float('nan')):.6f}; "
+        f"WP (all eligible) {row.get('valid_all_wp', float('nan')):.6f}; "
+        f"LR {learning_rate:g}; "
         f"patience {stale}/{patience}; experiment remaining time {time_remaining if time_remaining else 'N/A'}",
         flush=True,
     )

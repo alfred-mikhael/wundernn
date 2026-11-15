@@ -10,7 +10,7 @@ import numpy as np
 import pyarrow.parquet as pq
 import torch
 
-from models.artifacts import save_checkpoint, write_config
+from models.artifacts import save_checkpoint, write_checkpoint, write_config
 from models.data import resolve_groups
 from models.engine import TrainingTimeLimitReached, run_epoch
 from models.history import epoch_metrics, report_epoch, write_history
@@ -105,11 +105,53 @@ def restore_optimization(optimizer, scheduler, args, checkpoint, state, rng):
     return scheduler
 
 
+def snapshot_weights(model):
+    """Keep an independent CPU snapshot without retaining computation graphs."""
+    return {name: value.detach().cpu().clone() for name, value in model.state_dict().items()}
+
+
+def save_averaged_best(model, args, config, state, *, improved):
+    """Track adjacent complete epochs and publish the current best's average."""
+    averaging = state["weight_averaging"]
+    metrics = state["history"][-1] if state["history"] else {"epoch": 0}
+    if metrics["epoch"] <= averaging["epoch"]:
+        return
+    current = snapshot_weights(model)
+    pending = averaging.get("pending")
+    if improved:
+        pending = dict(left=averaging["previous"], center=current, metrics=metrics)
+    if pending is not None:
+        center = pending["center"]
+        left = center if pending["left"] is None else pending["left"]
+        right = center if improved else current
+        weights = {
+            name: left[name] * 0.2 + value * 0.6 + right[name] * 0.2
+            if value.is_floating_point() or value.is_complex() else value.clone()
+            for name, value in center.items()
+        }
+        write_checkpoint(args.output / "best.pt", dict(
+            model_state_dict=weights, config=config, epoch=pending["metrics"]["epoch"],
+            metrics=pending["metrics"], optimizer_state_dict=None, scheduler_state_dict=None,
+            weight_averaging=dict(
+                coefficients=[0.2, 0.6, 0.2],
+                left_epoch=None if pending["left"] is None else pending["metrics"]["epoch"] - 1,
+                center_epoch=pending["metrics"]["epoch"],
+                right_epoch=None if improved else metrics["epoch"],
+                metrics_source="unaveraged_center_epoch",
+            ),
+        ))
+    averaging.update(previous=current, epoch=metrics["epoch"],
+                     pending=pending if improved else None)
+
+
 def save_training_checkpoint(model, optimizer, scheduler, args, config, state, rng, *, best=False):
     """Save the latest complete epoch, including selection and random state."""
     metrics = state["history"][-1] if state["history"] else {"epoch": 0}
+    averaging = getattr(args, "weight_averaging", False)
+    if averaging:
+        save_averaged_best(model, args, config, state, improved=best)
     training_state = {**state, "random_state": capture_random_state(rng)}
-    if best:
+    if best and not averaging:
         save_checkpoint(args.output, model, config, metrics, optimizer=optimizer,
                         scheduler=scheduler, training_state=training_state)
     save_checkpoint(args.output, model, config, metrics, optimizer=optimizer,
@@ -120,7 +162,9 @@ def prepare_loss_schedule(args, state, start_epoch):
     """Persist cosine phase boundaries so ordinary resumes preserve the schedule."""
     if args.loss != "weighted_clipped_mse":
         return None
-    if "loss_alpha_schedule" not in state or getattr(args, "additional_epochs", None) is not None:
+    schedule = state.get("loss_alpha_schedule")
+    if (schedule is None or getattr(args, "additional_epochs", None) is not None
+            or schedule["initial"] != getattr(args, "loss_alpha", 1.0)):
         state["loss_alpha_schedule"] = dict(
             initial=getattr(args, "loss_alpha", 1.0),
             final=getattr(args, "loss_alpha_final", None),
@@ -146,6 +190,12 @@ def train_epochs(
         scheduler = restore_optimization(optimizer, scheduler, args, checkpoint, state, rng)
     history = state["history"]
     start_epoch = 1 if checkpoint is None else checkpoint["epoch"] + 1
+    if getattr(args, "weight_averaging", False):
+        state.setdefault("weight_averaging", dict(
+            epoch=start_epoch - 1,
+            previous=None if checkpoint is None else snapshot_weights(model),
+            pending=None,
+        ))
     loss_schedule = prepare_loss_schedule(args, state, start_epoch)
     save_training_checkpoint(model, optimizer, scheduler, args, config, state, rng)
     settings = dict(
@@ -154,6 +204,7 @@ def train_epochs(
         device=device,
         progress=not args.no_progress,
         deadline=deadline,
+        loader_workers=getattr(args, "loader_workers", 1),
     )
     validation_has_scoring_mask = "is_scored" in valid.schema_arrow.names
     for epoch in range(start_epoch, args.epochs + 1):
@@ -171,6 +222,7 @@ def train_epochs(
                 rng.permutation(train_groups).tolist(),
                 optimizer=optimizer,
                 loss_fn=loss_fn,
+                data_path=args.train,
                 **settings,
             )
             validation = run_epoch(
@@ -178,6 +230,7 @@ def train_epochs(
                 valid,
                 valid_groups,
                 validation=validation_has_scoring_mask,
+                data_path=args.validation,
                 **settings,
             )
         except TrainingTimeLimitReached:

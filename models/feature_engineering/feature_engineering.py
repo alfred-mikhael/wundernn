@@ -5,6 +5,7 @@ from __future__ import annotations
 from utils import FEATURE_COLUMNS
 
 from models.feature_engineering.composition import CombinedFeatures
+from models.feature_engineering.lag_profile import LagProfileFeatures
 from models.feature_engineering.ema import (
     AdaptiveEMAFeatures,
     EMAStdFeatures,
@@ -30,6 +31,7 @@ FEATURE_CALLBACKS = {
     "adaptive_ema": AdaptiveEMAFeatures,
     "combined": CombinedFeatures,
     "ema_std": EMAStdFeatures,
+    "lag_profile": LagProfileFeatures,
     "lags": LagFeatures,
     "temporal": TemporalFeatures,
     "ewma": EWMAFeatures,
