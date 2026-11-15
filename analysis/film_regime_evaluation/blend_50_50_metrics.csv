@@ -1,0 +1,10 @@
+model,panel,t0,t1,weighted_pearson,blocks,blocks_with_scored_rows,selected_rows,effective_scored_rows,metric_clip,metric_specification,aggregation
+gru,scored,0.670299284492052,0.6795887618093428,0.6749440231506973,1873,1873,3528273,3528273,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru,unscored,0.469383262282296,0.4655961525517383,0.4674897074170171,1873,1873,33746300,33746300,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru,all,0.5000493420349463,0.4998852482409583,0.49996729513795235,1873,1873,37274573,37274573,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+film,scored,0.6696210351226658,0.6777998352706189,0.6737104351966423,1873,1873,3528273,3528273,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+film,unscored,0.4699607045932678,0.4623070861294377,0.46613389536135275,1873,1873,33746300,33746300,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+film,all,0.5003965501711196,0.49689574451540947,0.4986461473432645,1873,1873,37274573,37274573,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+blend_50_50,scored,0.6739881173777219,0.6830998600953394,0.6785439887365307,1873,1873,3528273,3528273,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+blend_50_50,unscored,0.4780843824499653,0.47267632807063553,0.4753803552603004,1873,1873,33746300,33746300,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+blend_50_50,all,0.5078516413218633,0.5062905317384926,0.507071086530178,1873,1873,37274573,37274573,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows

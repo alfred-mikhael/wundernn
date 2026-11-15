@@ -1,0 +1,206 @@
+{
+  "cpu_affinity": [
+    0
+  ],
+  "threads": 1,
+  "shared_spans": [
+    16,
+    64,
+    512,
+    2048
+  ],
+  "statistics": {
+    "shared": {
+      "seconds": [
+        4.64304886298487,
+        13.040943884989247,
+        9.365073205030058,
+        9.186535238986835,
+        8.420998129993677,
+        8.101061764988117
+      ],
+      "median_us_per_row": 440.1883342245128,
+      "local_projected_minutes": 289.0570061407634
+    },
+    "separate": {
+      "seconds": [
+        6.560056039947085,
+        10.13498765300028,
+        10.693173476029187,
+        10.018938730994705,
+        9.347462959005497,
+        8.899728359014262
+      ],
+      "median_us_per_row": 484.16004225000506,
+      "local_projected_minutes": 317.9317610775033
+    },
+    "server_reference": {
+      "seconds": [
+        5.646498279005755,
+        4.106681948993355,
+        4.937982327013742,
+        4.49066062096972,
+        4.721537473029457,
+        5.009197902982123
+      ],
+      "median_us_per_row": 241.48799500107998,
+      "local_projected_minutes": 158.57711671737584
+    }
+  },
+  "samples": [
+    {
+      "repeat": 0,
+      "row_group": 0,
+      "timings": {
+        "shared": {
+          "wall_seconds": 4.64304886298487,
+          "cpu_seconds": 4.560625277
+        },
+        "separate": {
+          "wall_seconds": 6.560056039947085,
+          "cpu_seconds": 6.418516905000001
+        },
+        "server_reference": {
+          "wall_seconds": 5.646498279005755,
+          "cpu_seconds": 5.465949347999999
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "row_group": 160,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 4.106681948993355,
+          "cpu_seconds": 3.9917626629999994
+        },
+        "separate": {
+          "wall_seconds": 10.13498765300028,
+          "cpu_seconds": 9.871027452
+        },
+        "shared": {
+          "wall_seconds": 13.040943884989247,
+          "cpu_seconds": 12.522357961999994
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "row_group": 809,
+      "timings": {
+        "separate": {
+          "wall_seconds": 10.693173476029187,
+          "cpu_seconds": 10.396350902999998
+        },
+        "shared": {
+          "wall_seconds": 9.365073205030058,
+          "cpu_seconds": 9.111162979
+        },
+        "server_reference": {
+          "wall_seconds": 4.937982327013742,
+          "cpu_seconds": 4.80344457999999
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "row_group": 0,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 4.49066062096972,
+          "cpu_seconds": 4.357011240000006
+        },
+        "shared": {
+          "wall_seconds": 9.186535238986835,
+          "cpu_seconds": 8.961348145999992
+        },
+        "separate": {
+          "wall_seconds": 10.018938730994705,
+          "cpu_seconds": 9.771947171999997
+        }
+      }
+    },
+    {
+      "repeat": 4,
+      "row_group": 160,
+      "timings": {
+        "shared": {
+          "wall_seconds": 8.420998129993677,
+          "cpu_seconds": 8.22145751699999
+        },
+        "server_reference": {
+          "wall_seconds": 4.721537473029457,
+          "cpu_seconds": 4.576779881999997
+        },
+        "separate": {
+          "wall_seconds": 9.347462959005497,
+          "cpu_seconds": 9.131759907000003
+        }
+      }
+    },
+    {
+      "repeat": 5,
+      "row_group": 809,
+      "timings": {
+        "separate": {
+          "wall_seconds": 8.899728359014262,
+          "cpu_seconds": 8.705287784000006
+        },
+        "server_reference": {
+          "wall_seconds": 5.009197902982123,
+          "cpu_seconds": 4.8817315219999955
+        },
+        "shared": {
+          "wall_seconds": 8.101061764988117,
+          "cpu_seconds": 7.920576640000007
+        }
+      }
+    }
+  ],
+  "max_absolute_errors": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reset_max_absolute_errors": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "paired_speedup": 1.1043031507305252,
+  "server_reference": {
+    "model": "gru_ema_std",
+    "minutes": 46,
+    "rows": 39400000,
+    "source": "analysis/validation_failures_gru_tcn_vs_small/ensemble_runtime.json"
+  },
+  "estimated_server": {
+    "shared": {
+      "median_minutes": 84.64154640553897,
+      "repeat_minutes": [
+        37.825256848375695,
+        146.074964207187,
+        87.24076736254868,
+        94.10210582828272,
+        82.04232544852925,
+        74.3929164722369
+      ]
+    },
+    "separate": {
+      "median_minutes": 95.34061890485376,
+      "repeat_minutes": [
+        53.442428019423886,
+        113.52460157093292,
+        99.61274612232401,
+        102.62881578573516,
+        91.06849168738351,
+        81.72715721032614
+      ]
+    }
+  },
+  "onnxruntime_version": "1.31.1",
+  "note": "Single-row callbacks, including warmup and output collection. Six interleaved passes over three real validation sequences. Excludes file IO, scoring and initialization. Server estimates transfer paired local model/reference ratios to the previously recorded 46-minute server run; not a server measurement."
+}

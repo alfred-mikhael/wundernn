@@ -1,0 +1,72 @@
+{
+  "checkpoints": {
+    "film": {
+      "path": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/gru_film_smooth_loss_full_train/best.pt",
+      "epoch": 8,
+      "architecture": "gru_film",
+      "checkpoint_metrics": {
+        "epoch": 8,
+        "train_loss": 1.0934334922229627,
+        "train_mse": 0.9146889677535138,
+        "valid_mse": 0.7622305203783861,
+        "valid_wp": 0.6737104351966423,
+        "valid_unscored_wp": 0.46613389536135275,
+        "valid_all_wp": 0.4986461473432645,
+        "valid_t0_wp": 0.6696210351226658,
+        "valid_t1_wp": 0.6777998352706189,
+        "learning_rate": 0.001307487046695307,
+        "next_learning_rate": 0.0012520133894659644,
+        "loss_alpha": 0.5
+      }
+    },
+    "baseline": {
+      "path": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/gru_lag_profile_long_horizon_debiased_full_training/best.pt",
+      "epoch": 17,
+      "architecture": "gru",
+      "checkpoint_metrics": {
+        "epoch": 17,
+        "train_loss": 1.2605232806466384,
+        "train_mse": 0.9390534515123782,
+        "valid_mse": 0.8001228964557004,
+        "valid_wp": 0.6749440229038599,
+        "valid_unscored_wp": 0.4674897073363029,
+        "valid_all_wp": 0.4999672950281829,
+        "valid_t0_wp": 0.6702992842072247,
+        "valid_t1_wp": 0.679588761600495,
+        "learning_rate": 0.0008960238009639803,
+        "next_learning_rate": 0.0007926922650276492,
+        "loss_alpha": 0.85
+      }
+    }
+  },
+  "inference_result": {
+    "mse": 0.7622305203853013,
+    "loss": 0.7622305206099605,
+    "t0": 0.6696210351976158,
+    "t1": 0.677799835253361,
+    "weighted_pearson": 0.6737104352254883,
+    "blocks": 1873,
+    "blocks_with_scored_rows": 1873,
+    "selected_rows": 3528273,
+    "effective_scored_rows": 3528273,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows",
+    "unscored_weighted_pearson": 0.466133895386467,
+    "all_weighted_pearson": 0.498646147367906
+  },
+  "high_a6_min": 0.9141107499599457,
+  "training_q4_min": 0.6427917778491974,
+  "low_a6_max": -0.644656777381897,
+  "dataset": "datasets/valid.parquet",
+  "mask": "need_prediction AND is_scored",
+  "device": "cuda",
+  "ablation": "Only conditioning.weight[:,6] zeroed in memory; raw a6 and recurrence preserved",
+  "quartiles": "Global raw absolute targets per target; ties in lower bin; high slices use same edges",
+  "errors": "Raw predictions minus targets clipped to [-2,2]",
+  "bootstrap": "1000 paired resamples of complete sequences; pooled WP recomputed; seed=42",
+  "caveat": "Baseline differs in head size, EMA spans, alpha, and learning rate; ablation is not retraining"
+}

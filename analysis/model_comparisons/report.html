@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkpoint generalization audit</title><style>
+:root{color-scheme:light;--ink:#172b3a;--muted:#5a6c79;--line:#dce5eb;
+--train:#187f82;--valid:#4266bb;--scored:#b16a22;--paper:#fff;--bg:#f2f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1440px;padding:40px 28px 64px;margin:auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0 14px;letter-spacing:-1px}
+h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:24px 0 10px}
+p{margin:8px 0 14px}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;
+font-size:12px;font-weight:750;color:var(--train)}.lead{max-width:1020px;font-size:17px}
+.muted,.sub,.fine{color:var(--muted)}.fine{font-size:12px}.sub{font-size:12px;
+display:block;font-weight:400;white-space:normal}.card{background:var(--paper);
+border:1px solid var(--line);border-radius:14px;padding:24px;margin:22px 0}
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.fact{background:#fff;
+border:1px solid var(--line);border-radius:10px;padding:12px 18px;min-width:140px}
+.fact strong{display:block;font-size:23px;line-height:1.3}.fact span{font-size:12px;
+color:var(--muted)}.notice{background:#eaf2f5;border-left:4px solid var(--train);
+padding:12px 16px;border-radius:4px}.notice p{margin:0}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th{text-align:right;color:var(--muted);font-weight:650;border-bottom:2px solid var(--line);
+font-size:12px;vertical-align:bottom}td,th{padding:12px 10px;white-space:nowrap}
+td{border-bottom:1px solid #edf1f4;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f7fafb}.model{font-weight:650;white-space:normal;
+min-width:220px;overflow-wrap:anywhere}.train{color:var(--train)}.valid{color:var(--valid)}
+.scored{color:var(--scored)}.badge{font-size:11px;border-radius:20px;padding:3px 9px;
+background:#edf3f6;display:inline-block}.badge.complete{background:#e4f2ed;color:#216b4b}
+.badge.missing,.badge.failed{background:#fff1dd;color:#815220}.downloads{display:flex;
+gap:12px;flex-wrap:wrap;margin:16px 0}a{color:#245faa;text-decoration:none}
+a:hover{text-decoration:underline}.downloads a{background:#fff;border:1px solid var(--line);
+padding:7px 13px;border-radius:7px;font-size:13px}details{margin:14px 0;border:1px solid
+var(--line);border-radius:10px;background:#fff}summary{padding:16px 18px;cursor:pointer;
+font-weight:650;overflow-wrap:anywhere}details .content{padding:0 18px 20px}
+.config{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:10px;margin:16px 0}.config div{padding:8px 10px;background:#f5f8fa;
+border-radius:6px;font-size:12px;overflow-wrap:anywhere}.config strong{display:block;
+font-size:11px;color:var(--muted);font-weight:500}.path{overflow-wrap:anywhere;
+font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:26px}.legend{font-size:12px;
+color:var(--muted)}.legend span{margin-right:14px}.dot{display:inline-block;width:9px;
+height:9px;border-radius:50%;margin-right:5px}svg{width:100%;height:auto;display:block}
+ul.notes{padding-left:20px;color:var(--muted);font-size:13px}.unavailable{padding:12px 0;
+color:var(--muted)}footer{font-size:12px;color:var(--muted);margin-top:28px}
+@media(max-width:800px){main{padding:24px 14px}.card{padding:18px}.two{grid-template-columns:1fr}
+.fact{min-width:115px;padding:10px 12px}.model{min-width:170px}td,th{padding:10px 8px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.card,details{break-inside:avoid}
+.downloads{display:none}.scroll{overflow:visible}summary{list-style:none}}
+</style></head><body><main>
+<div class="eyebrow">Wundernn · diagnostic evaluation</div><h1>Checkpoint generalization audit</h1>
+<p class="lead">Compare frozen models on seen training sequences and held-out validation sequences, with the same metrics and evaluation mode.</p>
+<p class="muted">Generated 2026-11-14T01:10:01.187540+00:00 · sampling seed 42</p>
+<div class="facts"><div class="fact"><strong>6 / 6</strong><span>checkpoints evaluated</span></div><div class="fact"><strong>128</strong><span>training sequences</span></div><div class="fact"><strong>128</strong><span>validation sequences</span></div><div class="fact"><strong>cuda</strong><span>evaluation device</span></div></div>
+<div class="notice"><p><strong>What this can establish:</strong> whether a checkpoint fits its training examples better than comparable validation examples.
+Training panels contain examples used during fitting. Validation helped select these checkpoints; it is not an untouched test set.</p></div>
+<nav class="downloads" aria-label="Download audit data"><a href="results.json">Results JSON</a><a href="metrics.csv">Panel metrics CSV</a><a href="sequence_metrics.csv">Sequence metrics CSV</a><a href="paired_comparisons.csv">Paired comparisons CSV</a><a href="a6_metrics.csv">a6 metrics CSV</a></nav>
+<section class="card"><h2>Like-for-like comparison</h2><p class="muted">Global WP, pooled over the sampled rows. Higher WP and lower MSE are better.</p>
+<div class="scroll"><table><thead><tr><th>Checkpoint</th><th>Training WP<br>all eligible</th><th>Validation WP<br>all eligible</th><th>Train − valid<br>WP gap</th><th>Validation WP<br>scored only</th><th>Training<br>weighted MSE</th><th>Validation<br>weighted MSE</th></tr></thead><tbody><tr><td class="model">gru_ema_std<span class="sub">epoch 23</span></td><td class="train">0.47850<span class="sub">95% CI 0.4452 to 0.5095</span></td><td class="valid">0.49058<span class="sub">95% CI 0.4588 to 0.5171</span></td><td>-0.01208</td><td class="scored">0.68280<span class="sub">95% CI 0.6391 to 0.7211</span></td><td>1.31757</td><td>1.10748</td></tr><tr><td class="model">tcn_large_resumed<span class="sub">epoch 20</span></td><td class="train">0.43444<span class="sub">95% CI 0.4044 to 0.4620</span></td><td class="valid">0.48322<span class="sub">95% CI 0.4544 to 0.5098</span></td><td>-0.04878</td><td class="scored">0.66320<span class="sub">95% CI 0.6157 to 0.7068</span></td><td>1.38756</td><td>1.11750</td></tr><tr><td class="model">gru_film_ema_std<span class="sub">epoch 7</span></td><td class="train">0.41563<span class="sub">95% CI 0.3816 to 0.4496</span></td><td class="valid">0.48726<span class="sub">95% CI 0.4569 to 0.5124</span></td><td>-0.07163</td><td class="scored">0.67465<span class="sub">95% CI 0.6243 to 0.7182</span></td><td>1.42137</td><td>1.11546</td></tr><tr><td class="model">gru_2layer_smooth_loss<span class="sub">epoch 12</span></td><td class="train">0.42893<span class="sub">95% CI 0.3985 to 0.4588</span></td><td class="valid">0.48684<span class="sub">95% CI 0.4569 to 0.5126</span></td><td>-0.05792</td><td class="scored">0.66909<span class="sub">95% CI 0.6225 to 0.7110</span></td><td>1.40881</td><td>1.11964</td></tr><tr><td class="model">gru_tcn_ema_std<span class="sub">epoch 25</span></td><td class="train">0.45946<span class="sub">95% CI 0.4292 to 0.4861</span></td><td class="valid">0.48813<span class="sub">95% CI 0.4574 to 0.5150</span></td><td>-0.02866</td><td class="scored">0.67279<span class="sub">95% CI 0.6250 to 0.7167</span></td><td>1.35303</td><td>1.11556</td></tr><tr><td class="model">mlp_ema<span class="sub">epoch 27</span></td><td class="train">0.46256<span class="sub">95% CI 0.4340 to 0.4887</span></td><td class="valid">0.48597<span class="sub">95% CI 0.4580 to 0.5102</span></td><td>-0.02340</td><td class="scored">0.66910<span class="sub">95% CI 0.6247 to 0.7104</span></td><td>1.34521</td><td>1.11293</td></tr></tbody></table></div><p class="fine">The WP gap is training minus validation on all eligible rows. Weighted MSE columns also use all eligible rows.</p></section>
+<section class="card"><h2>Paired checkpoint comparisons</h2>
+<p class="muted">Each difference is candidate WP minus reference WP on the same sequences. Positive values favor the candidate.</p>
+<div class="scroll"><table><thead><tr><th>Candidate</th><th>Reference</th>
+<th>Validation · all eligible<br>Δ WP and paired 95% CI</th><th>Validation · scored<br>Δ WP and paired 95% CI</th>
+<th>Bootstrap draws</th></tr></thead><tbody><tr><td class="model">tcn_large_resumed</td><td>gru_ema_std</td><td>-0.00736<span class="sub">95% CI -0.02789 to +0.01084</span></td><td>-0.01960<span class="sub">95% CI -0.04383 to -0.00087</span></td><td>1000</td></tr><tr><td class="model">gru_film_ema_std</td><td>gru_ema_std</td><td>-0.00333<span class="sub">95% CI -0.01274 to +0.00598</span></td><td>-0.00815<span class="sub">95% CI -0.01936 to -0.00059</span></td><td>1000</td></tr><tr><td class="model">gru_2layer_smooth_loss</td><td>gru_ema_std</td><td>-0.00374<span class="sub">95% CI -0.01423 to +0.00680</span></td><td>-0.01370<span class="sub">95% CI -0.02468 to -0.00341</span></td><td>1000</td></tr><tr><td class="model">gru_tcn_ema_std</td><td>gru_ema_std</td><td>-0.00245<span class="sub">95% CI -0.01347 to +0.00770</span></td><td>-0.01001<span class="sub">95% CI -0.01961 to -0.00110</span></td><td>1000</td></tr><tr><td class="model">mlp_ema</td><td>gru_ema_std</td><td>-0.00462<span class="sub">95% CI -0.01698 to +0.00731</span></td><td>-0.01370<span class="sub">95% CI -0.03103 to -0.00024</span></td><td>1000</td></tr></tbody></table></div>
+<p class="fine">Intervals resample whole sequences in matched pairs and recompute pooled WP. They describe sampling uncertainty conditional on these checkpoints and this sampled panel; they do not include training-seed variation or correct for checkpoint/model selection. An interval crossing zero leaves the direction unresolved.</p></section>
+<section class="card"><h2>Generalization gap</h2><p class="muted">Points to the right of zero indicate better WP on seen training examples. Training and validation contain different sequences; no confidence interval is computed for this gap.</p><svg role="img" aria-label="Training minus validation all-row WP by model" viewBox="0 0 760 318"><line x1="280.0" x2="280.0" y1="10" y2="288" stroke="#dce5eb"/><text x="280.0" y="308" text-anchor="middle" font-size="12" fill="#5a6c79">-0.090</text><line x1="490.0" x2="490.0" y1="10" y2="288" stroke="#dce5eb"/><text x="490.0" y="308" text-anchor="middle" font-size="12" fill="#5a6c79">+0.000</text><line x1="700.0" x2="700.0" y1="10" y2="288" stroke="#dce5eb"/><text x="700.0" y="308" text-anchor="middle" font-size="12" fill="#5a6c79">+0.090</text><text x="268" y="32" text-anchor="end" font-size="12" fill="#172b3a">gru_ema_std</text><line x1="490.0" x2="461.66958177579846" y1="28" y2="28" stroke="#187f82" stroke-width="4"/><circle cx="461.66958177579846" cy="28" r="5" fill="#187f82"><title>gru_ema_std: -0.01208</title></circle><text x="268" y="74" text-anchor="end" font-size="12" fill="#172b3a">tcn_large_resumed</text><line x1="490.0" x2="375.59163786912757" y1="70" y2="70" stroke="#187f82" stroke-width="4"/><circle cx="375.59163786912757" cy="70" r="5" fill="#187f82"><title>tcn_large_resumed: -0.04878</title></circle><text x="268" y="116" text-anchor="end" font-size="12" fill="#172b3a">gru_film_ema_std</text><line x1="490.0" x2="322.0" y1="112" y2="112" stroke="#187f82" stroke-width="4"/><circle cx="322.0" cy="112" r="5" fill="#187f82"><title>gru_film_ema_std: -0.07163</title></circle><text x="268" y="158" text-anchor="end" font-size="12" fill="#172b3a">gru_2layer_smooth_loss</text><line x1="490.0" x2="354.17295833255025" y1="154" y2="154" stroke="#187f82" stroke-width="4"/><circle cx="354.17295833255025" cy="154" r="5" fill="#187f82"><title>gru_2layer_smooth_loss: -0.05792</title></circle><text x="268" y="200" text-anchor="end" font-size="12" fill="#172b3a">gru_tcn_ema_std</text><line x1="490.0" x2="422.7736531437099" y1="196" y2="196" stroke="#187f82" stroke-width="4"/><circle cx="422.7736531437099" cy="196" r="5" fill="#187f82"><title>gru_tcn_ema_std: -0.02866</title></circle><text x="268" y="242" text-anchor="end" font-size="12" fill="#172b3a">mlp_ema</text><line x1="490.0" x2="435.1137671722451" y1="238" y2="238" stroke="#187f82" stroke-width="4"/><circle cx="435.1137671722451" cy="238" r="5" fill="#187f82"><title>mlp_ema: -0.02340</title></circle></svg></section>
+<section class="card"><h2>Read the measurements correctly</h2><ul class="notes"><li>The main WP gap uses all eligible rows on both datasets. Official scored-row validation WP is shown separately.</li><li>Weighted MSE is recomputed with alpha=1 for every checkpoint: clipped targets, absolute-target weights, and equal weighting of the two targets.</li><li>WP clips targets and predictions to [−2, 2]. Raw MSE uses the original target values.</li><li>Scores reflect the sampled sequences listed below and may differ from saved full-validation scores.</li><li>Individual-score confidence intervals cannot establish differences between models. The separate paired-comparison intervals resample matched sequences and apply only to these fixed checkpoints and sampled panels; they do not measure seed variation or correct checkpoint/model-selection bias.</li><li>A train/validation gap alone does not separate overfitting from a change in data distribution.</li><li>Frozen best.pt checkpoints; evaluation mode; no optimization. State resets per sequence.</li><li>All models use exactly the same sampled groups in each dataset. Warm-up updates state but is excluded from metrics.</li><li>Train panels contain examples seen by every model. Unseen training sequences are not evaluated.</li><li>Validation was used for checkpoint selection; these results are not an untouched test estimate.</li><li>Compare train_all with valid_all for population consistency; valid_scored is reported separately.</li><li>Common weighted MSE uses alpha=1, clipped targets and RAW predictions, globally normalized separately per target.</li><li>WP uses the official scorer: both targets and predictions clipped to [-2,2], weighted by absolute clipped targets.</li><li>Confidence intervals resample whole sequences and recompute pooled WP. They do not measure seed variation or correct model-selection bias.</li><li>a6 quartiles are fitted on all eligible rows of the sampled training panel, then reused for validation.</li></ul></section>
+<section class="card"><h2>a6 regime definitions</h2>
+<p class="muted">Cutpoints were fitted on all eligible rows of the sampled training panel and reused unchanged for validation. Validation bins need not contain equal numbers of rows; tied boundaries may also produce uneven bins.</p><div class="config"><div><strong>Quartile 1</strong>a6 ≤ -0.746294</div><div><strong>Quartile 2</strong>-0.746294 &lt; a6 ≤ -0.0426559</div><div><strong>Quartile 3</strong>-0.0426559 &lt; a6 ≤ 0.6427918</div><div><strong>Quartile 4</strong>a6 &gt; 0.6427918</div></div><h3>Scored validation · shared a6 regimes</h3>
+<p class="muted">Each cell shows WP, with weighted MSE below. Higher WP and lower weighted MSE are better.</p><div class="scroll"><table><thead><tr><th>Checkpoint</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr></thead><tbody><tr><td class="model">gru_ema_std</td><td>0.78471<span class="sub">wMSE 0.57499</span></td><td>0.76888<span class="sub">wMSE 0.73280</span></td><td>0.67992<span class="sub">wMSE 0.97903</span></td><td>0.56601<span class="sub">wMSE 1.40109</span></td></tr><tr><td class="model">tcn_large_resumed</td><td>0.77831<span class="sub">wMSE 0.59035</span></td><td>0.76195<span class="sub">wMSE 0.75254</span></td><td>0.68340<span class="sub">wMSE 0.97072</span></td><td>0.51382<span class="sub">wMSE 1.52184</span></td></tr><tr><td class="model">gru_film_ema_std</td><td>0.77903<span class="sub">wMSE 0.58920</span></td><td>0.76437<span class="sub">wMSE 0.74436</span></td><td>0.68088<span class="sub">wMSE 0.98268</span></td><td>0.54854<span class="sub">wMSE 1.44078</span></td></tr><tr><td class="model">gru_2layer_smooth_loss</td><td>0.77653<span class="sub">wMSE 0.61592</span></td><td>0.75913<span class="sub">wMSE 0.78501</span></td><td>0.67940<span class="sub">wMSE 0.99943</span></td><td>0.53724<span class="sub">wMSE 1.47786</span></td></tr><tr><td class="model">gru_tcn_ema_std</td><td>0.77707<span class="sub">wMSE 0.59659</span></td><td>0.76547<span class="sub">wMSE 0.74626</span></td><td>0.68097<span class="sub">wMSE 0.98280</span></td><td>0.54176<span class="sub">wMSE 1.46289</span></td></tr><tr><td class="model">mlp_ema</td><td>0.77798<span class="sub">wMSE 0.59091</span></td><td>0.76096<span class="sub">wMSE 0.75475</span></td><td>0.68496<span class="sub">wMSE 0.96989</span></td><td>0.53087<span class="sub">wMSE 1.47679</span></td></tr></tbody></table></div>
+<p class="fine">These are conditional diagnostics using the same training-fitted bins for every model. Quartile scores are not additive contributions to overall WP and do not establish a causal effect of a6. Narrow target ranges can reduce within-bin correlation; consult weighted MSE and the detailed row counts alongside WP.</p></section>
+<section><h2>Checkpoint details</h2><p class="muted">Expand a model for target-specific metrics, clipping rates, configuration, and available a6 slices.</p><details><summary>gru_ema_std <span class="badge complete">complete</span></summary><div class="content"><p class="path">Checkpoint: /home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/gru_ema_std/best.pt</p><p class="fine">Saved checkpoint score: 0.68013 · Evaluation seconds: 47.8</p><div class="config"><div><strong>Architecture</strong>gru</div><div><strong>Recurrent hidden width</strong>128</div><div><strong>Recurrent layers</strong>2</div><div><strong>Prediction head width</strong>32</div><div><strong>Engineered features</strong>ema_std</div><div><strong>EMA spans</strong>[4, 16, 64]</div><div><strong>Fitting objective</strong>weighted_clipped_mse</div><div><strong>Fitting loss alpha</strong>1.0</div><div><strong>Fitting dropout</strong>0.1</div><div><strong>Fitting weight decay</strong>0.001</div><div><strong>Fitting batch size · sequences</strong>128</div><div><strong>Fitting chunk length · rows</strong>256</div><div><strong>Configured fitting learning rate</strong>0.001</div><div><strong>Minimum fitting learning rate</strong>1e-06</div><div><strong>Fitting LR schedule</strong>cosine</div><div><strong>Fitting sequences</strong>10607</div><div><strong>Selection sequences</strong>1873</div></div><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.47850<span class="sub">95% CI 0.4452 to 0.5095</span></td><td>0.47367</td><td>0.48334</td><td>1.31757</td><td>1.30900</td><td>1.32614</td><td>0.91979</td><td>0.02%</td><td>2.97%</td></tr><tr><td>Validation · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.49058<span class="sub">95% CI 0.4588 to 0.5171</span></td><td>0.48727</td><td>0.49390</td><td>1.10748</td><td>1.13646</td><td>1.07850</td><td>0.83165</td><td>0.06%</td><td>2.46%</td></tr><tr><td>Validation · scored rows</td><td>128 / 227,353</td><td class="">0.68280<span class="sub">95% CI 0.6391 to 0.7211</span></td><td>0.68703</td><td>0.67856</td><td>0.99104</td><td>0.98359</td><td>0.99849</td><td>1.19924</td><td>0.19%</td><td>3.73%</td></tr><tr><td>Validation · unscored rows</td><td>128 / 2,319,975</td><td class="">0.45470<span class="sub">95% CI 0.4219 to 0.4817</span></td><td>0.45102</td><td>0.45839</td><td>1.12096</td><td>1.15399</td><td>1.08793</td><td>0.79563</td><td>0.05%</td><td>2.33%</td></tr></tbody></table></div><h3>a6 regime diagnostics</h3><p class="fine">These are conditional diagnostics. Quartile WP values are not additive contributions to the overall score; narrow target ranges can also reduce correlation. Use the recorded bin definitions when comparing populations.</p><h3>Training · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 636,968</td><td class="">0.49894<span class="sub">95% CI 0.4730 to 0.5254</span></td><td>0.50469</td><td>0.49319</td><td>0.92317</td><td>0.92994</td><td>0.91639</td><td>0.59221</td><td>0.02%</td><td>2.51%</td></tr><tr><td>a6 quartile 2</td><td>128 / 636,697</td><td class="">0.47789<span class="sub">95% CI 0.4480 to 0.5070</span></td><td>0.46385</td><td>0.49193</td><td>1.28068</td><td>1.28725</td><td>1.27410</td><td>0.89506</td><td>0.02%</td><td>3.08%</td></tr><tr><td>a6 quartile 3</td><td>128 / 636,831</td><td class="">0.43997<span class="sub">95% CI 0.4027 to 0.4724</span></td><td>0.44277</td><td>0.43717</td><td>1.44479</td><td>1.42217</td><td>1.46741</td><td>1.01691</td><td>0.02%</td><td>3.19%</td></tr><tr><td>a6 quartile 4</td><td>128 / 636,832</td><td class="">0.49780<span class="sub">95% CI 0.4256 to 0.5612</span></td><td>0.48898</td><td>0.50661</td><td>1.53225</td><td>1.51428</td><td>1.55023</td><td>1.17505</td><td>0.03%</td><td>3.10%</td></tr></tbody></table></div><h3>Validation · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 750,417</td><td class="">0.54817<span class="sub">95% CI 0.5182 to 0.5741</span></td><td>0.54231</td><td>0.55403</td><td>0.56394</td><td>0.57865</td><td>0.54923</td><td>0.33745</td><td>0.03%</td><td>1.27%</td></tr><tr><td>a6 quartile 2</td><td>128 / 693,156</td><td class="">0.51448<span class="sub">95% CI 0.4799 to 0.5463</span></td><td>0.50720</td><td>0.52176</td><td>1.04907</td><td>1.08013</td><td>1.01801</td><td>0.65993</td><td>0.03%</td><td>2.38%</td></tr><tr><td>a6 quartile 3</td><td>128 / 615,187</td><td class="">0.45684<span class="sub">95% CI 0.4317 to 0.4792</span></td><td>0.45466</td><td>0.45902</td><td>1.32035</td><td>1.35827</td><td>1.28243</td><td>0.88157</td><td>0.01%</td><td>3.07%</td></tr><tr><td>a6 quartile 4</td><td>127 / 488,568</td><td class="">0.46066<span class="sub">95% CI 0.3965 to 0.5151</span></td><td>0.45797</td><td>0.46335</td><td>1.51660</td><td>1.54640</td><td>1.48680</td><td>1.77148</td><td>0.23%</td><td>3.63%</td></tr></tbody></table></div><h3>Validation · scored rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 47,627</td><td class="">0.78471<span class="sub">95% CI 0.7541 to 0.8082</span></td><td>0.78660</td><td>0.78281</td><td>0.57499</td><td>0.56815</td><td>0.58184</td><td>0.53639</td><td>0.14%</td><td>3.32%</td></tr><tr><td>a6 quartile 2</td><td>128 / 62,493</td><td class="">0.76888<span class="sub">95% CI 0.7393 to 0.7927</span></td><td>0.77279</td><td>0.76498</td><td>0.73280</td><td>0.71171</td><td>0.75389</td><td>0.69561</td><td>0.15%</td><td>4.09%</td></tr><tr><td>a6 quartile 3</td><td>128 / 45,547</td><td class="">0.67992<span class="sub">95% CI 0.6511 to 0.7066</span></td><td>0.68736</td><td>0.67249</td><td>0.97903</td><td>0.97166</td><td>0.98641</td><td>0.78894</td><td>0.05%</td><td>3.29%</td></tr><tr><td>a6 quartile 4</td><td>126 / 71,686</td><td class="">0.56601<span class="sub">95% CI 0.5029 to 0.6288</span></td><td>0.57318</td><td>0.55884</td><td>1.40109</td><td>1.40453</td><td>1.39764</td><td>2.33936</td><td>0.35%</td><td>3.96%</td></tr></tbody></table></div></div></details><details><summary>tcn_large_resumed <span class="badge complete">complete</span></summary><div class="content"><p class="path">Checkpoint: /home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/tcn_large_resumed/best.pt</p><p class="fine">Saved checkpoint score: 0.67523 · Evaluation seconds: 17.7</p><div class="config"><div><strong>Architecture</strong>tcn</div><div><strong>TCN channels</strong>64</div><div><strong>TCN blocks</strong>6</div><div><strong>TCN kernel size</strong>3</div><div><strong>Engineered features</strong>none</div><div><strong>Fitting objective</strong>weighted_clipped_mse</div><div><strong>Fitting loss alpha</strong>1.0</div><div><strong>Fitting dropout</strong>0.1</div><div><strong>Fitting weight decay</strong>0.001</div><div><strong>Fitting batch size · sequences</strong>128</div><div><strong>Fitting chunk length · rows</strong>256</div><div><strong>Configured fitting learning rate</strong>0.001</div><div><strong>Minimum fitting learning rate</strong>1e-06</div><div><strong>Fitting LR schedule</strong>cosine</div><div><strong>Fitting sequences</strong>10607</div><div><strong>Selection sequences</strong>1873</div></div><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.43444<span class="sub">95% CI 0.4044 to 0.4620</span></td><td>0.42817</td><td>0.44071</td><td>1.38756</td><td>1.38051</td><td>1.39460</td><td>0.94660</td><td>0.00%</td><td>2.97%</td></tr><tr><td>Validation · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.48322<span class="sub">95% CI 0.4544 to 0.5098</span></td><td>0.47033</td><td>0.49611</td><td>1.11750</td><td>1.16142</td><td>1.07358</td><td>0.85370</td><td>0.03%</td><td>2.46%</td></tr><tr><td>Validation · scored rows</td><td>128 / 227,353</td><td class="">0.66320<span class="sub">95% CI 0.6157 to 0.7068</span></td><td>0.65636</td><td>0.67003</td><td>1.04022</td><td>1.06216</td><td>1.01827</td><td>1.25031</td><td>0.05%</td><td>3.73%</td></tr><tr><td>Validation · unscored rows</td><td>128 / 2,319,975</td><td class="">0.44949<span class="sub">95% CI 0.4210 to 0.4750</span></td><td>0.43630</td><td>0.46269</td><td>1.12645</td><td>1.17281</td><td>1.08010</td><td>0.81484</td><td>0.02%</td><td>2.33%</td></tr></tbody></table></div><h3>Paired differences from reference</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Reference</th><th>Δ WP and paired 95% CI</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>gru_ema_std</td><td>-0.04406<span class="sub">95% CI -0.06157 to -0.02482</span></td></tr><tr><td>Validation · all eligible rows</td><td>gru_ema_std</td><td>-0.00736<span class="sub">95% CI -0.02789 to +0.01084</span></td></tr><tr><td>Validation · scored rows</td><td>gru_ema_std</td><td>-0.01960<span class="sub">95% CI -0.04383 to -0.00087</span></td></tr><tr><td>Validation · unscored rows</td><td>gru_ema_std</td><td>-0.00521<span class="sub">95% CI -0.02598 to +0.01371</span></td></tr></tbody></table></div><h3>a6 regime diagnostics</h3><p class="fine">These are conditional diagnostics. Quartile WP values are not additive contributions to the overall score; narrow target ranges can also reduce correlation. Use the recorded bin definitions when comparing populations.</p><h3>Training · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 636,968</td><td class="">0.46315<span class="sub">95% CI 0.4383 to 0.4858</span></td><td>0.46176</td><td>0.46454</td><td>0.96672</td><td>0.98306</td><td>0.95038</td><td>0.62122</td><td>0.00%</td><td>2.51%</td></tr><tr><td>a6 quartile 2</td><td>128 / 636,697</td><td class="">0.44702<span class="sub">95% CI 0.4140 to 0.4751</span></td><td>0.43579</td><td>0.45825</td><td>1.33018</td><td>1.33223</td><td>1.32812</td><td>0.91255</td><td>0.00%</td><td>3.08%</td></tr><tr><td>a6 quartile 3</td><td>128 / 636,831</td><td class="">0.39415<span class="sub">95% CI 0.3562 to 0.4273</span></td><td>0.39847</td><td>0.38984</td><td>1.51703</td><td>1.49366</td><td>1.54040</td><td>1.03973</td><td>0.00%</td><td>3.19%</td></tr><tr><td>a6 quartile 4</td><td>128 / 636,832</td><td class="">0.44162<span class="sub">95% CI 0.3925 to 0.4851</span></td><td>0.42837</td><td>0.45486</td><td>1.63758</td><td>1.62264</td><td>1.65252</td><td>1.21294</td><td>0.00%</td><td>3.10%</td></tr></tbody></table></div><h3>Validation · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 750,417</td><td class="">0.54469<span class="sub">95% CI 0.5162 to 0.5696</span></td><td>0.53809</td><td>0.55130</td><td>0.56734</td><td>0.58337</td><td>0.55130</td><td>0.36676</td><td>0.00%</td><td>1.27%</td></tr><tr><td>a6 quartile 2</td><td>128 / 693,156</td><td class="">0.51117<span class="sub">95% CI 0.4783 to 0.5399</span></td><td>0.50520</td><td>0.51713</td><td>1.05365</td><td>1.08292</td><td>1.02438</td><td>0.66029</td><td>0.00%</td><td>2.38%</td></tr><tr><td>a6 quartile 3</td><td>128 / 615,187</td><td class="">0.45835<span class="sub">95% CI 0.4352 to 0.4782</span></td><td>0.45444</td><td>0.46226</td><td>1.31688</td><td>1.35813</td><td>1.27562</td><td>0.87294</td><td>0.00%</td><td>3.07%</td></tr><tr><td>a6 quartile 4</td><td>127 / 488,568</td><td class="">0.43809<span class="sub">95% CI 0.3888 to 0.4846</span></td><td>0.40208</td><td>0.47411</td><td>1.55428</td><td>1.64476</td><td>1.46379</td><td>1.85181</td><td>0.13%</td><td>3.63%</td></tr></tbody></table></div><h3>Validation · scored rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 47,627</td><td class="">0.77831<span class="sub">95% CI 0.7462 to 0.8030</span></td><td>0.78246</td><td>0.77415</td><td>0.59035</td><td>0.57842</td><td>0.60229</td><td>0.55333</td><td>0.00%</td><td>3.32%</td></tr><tr><td>a6 quartile 2</td><td>128 / 62,493</td><td class="">0.76195<span class="sub">95% CI 0.7315 to 0.7872</span></td><td>0.77012</td><td>0.75377</td><td>0.75254</td><td>0.72074</td><td>0.78434</td><td>0.69881</td><td>0.00%</td><td>4.09%</td></tr><tr><td>a6 quartile 3</td><td>128 / 45,547</td><td class="">0.68340<span class="sub">95% CI 0.6549 to 0.7097</span></td><td>0.69211</td><td>0.67468</td><td>0.97072</td><td>0.95981</td><td>0.98163</td><td>0.78605</td><td>0.00%</td><td>3.29%</td></tr><tr><td>a6 quartile 4</td><td>126 / 71,686</td><td class="">0.51382<span class="sub">95% CI 0.4415 to 0.5964</span></td><td>0.47998</td><td>0.54765</td><td>1.52184</td><td>1.62058</td><td>1.42310</td><td>2.48911</td><td>0.15%</td><td>3.96%</td></tr></tbody></table></div></div></details><details><summary>gru_film_ema_std <span class="badge complete">complete</span></summary><div class="content"><p class="path">Checkpoint: /home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/gru_film_ema_std/best.pt</p><p class="fine">Saved checkpoint score: 0.67659 · Evaluation seconds: 43.6</p><div class="config"><div><strong>Architecture</strong>gru_film</div><div><strong>Recurrent hidden width</strong>128</div><div><strong>Recurrent layers</strong>2</div><div><strong>Prediction head width</strong>32</div><div><strong>Engineered features</strong>ema_std</div><div><strong>EMA spans</strong>[4, 16, 64]</div><div><strong>Fitting objective</strong>weighted_clipped_mse</div><div><strong>Fitting loss alpha</strong>1.0</div><div><strong>Fitting dropout</strong>0.1</div><div><strong>Fitting weight decay</strong>0.001</div><div><strong>Fitting batch size · sequences</strong>256</div><div><strong>Fitting chunk length · rows</strong>256</div><div><strong>Configured fitting learning rate</strong>0.001</div><div><strong>Minimum fitting learning rate</strong>1e-06</div><div><strong>Fitting LR schedule</strong>cosine</div><div><strong>Fitting sequences</strong>10607</div><div><strong>Selection sequences</strong>1873</div></div><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.41563<span class="sub">95% CI 0.3816 to 0.4496</span></td><td>0.40446</td><td>0.42679</td><td>1.42137</td><td>1.42374</td><td>1.41899</td><td>0.96165</td><td>0.01%</td><td>2.97%</td></tr><tr><td>Validation · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.48726<span class="sub">95% CI 0.4569 to 0.5124</span></td><td>0.48485</td><td>0.48967</td><td>1.11546</td><td>1.14323</td><td>1.08769</td><td>0.84463</td><td>0.02%</td><td>2.46%</td></tr><tr><td>Validation · scored rows</td><td>128 / 227,353</td><td class="">0.67465<span class="sub">95% CI 0.6243 to 0.7182</span></td><td>0.67995</td><td>0.66934</td><td>1.01149</td><td>1.00084</td><td>1.02213</td><td>1.23608</td><td>0.10%</td><td>3.73%</td></tr><tr><td>Validation · unscored rows</td><td>128 / 2,319,975</td><td class="">0.45231<span class="sub">95% CI 0.4228 to 0.4765</span></td><td>0.44977</td><td>0.45484</td><td>1.12749</td><td>1.15956</td><td>1.09542</td><td>0.80627</td><td>0.02%</td><td>2.33%</td></tr></tbody></table></div><h3>Paired differences from reference</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Reference</th><th>Δ WP and paired 95% CI</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>gru_ema_std</td><td>-0.06288<span class="sub">95% CI -0.09725 to -0.03543</span></td></tr><tr><td>Validation · all eligible rows</td><td>gru_ema_std</td><td>-0.00333<span class="sub">95% CI -0.01274 to +0.00598</span></td></tr><tr><td>Validation · scored rows</td><td>gru_ema_std</td><td>-0.00815<span class="sub">95% CI -0.01936 to -0.00059</span></td></tr><tr><td>Validation · unscored rows</td><td>gru_ema_std</td><td>-0.00240<span class="sub">95% CI -0.01340 to +0.00836</span></td></tr></tbody></table></div><h3>a6 regime diagnostics</h3><p class="fine">These are conditional diagnostics. Quartile WP values are not additive contributions to the overall score; narrow target ranges can also reduce correlation. Use the recorded bin definitions when comparing populations.</p><h3>Training · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 636,968</td><td class="">0.46265<span class="sub">95% CI 0.4343 to 0.4894</span></td><td>0.46877</td><td>0.45653</td><td>0.97383</td><td>0.98837</td><td>0.95930</td><td>0.62512</td><td>0.01%</td><td>2.51%</td></tr><tr><td>a6 quartile 2</td><td>128 / 636,697</td><td class="">0.44307<span class="sub">95% CI 0.4086 to 0.4748</span></td><td>0.42869</td><td>0.45746</td><td>1.34046</td><td>1.35032</td><td>1.33060</td><td>0.91663</td><td>0.01%</td><td>3.08%</td></tr><tr><td>a6 quartile 3</td><td>128 / 636,831</td><td class="">0.39506<span class="sub">95% CI 0.3558 to 0.4304</span></td><td>0.39781</td><td>0.39232</td><td>1.52024</td><td>1.50003</td><td>1.54044</td><td>1.04589</td><td>0.00%</td><td>3.19%</td></tr><tr><td>a6 quartile 4</td><td>128 / 636,832</td><td class="">0.39088<span class="sub">95% CI 0.3357 to 0.4435</span></td><td>0.36334</td><td>0.41841</td><td>1.73895</td><td>1.74944</td><td>1.72846</td><td>1.25903</td><td>0.01%</td><td>3.10%</td></tr></tbody></table></div><h3>Validation · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 750,417</td><td class="">0.53315<span class="sub">95% CI 0.5061 to 0.5568</span></td><td>0.52737</td><td>0.53893</td><td>0.58358</td><td>0.60393</td><td>0.56323</td><td>0.35089</td><td>0.02%</td><td>1.27%</td></tr><tr><td>a6 quartile 2</td><td>128 / 693,156</td><td class="">0.50706<span class="sub">95% CI 0.4743 to 0.5371</span></td><td>0.49954</td><td>0.51458</td><td>1.06305</td><td>1.09609</td><td>1.03000</td><td>0.66535</td><td>0.02%</td><td>2.38%</td></tr><tr><td>a6 quartile 3</td><td>128 / 615,187</td><td class="">0.45786<span class="sub">95% CI 0.4331 to 0.4782</span></td><td>0.45690</td><td>0.45882</td><td>1.32471</td><td>1.35980</td><td>1.28962</td><td>0.89052</td><td>0.01%</td><td>3.07%</td></tr><tr><td>a6 quartile 4</td><td>127 / 488,568</td><td class="">0.46734<span class="sub">95% CI 0.4148 to 0.5161</span></td><td>0.47007</td><td>0.46461</td><td>1.50954</td><td>1.52916</td><td>1.48991</td><td>1.79955</td><td>0.06%</td><td>3.63%</td></tr></tbody></table></div><h3>Validation · scored rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 47,627</td><td class="">0.77903<span class="sub">95% CI 0.7461 to 0.8035</span></td><td>0.77839</td><td>0.77966</td><td>0.58920</td><td>0.58951</td><td>0.58888</td><td>0.55116</td><td>0.09%</td><td>3.32%</td></tr><tr><td>a6 quartile 2</td><td>128 / 62,493</td><td class="">0.76437<span class="sub">95% CI 0.7335 to 0.7892</span></td><td>0.76847</td><td>0.76027</td><td>0.74436</td><td>0.72309</td><td>0.76564</td><td>0.70312</td><td>0.11%</td><td>4.09%</td></tr><tr><td>a6 quartile 3</td><td>128 / 45,547</td><td class="">0.68088<span class="sub">95% CI 0.6513 to 0.7088</span></td><td>0.69149</td><td>0.67027</td><td>0.98268</td><td>0.96424</td><td>1.00112</td><td>0.80994</td><td>0.07%</td><td>3.29%</td></tr><tr><td>a6 quartile 4</td><td>126 / 71,686</td><td class="">0.54854<span class="sub">95% CI 0.4652 to 0.6223</span></td><td>0.55814</td><td>0.53895</td><td>1.44078</td><td>1.43797</td><td>1.44359</td><td>2.42649</td><td>0.11%</td><td>3.96%</td></tr></tbody></table></div></div></details><details><summary>gru_2layer_smooth_loss <span class="badge complete">complete</span></summary><div class="content"><p class="path">Checkpoint: /home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/gru_2layer_smooth_loss/best.pt</p><p class="fine">Saved checkpoint score: 0.67342 · Evaluation seconds: 44.3</p><div class="config"><div><strong>Architecture</strong>gru</div><div><strong>Recurrent hidden width</strong>96</div><div><strong>Recurrent layers</strong>2</div><div><strong>Prediction head width</strong>64</div><div><strong>Engineered features</strong>ema_std</div><div><strong>EMA spans</strong>[8, 256]</div><div><strong>Fitting objective</strong>weighted_clipped_mse</div><div><strong>Fitting loss alpha</strong>0.5</div><div><strong>Fitting dropout</strong>0.15</div><div><strong>Fitting weight decay</strong>0.001</div><div><strong>Fitting batch size · sequences</strong>128</div><div><strong>Fitting chunk length · rows</strong>256</div><div><strong>Configured fitting learning rate</strong>0.001</div><div><strong>Minimum fitting learning rate</strong>1e-06</div><div><strong>Fitting LR schedule</strong>cosine</div><div><strong>Fitting sequences</strong>10607</div><div><strong>Selection sequences</strong>1873</div></div><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.42893<span class="sub">95% CI 0.3985 to 0.4588</span></td><td>0.42062</td><td>0.43723</td><td>1.40881</td><td>1.39188</td><td>1.42573</td><td>0.89179</td><td>0.01%</td><td>2.97%</td></tr><tr><td>Validation · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.48684<span class="sub">95% CI 0.4569 to 0.5126</span></td><td>0.48659</td><td>0.48709</td><td>1.11964</td><td>1.13926</td><td>1.10001</td><td>0.79240</td><td>0.01%</td><td>2.46%</td></tr><tr><td>Validation · scored rows</td><td>128 / 227,353</td><td class="">0.66909<span class="sub">95% CI 0.6225 to 0.7110</span></td><td>0.66893</td><td>0.66925</td><td>1.04359</td><td>1.04406</td><td>1.04313</td><td>1.17466</td><td>0.04%</td><td>3.73%</td></tr><tr><td>Validation · unscored rows</td><td>128 / 2,319,975</td><td class="">0.45253<span class="sub">95% CI 0.4229 to 0.4782</span></td><td>0.45347</td><td>0.45158</td><td>1.12845</td><td>1.15018</td><td>1.10672</td><td>0.75494</td><td>0.01%</td><td>2.33%</td></tr></tbody></table></div><h3>Paired differences from reference</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Reference</th><th>Δ WP and paired 95% CI</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>gru_ema_std</td><td>-0.04958<span class="sub">95% CI -0.06984 to -0.03141</span></td></tr><tr><td>Validation · all eligible rows</td><td>gru_ema_std</td><td>-0.00374<span class="sub">95% CI -0.01423 to +0.00680</span></td></tr><tr><td>Validation · scored rows</td><td>gru_ema_std</td><td>-0.01370<span class="sub">95% CI -0.02468 to -0.00341</span></td></tr><tr><td>Validation · unscored rows</td><td>gru_ema_std</td><td>-0.00218<span class="sub">95% CI -0.01434 to +0.00990</span></td></tr></tbody></table></div><h3>a6 regime diagnostics</h3><p class="fine">These are conditional diagnostics. Quartile WP values are not additive contributions to the overall score; narrow target ranges can also reduce correlation. Use the recorded bin definitions when comparing populations.</p><h3>Training · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 636,968</td><td class="">0.46456<span class="sub">95% CI 0.4372 to 0.4892</span></td><td>0.46424</td><td>0.46487</td><td>0.97345</td><td>0.98412</td><td>0.96277</td><td>0.56493</td><td>0.02%</td><td>2.51%</td></tr><tr><td>a6 quartile 2</td><td>128 / 636,697</td><td class="">0.45265<span class="sub">95% CI 0.4209 to 0.4817</span></td><td>0.44241</td><td>0.46289</td><td>1.33383</td><td>1.32237</td><td>1.34529</td><td>0.85000</td><td>0.01%</td><td>3.08%</td></tr><tr><td>a6 quartile 3</td><td>128 / 636,831</td><td class="">0.40423<span class="sub">95% CI 0.3697 to 0.4372</span></td><td>0.41106</td><td>0.39741</td><td>1.51025</td><td>1.47344</td><td>1.54705</td><td>0.97150</td><td>0.00%</td><td>3.19%</td></tr><tr><td>a6 quartile 4</td><td>128 / 636,832</td><td class="">0.41487<span class="sub">95% CI 0.3626 to 0.4628</span></td><td>0.39037</td><td>0.43938</td><td>1.70978</td><td>1.68849</td><td>1.73107</td><td>1.18079</td><td>0.00%</td><td>3.10%</td></tr></tbody></table></div><h3>Validation · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 750,417</td><td class="">0.54200<span class="sub">95% CI 0.5121 to 0.5681</span></td><td>0.54294</td><td>0.54107</td><td>0.57255</td><td>0.57788</td><td>0.56723</td><td>0.30306</td><td>0.02%</td><td>1.27%</td></tr><tr><td>a6 quartile 2</td><td>128 / 693,156</td><td class="">0.50811<span class="sub">95% CI 0.4751 to 0.5391</span></td><td>0.50771</td><td>0.50852</td><td>1.06519</td><td>1.07935</td><td>1.05102</td><td>0.60360</td><td>0.01%</td><td>2.38%</td></tr><tr><td>a6 quartile 3</td><td>128 / 615,187</td><td class="">0.45115<span class="sub">95% CI 0.4251 to 0.4729</span></td><td>0.45125</td><td>0.45106</td><td>1.33574</td><td>1.36341</td><td>1.30807</td><td>0.82261</td><td>0.00%</td><td>3.07%</td></tr><tr><td>a6 quartile 4</td><td>127 / 488,568</td><td class="">0.46286<span class="sub">95% CI 0.4148 to 0.5040</span></td><td>0.45799</td><td>0.46774</td><td>1.52444</td><td>1.55435</td><td>1.49454</td><td>1.77384</td><td>0.00%</td><td>3.63%</td></tr></tbody></table></div><h3>Validation · scored rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 47,627</td><td class="">0.77653<span class="sub">95% CI 0.7450 to 0.8005</span></td><td>0.77864</td><td>0.77441</td><td>0.61592</td><td>0.60199</td><td>0.62984</td><td>0.47117</td><td>0.09%</td><td>3.32%</td></tr><tr><td>a6 quartile 2</td><td>128 / 62,493</td><td class="">0.75913<span class="sub">95% CI 0.7282 to 0.7833</span></td><td>0.76454</td><td>0.75372</td><td>0.78501</td><td>0.75270</td><td>0.81732</td><td>0.62273</td><td>0.04%</td><td>4.09%</td></tr><tr><td>a6 quartile 3</td><td>128 / 45,547</td><td class="">0.67940<span class="sub">95% CI 0.6501 to 0.7059</span></td><td>0.69059</td><td>0.66821</td><td>0.99943</td><td>0.97498</td><td>1.02388</td><td>0.70796</td><td>0.02%</td><td>3.29%</td></tr><tr><td>a6 quartile 4</td><td>126 / 71,686</td><td class="">0.53724<span class="sub">95% CI 0.4668 to 0.6058</span></td><td>0.52767</td><td>0.54680</td><td>1.47786</td><td>1.52506</td><td>1.43067</td><td>2.41971</td><td>0.03%</td><td>3.96%</td></tr></tbody></table></div></div></details><details><summary>gru_tcn_ema_std <span class="badge complete">complete</span></summary><div class="content"><p class="path">Checkpoint: /home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/gru_tcn_ema_std/best.pt</p><p class="fine">Saved checkpoint score: 0.67593 · Evaluation seconds: 49.1</p><div class="config"><div><strong>Architecture</strong>gru_tcn</div><div><strong>Recurrent hidden width</strong>128</div><div><strong>Recurrent layers</strong>1</div><div><strong>Prediction head width</strong>32</div><div><strong>TCN channels</strong>64</div><div><strong>TCN blocks</strong>4</div><div><strong>TCN kernel size</strong>3</div><div><strong>TCN features supplied to GRU</strong>64</div><div><strong>Engineered features</strong>ema_std</div><div><strong>EMA spans</strong>[64, 16]</div><div><strong>Fitting objective</strong>weighted_clipped_mse</div><div><strong>Fitting loss alpha</strong>1.0</div><div><strong>Fitting dropout</strong>0.1</div><div><strong>Fitting weight decay</strong>0.001</div><div><strong>Fitting batch size · sequences</strong>128</div><div><strong>Fitting chunk length · rows</strong>256</div><div><strong>Configured fitting learning rate</strong>0.000346146</div><div><strong>Minimum fitting learning rate</strong>1e-06</div><div><strong>Fitting LR schedule</strong>cosine</div><div><strong>Fitting sequences</strong>10607</div><div><strong>Selection sequences</strong>1873</div></div><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.45946<span class="sub">95% CI 0.4292 to 0.4861</span></td><td>0.46033</td><td>0.45860</td><td>1.35303</td><td>1.33475</td><td>1.37132</td><td>0.93969</td><td>0.14%</td><td>2.97%</td></tr><tr><td>Validation · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.48813<span class="sub">95% CI 0.4574 to 0.5150</span></td><td>0.48047</td><td>0.49579</td><td>1.11556</td><td>1.15336</td><td>1.07775</td><td>0.85057</td><td>0.10%</td><td>2.46%</td></tr><tr><td>Validation · scored rows</td><td>128 / 227,353</td><td class="">0.67279<span class="sub">95% CI 0.6250 to 0.7167</span></td><td>0.67474</td><td>0.67083</td><td>1.02117</td><td>1.02073</td><td>1.02162</td><td>1.24229</td><td>0.48%</td><td>3.73%</td></tr><tr><td>Validation · unscored rows</td><td>128 / 2,319,975</td><td class="">0.45360<span class="sub">95% CI 0.4229 to 0.4800</span></td><td>0.44498</td><td>0.46221</td><td>1.12647</td><td>1.16858</td><td>1.08437</td><td>0.81219</td><td>0.07%</td><td>2.33%</td></tr></tbody></table></div><h3>Paired differences from reference</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Reference</th><th>Δ WP and paired 95% CI</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>gru_ema_std</td><td>-0.01904<span class="sub">95% CI -0.03934 to +0.00153</span></td></tr><tr><td>Validation · all eligible rows</td><td>gru_ema_std</td><td>-0.00245<span class="sub">95% CI -0.01347 to +0.00770</span></td></tr><tr><td>Validation · scored rows</td><td>gru_ema_std</td><td>-0.01001<span class="sub">95% CI -0.01961 to -0.00110</span></td></tr><tr><td>Validation · unscored rows</td><td>gru_ema_std</td><td>-0.00111<span class="sub">95% CI -0.01384 to +0.01089</span></td></tr></tbody></table></div><h3>a6 regime diagnostics</h3><p class="fine">These are conditional diagnostics. Quartile WP values are not additive contributions to the overall score; narrow target ranges can also reduce correlation. Use the recorded bin definitions when comparing populations.</p><h3>Training · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 636,968</td><td class="">0.48330<span class="sub">95% CI 0.4580 to 0.5084</span></td><td>0.48382</td><td>0.48279</td><td>0.94396</td><td>0.95761</td><td>0.93031</td><td>0.60963</td><td>0.04%</td><td>2.51%</td></tr><tr><td>a6 quartile 2</td><td>128 / 636,697</td><td class="">0.46404<span class="sub">95% CI 0.4329 to 0.4914</span></td><td>0.45158</td><td>0.47649</td><td>1.30625</td><td>1.31178</td><td>1.30073</td><td>0.91329</td><td>0.06%</td><td>3.08%</td></tr><tr><td>a6 quartile 3</td><td>128 / 636,831</td><td class="">0.42216<span class="sub">95% CI 0.3868 to 0.4555</span></td><td>0.42706</td><td>0.41725</td><td>1.47819</td><td>1.45287</td><td>1.50350</td><td>1.03501</td><td>0.02%</td><td>3.19%</td></tr><tr><td>a6 quartile 4</td><td>128 / 636,832</td><td class="">0.47212<span class="sub">95% CI 0.4210 to 0.5183</span></td><td>0.47923</td><td>0.46500</td><td>1.58877</td><td>1.53518</td><td>1.64237</td><td>1.20091</td><td>0.44%</td><td>3.10%</td></tr></tbody></table></div><h3>Validation · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 750,417</td><td class="">0.54207<span class="sub">95% CI 0.5121 to 0.5685</span></td><td>0.53588</td><td>0.54827</td><td>0.57306</td><td>0.58983</td><td>0.55629</td><td>0.35464</td><td>0.05%</td><td>1.27%</td></tr><tr><td>a6 quartile 2</td><td>128 / 693,156</td><td class="">0.51350<span class="sub">95% CI 0.4797 to 0.5432</span></td><td>0.50384</td><td>0.52316</td><td>1.05579</td><td>1.09491</td><td>1.01667</td><td>0.67362</td><td>0.08%</td><td>2.38%</td></tr><tr><td>a6 quartile 3</td><td>128 / 615,187</td><td class="">0.45449<span class="sub">95% CI 0.4307 to 0.4758</span></td><td>0.44552</td><td>0.46346</td><td>1.32903</td><td>1.38173</td><td>1.27633</td><td>0.90054</td><td>0.05%</td><td>3.07%</td></tr><tr><td>a6 quartile 4</td><td>127 / 488,568</td><td class="">0.45849<span class="sub">95% CI 0.4056 to 0.5040</span></td><td>0.44925</td><td>0.46773</td><td>1.52442</td><td>1.56452</td><td>1.48433</td><td>1.80045</td><td>0.28%</td><td>3.63%</td></tr></tbody></table></div><h3>Validation · scored rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 47,627</td><td class="">0.77707<span class="sub">95% CI 0.7435 to 0.8033</span></td><td>0.77970</td><td>0.77444</td><td>0.59659</td><td>0.59025</td><td>0.60292</td><td>0.56578</td><td>0.44%</td><td>3.32%</td></tr><tr><td>a6 quartile 2</td><td>128 / 62,493</td><td class="">0.76547<span class="sub">95% CI 0.7345 to 0.7898</span></td><td>0.77046</td><td>0.76048</td><td>0.74626</td><td>0.72515</td><td>0.76737</td><td>0.71780</td><td>0.56%</td><td>4.09%</td></tr><tr><td>a6 quartile 3</td><td>128 / 45,547</td><td class="">0.68097<span class="sub">95% CI 0.6533 to 0.7078</span></td><td>0.69003</td><td>0.67191</td><td>0.98280</td><td>0.97400</td><td>0.99160</td><td>0.81228</td><td>0.39%</td><td>3.29%</td></tr><tr><td>a6 quartile 4</td><td>126 / 71,686</td><td class="">0.54176<span class="sub">95% CI 0.4649 to 0.6148</span></td><td>0.53901</td><td>0.54451</td><td>1.46289</td><td>1.48661</td><td>1.43917</td><td>2.42219</td><td>0.49%</td><td>3.96%</td></tr></tbody></table></div></div></details><details><summary>mlp_ema <span class="badge complete">complete</span></summary><div class="content"><p class="path">Checkpoint: /home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/mlp_ema/best.pt</p><p class="fine">Saved checkpoint score: 0.67474 · Evaluation seconds: 30.0</p><div class="config"><div><strong>Architecture</strong>mlp</div><div><strong>MLP hidden width</strong>128</div><div><strong>MLP hidden layers</strong>2</div><div><strong>Engineered features</strong>ewma</div><div><strong>EMA spans</strong>[16, 64, 256]</div><div><strong>Fitting objective</strong>weighted_clipped_mse</div><div><strong>Fitting loss alpha</strong>1.0</div><div><strong>Fitting dropout</strong>0.1</div><div><strong>Fitting weight decay</strong>0.001</div><div><strong>Fitting batch size · sequences</strong>128</div><div><strong>Fitting chunk length · rows</strong>256</div><div><strong>Configured fitting learning rate</strong>0.001</div><div><strong>Minimum fitting learning rate</strong>1e-06</div><div><strong>Fitting LR schedule</strong>cosine</div><div><strong>Fitting sequences</strong>10607</div><div><strong>Selection sequences</strong>1873</div></div><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.46256<span class="sub">95% CI 0.4340 to 0.4887</span></td><td>0.45370</td><td>0.47142</td><td>1.34521</td><td>1.34252</td><td>1.34790</td><td>0.91888</td><td>0.06%</td><td>2.97%</td></tr><tr><td>Validation · all eligible rows</td><td>128 / 2,547,328</td><td class="">0.48597<span class="sub">95% CI 0.4580 to 0.5102</span></td><td>0.47779</td><td>0.49414</td><td>1.11293</td><td>1.14908</td><td>1.07679</td><td>0.83090</td><td>0.05%</td><td>2.46%</td></tr><tr><td>Validation · scored rows</td><td>128 / 227,353</td><td class="">0.66910<span class="sub">95% CI 0.6247 to 0.7104</span></td><td>0.66547</td><td>0.67273</td><td>1.02476</td><td>1.03853</td><td>1.01099</td><td>1.23235</td><td>0.15%</td><td>3.73%</td></tr><tr><td>Validation · unscored rows</td><td>128 / 2,319,975</td><td class="">0.45153<span class="sub">95% CI 0.4241 to 0.4757</span></td><td>0.44344</td><td>0.45962</td><td>1.12315</td><td>1.16175</td><td>1.08455</td><td>0.79156</td><td>0.04%</td><td>2.33%</td></tr></tbody></table></div><h3>Paired differences from reference</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Reference</th><th>Δ WP and paired 95% CI</th></tr></thead><tbody><tr><td>Training · all eligible rows</td><td>gru_ema_std</td><td>-0.01594<span class="sub">95% CI -0.03002 to -0.00062</span></td></tr><tr><td>Validation · all eligible rows</td><td>gru_ema_std</td><td>-0.00462<span class="sub">95% CI -0.01698 to +0.00731</span></td></tr><tr><td>Validation · scored rows</td><td>gru_ema_std</td><td>-0.01370<span class="sub">95% CI -0.03103 to -0.00024</span></td></tr><tr><td>Validation · unscored rows</td><td>gru_ema_std</td><td>-0.00317<span class="sub">95% CI -0.01656 to +0.00964</span></td></tr></tbody></table></div><h3>a6 regime diagnostics</h3><p class="fine">These are conditional diagnostics. Quartile WP values are not additive contributions to the overall score; narrow target ranges can also reduce correlation. Use the recorded bin definitions when comparing populations.</p><h3>Training · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 636,968</td><td class="">0.46393<span class="sub">95% CI 0.4375 to 0.4895</span></td><td>0.46510</td><td>0.46276</td><td>0.96576</td><td>0.98011</td><td>0.95140</td><td>0.59755</td><td>0.01%</td><td>2.51%</td></tr><tr><td>a6 quartile 2</td><td>128 / 636,697</td><td class="">0.45233<span class="sub">95% CI 0.4209 to 0.4797</span></td><td>0.44059</td><td>0.46408</td><td>1.32062</td><td>1.32207</td><td>1.31917</td><td>0.90047</td><td>0.02%</td><td>3.08%</td></tr><tr><td>a6 quartile 3</td><td>128 / 636,831</td><td class="">0.41528<span class="sub">95% CI 0.3814 to 0.4447</span></td><td>0.41882</td><td>0.41174</td><td>1.48294</td><td>1.45973</td><td>1.50614</td><td>1.02368</td><td>0.01%</td><td>3.19%</td></tr><tr><td>a6 quartile 4</td><td>128 / 636,832</td><td class="">0.50238<span class="sub">95% CI 0.4554 to 0.5471</span></td><td>0.48256</td><td>0.52220</td><td>1.52893</td><td>1.53040</td><td>1.52745</td><td>1.15389</td><td>0.21%</td><td>3.10%</td></tr></tbody></table></div><h3>Validation · all eligible rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 750,417</td><td class="">0.54403<span class="sub">95% CI 0.5156 to 0.5690</span></td><td>0.53844</td><td>0.54962</td><td>0.56606</td><td>0.57937</td><td>0.55275</td><td>0.32880</td><td>0.02%</td><td>1.27%</td></tr><tr><td>a6 quartile 2</td><td>128 / 693,156</td><td class="">0.50650<span class="sub">95% CI 0.4729 to 0.5369</span></td><td>0.50196</td><td>0.51104</td><td>1.05848</td><td>1.08373</td><td>1.03324</td><td>0.64913</td><td>0.02%</td><td>2.38%</td></tr><tr><td>a6 quartile 3</td><td>128 / 615,187</td><td class="">0.45267<span class="sub">95% CI 0.4286 to 0.4745</span></td><td>0.45116</td><td>0.45418</td><td>1.32613</td><td>1.36343</td><td>1.28883</td><td>0.87277</td><td>0.00%</td><td>3.07%</td></tr><tr><td>a6 quartile 4</td><td>127 / 488,568</td><td class="">0.45848<span class="sub">95% CI 0.4118 to 0.4959</span></td><td>0.43637</td><td>0.48058</td><td>1.52051</td><td>1.58973</td><td>1.45129</td><td>1.80727</td><td>0.19%</td><td>3.63%</td></tr></tbody></table></div><h3>Validation · scored rows · a6 slices</h3><div class="scroll"><table><thead><tr><th>Population</th><th>Sequences / rows</th><th>WP</th><th>t0 WP</th><th>t1 WP</th><th>Weighted MSE</th><th>t0 wMSE</th><th>t1 wMSE</th><th>Raw MSE</th><th>Prediction clips</th><th>Target clips</th></tr></thead><tbody><tr><td>a6 quartile 1</td><td>128 / 47,627</td><td class="">0.77798<span class="sub">95% CI 0.7458 to 0.8030</span></td><td>0.77979</td><td>0.77618</td><td>0.59091</td><td>0.58390</td><td>0.59792</td><td>0.53559</td><td>0.15%</td><td>3.32%</td></tr><tr><td>a6 quartile 2</td><td>128 / 62,493</td><td class="">0.76096<span class="sub">95% CI 0.7307 to 0.7858</span></td><td>0.76665</td><td>0.75528</td><td>0.75475</td><td>0.72881</td><td>0.78070</td><td>0.68710</td><td>0.11%</td><td>4.09%</td></tr><tr><td>a6 quartile 3</td><td>128 / 45,547</td><td class="">0.68496<span class="sub">95% CI 0.6575 to 0.7110</span></td><td>0.69324</td><td>0.67667</td><td>0.96989</td><td>0.96190</td><td>0.97789</td><td>0.77146</td><td>0.03%</td><td>3.29%</td></tr><tr><td>a6 quartile 4</td><td>126 / 71,686</td><td class="">0.53087<span class="sub">95% CI 0.4694 to 0.5996</span></td><td>0.51123</td><td>0.55050</td><td>1.47679</td><td>1.54397</td><td>1.40961</td><td>2.46342</td><td>0.26%</td><td>3.96%</td></tr></tbody></table></div></div></details></section>
+<details><summary>Evaluation settings and exact sequence groups</summary><div class="content"><pre class="path">{
+  &quot;created_utc&quot;: &quot;2026-11-14T01:10:01.187540+00:00&quot;,
+  &quot;seed&quot;: 42,
+  &quot;device&quot;: &quot;cuda&quot;,
+  &quot;batch_size&quot;: 16,
+  &quot;chunk_size&quot;: 512,
+  &quot;a6_cutpoints&quot;: [
+    -0.7462939620018005,
+    -0.04265590012073517,
+    0.6427917778491974
+  ],
+  &quot;bootstrap_samples&quot;: 1000,
+  &quot;train_groups&quot;: [
+    77,
+    394,
+    461,
+    671,
+    714,
+    805,
+    839,
+    901,
+    935,
+    968,
+    987,
+    1027,
+    1213,
+    1344,
+    1371,
+    1478,
+    1481,
+    1625,
+    1697,
+    1738,
+    1917,
+    1999,
+    2049,
+    2113,
+    2115,
+    2388,
+    2395,
+    2533,
+    2601,
+    2910,
+    2934,
+    3049,
+    3300,
+    3435,
+    3485,
+    3730,
+    3832,
+    3865,
+    3893,
+    3907,
+    4096,
+    4227,
+    4332,
+    4539,
+    4600,
+    4616,
+    4659,
+    4691,
+    4728,
+    4734,
+    4861,
+    4884,
+    4915,
+    4953,
+    4992,
+    4995,
+    5021,
+    5243,
+    5253,
+    5356,
+    5386,
+    5522,
+    5731,
+    5758,
+    5830,
+    5885,
+    5959,
+    5994,
+    6025,
+    6644,
+    6652,
+    6735,
+    6763,
+    6861,
+    6938,
+    7038,
+    7072,
+    7085,
+    7137,
+    7198,
+    7218,
+    7245,
+    7313,
+    7370,
+    7398,
+    7466,
+    7529,
+    7719,
+    7833,
+    7850,
+    7975,
+    7986,
+    8001,
+    8111,
+    8114,
+    8195,
+    8209,
+    8249,
+    8260,
+    8268,
+    8329,
+    8394,
+    8433,
+    8507,
+    8517,
+    8644,
+    8704,
+    8795,
+    8796,
+    8810,
+    8815,
+    8898,
+    9002,
+    9025,
+    9067,
+    9335,
+    9401,
+    9496,
+    9549,
+    9723,
+    9733,
+    9929,
+    10200,
+    10216,
+    10235,
+    10569,
+    10599,
+    10606
+  ],
+  &quot;valid_groups&quot;: [
+    9,
+    17,
+    38,
+    40,
+    41,
+    68,
+    82,
+    114,
+    146,
+    168,
+    176,
+    180,
+    195,
+    214,
+    215,
+    251,
+    252,
+    256,
+    267,
+    279,
+    286,
+    298,
+    302,
+    306,
+    332,
+    370,
+    413,
+    418,
+    429,
+    440,
+    469,
+    475,
+    488,
+    490,
+    507,
+    509,
+    519,
+    525,
+    532,
+    543,
+    550,
+    565,
+    567,
+    579,
+    580,
+    586,
+    591,
+    609,
+    624,
+    651,
+    675,
+    696,
+    710,
+    738,
+    764,
+    783,
+    784,
+    785,
+    802,
+    825,
+    839,
+    842,
+    851,
+    862,
+    870,
+    871,
+    929,
+    944,
+    963,
+    964,
+    972,
+    974,
+    981,
+    995,
+    996,
+    1009,
+    1016,
+    1020,
+    1028,
+    1040,
+    1077,
+    1114,
+    1139,
+    1162,
+    1183,
+    1189,
+    1190,
+    1199,
+    1211,
+    1232,
+    1314,
+    1319,
+    1375,
+    1383,
+    1384,
+    1389,
+    1391,
+    1395,
+    1435,
+    1438,
+    1475,
+    1480,
+    1513,
+    1518,
+    1565,
+    1607,
+    1622,
+    1647,
+    1649,
+    1652,
+    1656,
+    1661,
+    1665,
+    1690,
+    1698,
+    1700,
+    1720,
+    1736,
+    1743,
+    1753,
+    1759,
+    1769,
+    1775,
+    1788,
+    1811,
+    1821,
+    1831,
+    1834
+  ]
+}</pre></div></details><footer>Self-contained HTML · no network assets · evaluation only; model weights were not changed.</footer>
+</main></body></html>

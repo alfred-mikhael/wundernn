@@ -1,0 +1,6171 @@
+{
+  "groups": [
+    0,
+    936,
+    1872
+  ],
+  "rows_per_model": 60000,
+  "statistics": {
+    "fp32": {
+      "us_per_row": 335.3323311030787,
+      "estimated_server_minutes": 72.60515124096068
+    },
+    "dynamic_all": {
+      "us_per_row": 264.43188403500244,
+      "estimated_server_minutes": 57.253998951242984
+    },
+    "dynamic_large": {
+      "us_per_row": 263.16343914174166,
+      "estimated_server_minutes": 56.97935906485603
+    },
+    "dynamic_input": {
+      "us_per_row": 300.6044736432765,
+      "estimated_server_minutes": 65.08597963335212
+    },
+    "dynamic_recurrent": {
+      "us_per_row": 313.3799376849007,
+      "estimated_server_minutes": 67.85208481582693
+    },
+    "static_all": {
+      "us_per_row": 440.97847294372815,
+      "estimated_server_minutes": 95.47933721978448
+    },
+    "static_large": {
+      "us_per_row": 439.9588609298614,
+      "estimated_server_minutes": 95.2585738826187
+    },
+    "static_input": {
+      "us_per_row": 324.3436644018705,
+      "estimated_server_minutes": 70.22591806307639
+    },
+    "static_recurrent": {
+      "us_per_row": 472.4084070437433,
+      "estimated_server_minutes": 102.28445234637681
+    },
+    "reference": {
+      "us_per_row": 212.4544466486744,
+      "estimated_server_minutes": 46.0
+    }
+  },
+  "scores": {
+    "fp32": {
+      "t0": 0.7146324435781855,
+      "t1": 0.7887961921653364,
+      "weighted_pearson": 0.7517143178717609,
+      "blocks": 3,
+      "blocks_with_scored_rows": 3,
+      "selected_rows": 4881,
+      "effective_scored_rows": 4881,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "dynamic_all": {
+      "t0": 0.71385014175342,
+      "t1": 0.7896595865651184,
+      "weighted_pearson": 0.7517548641592692,
+      "blocks": 3,
+      "blocks_with_scored_rows": 3,
+      "selected_rows": 4881,
+      "effective_scored_rows": 4881,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "dynamic_large": {
+      "t0": 0.7141077870020864,
+      "t1": 0.7894853287127964,
+      "weighted_pearson": 0.7517965578574415,
+      "blocks": 3,
+      "blocks_with_scored_rows": 3,
+      "selected_rows": 4881,
+      "effective_scored_rows": 4881,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "dynamic_input": {
+      "t0": 0.7141794836721183,
+      "t1": 0.7892824767842531,
+      "weighted_pearson": 0.7517309802281857,
+      "blocks": 3,
+      "blocks_with_scored_rows": 3,
+      "selected_rows": 4881,
+      "effective_scored_rows": 4881,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "dynamic_recurrent": {
+      "t0": 0.7147683988052593,
+      "t1": 0.7890613189612417,
+      "weighted_pearson": 0.7519148588832505,
+      "blocks": 3,
+      "blocks_with_scored_rows": 3,
+      "selected_rows": 4881,
+      "effective_scored_rows": 4881,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "static_all": {
+      "t0": 0.7131953954118656,
+      "t1": 0.7911373558943121,
+      "weighted_pearson": 0.7521663756530889,
+      "blocks": 3,
+      "blocks_with_scored_rows": 3,
+      "selected_rows": 4881,
+      "effective_scored_rows": 4881,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "static_large": {
+      "t0": 0.7133921046540871,
+      "t1": 0.7909221625098546,
+      "weighted_pearson": 0.7521571335819708,
+      "blocks": 3,
+      "blocks_with_scored_rows": 3,
+      "selected_rows": 4881,
+      "effective_scored_rows": 4881,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "static_input": {
+      "t0": 0.713074342300805,
+      "t1": 0.7913902114898413,
+      "weighted_pearson": 0.7522322768953231,
+      "blocks": 3,
+      "blocks_with_scored_rows": 3,
+      "selected_rows": 4881,
+      "effective_scored_rows": 4881,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    "static_recurrent": {
+      "t0": 0.7151100162225851,
+      "t1": 0.7887884189557457,
+      "weighted_pearson": 0.7519492175891653,
+      "blocks": 3,
+      "blocks_with_scored_rows": 3,
+      "selected_rows": 4881,
+      "effective_scored_rows": 4881,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    }
+  },
+  "errors": {
+    "fp32": [
+      {
+        "group": 0,
+        "finite": true,
+        "max_absolute_error": 0.0,
+        "rmse": 0.0
+      },
+      {
+        "group": 936,
+        "finite": true,
+        "max_absolute_error": 0.0,
+        "rmse": 0.0
+      },
+      {
+        "group": 1872,
+        "finite": true,
+        "max_absolute_error": 0.0,
+        "rmse": 0.0
+      }
+    ],
+    "dynamic_all": [
+      {
+        "group": 0,
+        "finite": true,
+        "max_absolute_error": 0.0664951354265213,
+        "rmse": 0.013737235218286514
+      },
+      {
+        "group": 936,
+        "finite": true,
+        "max_absolute_error": 0.06857165694236755,
+        "rmse": 0.012041800655424595
+      },
+      {
+        "group": 1872,
+        "finite": true,
+        "max_absolute_error": 0.17122036218643188,
+        "rmse": 0.02086462266743183
+      }
+    ],
+    "dynamic_large": [
+      {
+        "group": 0,
+        "finite": true,
+        "max_absolute_error": 0.07081013917922974,
+        "rmse": 0.011011031456291676
+      },
+      {
+        "group": 936,
+        "finite": true,
+        "max_absolute_error": 0.0653834342956543,
+        "rmse": 0.010260552167892456
+      },
+      {
+        "group": 1872,
+        "finite": true,
+        "max_absolute_error": 0.18251439929008484,
+        "rmse": 0.021556654945015907
+      }
+    ],
+    "dynamic_input": [
+      {
+        "group": 0,
+        "finite": true,
+        "max_absolute_error": 0.06273986399173737,
+        "rmse": 0.01104164868593216
+      },
+      {
+        "group": 936,
+        "finite": true,
+        "max_absolute_error": 0.06690245866775513,
+        "rmse": 0.010094230994582176
+      },
+      {
+        "group": 1872,
+        "finite": true,
+        "max_absolute_error": 0.13942879438400269,
+        "rmse": 0.02052370086312294
+      }
+    ],
+    "dynamic_recurrent": [
+      {
+        "group": 0,
+        "finite": true,
+        "max_absolute_error": 0.02324122190475464,
+        "rmse": 0.00285126268863678
+      },
+      {
+        "group": 936,
+        "finite": true,
+        "max_absolute_error": 0.024111181497573853,
+        "rmse": 0.0027080043219029903
+      },
+      {
+        "group": 1872,
+        "finite": true,
+        "max_absolute_error": 0.04886353015899658,
+        "rmse": 0.004300657194107771
+      }
+    ],
+    "static_all": [
+      {
+        "group": 0,
+        "finite": true,
+        "max_absolute_error": 0.25307583808898926,
+        "rmse": 0.04454698786139488
+      },
+      {
+        "group": 936,
+        "finite": true,
+        "max_absolute_error": 0.1999572217464447,
+        "rmse": 0.03603000566363335
+      },
+      {
+        "group": 1872,
+        "finite": true,
+        "max_absolute_error": 0.30841466784477234,
+        "rmse": 0.06127037853002548
+      }
+    ],
+    "static_large": [
+      {
+        "group": 0,
+        "finite": true,
+        "max_absolute_error": 0.24176356196403503,
+        "rmse": 0.04152629151940346
+      },
+      {
+        "group": 936,
+        "finite": true,
+        "max_absolute_error": 0.20086203515529633,
+        "rmse": 0.03471481055021286
+      },
+      {
+        "group": 1872,
+        "finite": true,
+        "max_absolute_error": 0.3089524805545807,
+        "rmse": 0.06105466187000275
+      }
+    ],
+    "static_input": [
+      {
+        "group": 0,
+        "finite": true,
+        "max_absolute_error": 0.1906985342502594,
+        "rmse": 0.03722938895225525
+      },
+      {
+        "group": 936,
+        "finite": true,
+        "max_absolute_error": 0.18771299719810486,
+        "rmse": 0.034475404769182205
+      },
+      {
+        "group": 1872,
+        "finite": true,
+        "max_absolute_error": 0.30497923493385315,
+        "rmse": 0.05980442464351654
+      }
+    ],
+    "static_recurrent": [
+      {
+        "group": 0,
+        "finite": true,
+        "max_absolute_error": 0.07502216100692749,
+        "rmse": 0.01388221513479948
+      },
+      {
+        "group": 936,
+        "finite": true,
+        "max_absolute_error": 0.04325556010007858,
+        "rmse": 0.006700549274682999
+      },
+      {
+        "group": 1872,
+        "finite": true,
+        "max_absolute_error": 0.08263133466243744,
+        "rmse": 0.010994304902851582
+      }
+    ]
+  },
+  "samples": [
+    {
+      "group": 0,
+      "start": 0,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.2065267360303551,
+          "cpu_seconds": 0.20231071500001008
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1433788689901121,
+          "cpu_seconds": 0.13971094999999423
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.15113459201529622,
+          "cpu_seconds": 0.14761464200000773
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1535603579832241,
+          "cpu_seconds": 0.1509161689999985
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.174798455031123,
+          "cpu_seconds": 0.1710005819999907
+        },
+        "static_all": {
+          "wall_seconds": 0.22638859000289813,
+          "cpu_seconds": 0.22169081900000265
+        },
+        "static_large": {
+          "wall_seconds": 0.21721530298236758,
+          "cpu_seconds": 0.21298431200000323
+        },
+        "static_input": {
+          "wall_seconds": 0.17729609698290005,
+          "cpu_seconds": 0.1732897180000066
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.2379359170445241,
+          "cpu_seconds": 0.23350535899999159
+        },
+        "reference": {
+          "wall_seconds": 0.11964829004136845,
+          "cpu_seconds": 0.11710026000000084
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.25002563500311226,
+          "cpu_seconds": 0.2423180289999891
+        },
+        "reference": {
+          "wall_seconds": 0.12803731596795842,
+          "cpu_seconds": 0.12440685900000403
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.30640405701706186,
+          "cpu_seconds": 0.2971010500000091
+        },
+        "static_input": {
+          "wall_seconds": 0.18383589596487582,
+          "cpu_seconds": 0.17845574599999736
+        },
+        "static_large": {
+          "wall_seconds": 0.2926907489891164,
+          "cpu_seconds": 0.2828365849999983
+        },
+        "static_all": {
+          "wall_seconds": 0.26766819797921926,
+          "cpu_seconds": 0.26217388000000597
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.18315389700001106,
+          "cpu_seconds": 0.17895167300000026
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1626266620005481,
+          "cpu_seconds": 0.159381843999995
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.15632707299664617,
+          "cpu_seconds": 0.1512299269999886
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.16798932198435068,
+          "cpu_seconds": 0.16209010000000035
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 1000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.13998213899321854,
+          "cpu_seconds": 0.13714815299999827
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1907514039776288,
+          "cpu_seconds": 0.1867463610000044
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.17169259197544307,
+          "cpu_seconds": 0.16694257300000004
+        },
+        "static_all": {
+          "wall_seconds": 0.23115563904866576,
+          "cpu_seconds": 0.22671184400000755
+        },
+        "static_large": {
+          "wall_seconds": 0.24621342797763646,
+          "cpu_seconds": 0.24090601100000697
+        },
+        "static_input": {
+          "wall_seconds": 0.19447519700042903,
+          "cpu_seconds": 0.18958107899999277
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.30544079694664106,
+          "cpu_seconds": 0.2968504629999984
+        },
+        "reference": {
+          "wall_seconds": 0.12037266796687618,
+          "cpu_seconds": 0.11891922399999544
+        },
+        "fp32": {
+          "wall_seconds": 0.20268074498744681,
+          "cpu_seconds": 0.19817603199999212
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1336370129720308,
+          "cpu_seconds": 0.13096326500000544
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 1500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.12903774197911844,
+          "cpu_seconds": 0.1266762560000103
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.13482508098240942,
+          "cpu_seconds": 0.13212898999999823
+        },
+        "fp32": {
+          "wall_seconds": 0.16585059399949387,
+          "cpu_seconds": 0.16242897600000106
+        },
+        "reference": {
+          "wall_seconds": 0.11780942301265895,
+          "cpu_seconds": 0.11506600900000308
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.29315172595670447,
+          "cpu_seconds": 0.28704333700000007
+        },
+        "static_input": {
+          "wall_seconds": 0.16350983298616484,
+          "cpu_seconds": 0.15971339299998988
+        },
+        "static_large": {
+          "wall_seconds": 0.22499880904797465,
+          "cpu_seconds": 0.21981624199999317
+        },
+        "static_all": {
+          "wall_seconds": 0.23688965500332415,
+          "cpu_seconds": 0.2307464020000083
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.20700618700357154,
+          "cpu_seconds": 0.2006073890000124
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.24695215199608356,
+          "cpu_seconds": 0.23612584400000003
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 2000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.23390592797659338,
+          "cpu_seconds": 0.2280788340000015
+        },
+        "static_all": {
+          "wall_seconds": 0.37580210401210934,
+          "cpu_seconds": 0.3675769219999978
+        },
+        "static_large": {
+          "wall_seconds": 0.2986682500340976,
+          "cpu_seconds": 0.2914731349999897
+        },
+        "static_input": {
+          "wall_seconds": 0.19951302302069962,
+          "cpu_seconds": 0.19517818699999623
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.2895509779918939,
+          "cpu_seconds": 0.28308385600000463
+        },
+        "reference": {
+          "wall_seconds": 0.14487889094743878,
+          "cpu_seconds": 0.14215040699998838
+        },
+        "fp32": {
+          "wall_seconds": 0.208755993982777,
+          "cpu_seconds": 0.20463454699999772
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.14706076798029244,
+          "cpu_seconds": 0.14416618600000675
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.15058701601810753,
+          "cpu_seconds": 0.14777660299999695
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.23279094800818712,
+          "cpu_seconds": 0.21491346700000236
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 2500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.32223439804511145,
+          "cpu_seconds": 0.2911705810000029
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.2720481980359182,
+          "cpu_seconds": 0.26125387599999783
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.1914361920207739,
+          "cpu_seconds": 0.18531059499999003
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.18246785597875714,
+          "cpu_seconds": 0.17770741299999315
+        },
+        "fp32": {
+          "wall_seconds": 0.2512843100121245,
+          "cpu_seconds": 0.24525652499998785
+        },
+        "reference": {
+          "wall_seconds": 0.15965352597413585,
+          "cpu_seconds": 0.1550748309999932
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.4588571959757246,
+          "cpu_seconds": 0.44360721900000044
+        },
+        "static_input": {
+          "wall_seconds": 0.23085566703230143,
+          "cpu_seconds": 0.22420178400000168
+        },
+        "static_large": {
+          "wall_seconds": 0.2904437880497426,
+          "cpu_seconds": 0.28230559800000776
+        },
+        "static_all": {
+          "wall_seconds": 0.40528995601926,
+          "cpu_seconds": 0.38941369100000145
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 3000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.3208484550123103,
+          "cpu_seconds": 0.31111902800000735
+        },
+        "static_input": {
+          "wall_seconds": 0.26382522302446887,
+          "cpu_seconds": 0.2562487209999915
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.35229321900988,
+          "cpu_seconds": 0.34187249199999314
+        },
+        "reference": {
+          "wall_seconds": 0.16551173402694985,
+          "cpu_seconds": 0.16014565599999742
+        },
+        "fp32": {
+          "wall_seconds": 0.2463840349810198,
+          "cpu_seconds": 0.2400253420000098
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1949986660038121,
+          "cpu_seconds": 0.19038341099999911
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.2200109579716809,
+          "cpu_seconds": 0.21169468499999766
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.3071395889855921,
+          "cpu_seconds": 0.29550569399999915
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.3247471029753797,
+          "cpu_seconds": 0.3121111290000016
+        },
+        "static_all": {
+          "wall_seconds": 0.4553477889858186,
+          "cpu_seconds": 0.4390215030000064
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 3500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.4145636129542254,
+          "cpu_seconds": 0.4005365059999946
+        },
+        "static_all": {
+          "wall_seconds": 0.44835594901815057,
+          "cpu_seconds": 0.4351046119999893
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.36298390600131825,
+          "cpu_seconds": 0.34869898499999863
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.30530346103478223,
+          "cpu_seconds": 0.2975253679999952
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.23711907299002632,
+          "cpu_seconds": 0.2289244520000011
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.22989969898480922,
+          "cpu_seconds": 0.2213793460000062
+        },
+        "fp32": {
+          "wall_seconds": 0.32949452701723203,
+          "cpu_seconds": 0.3170897329999889
+        },
+        "reference": {
+          "wall_seconds": 0.17113387596327811,
+          "cpu_seconds": 0.16544925499999863
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.4044159700279124,
+          "cpu_seconds": 0.3905485949999985
+        },
+        "static_input": {
+          "wall_seconds": 0.22352997196139768,
+          "cpu_seconds": 0.21490119899999627
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 4000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.3229770579491742,
+          "cpu_seconds": 0.3146594680000021
+        },
+        "reference": {
+          "wall_seconds": 0.13779523002449423,
+          "cpu_seconds": 0.13405641900000376
+        },
+        "fp32": {
+          "wall_seconds": 0.22734294296242297,
+          "cpu_seconds": 0.22090498000000025
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.18105147703317925,
+          "cpu_seconds": 0.17221855699999367
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.1678335050237365,
+          "cpu_seconds": 0.16134309499999233
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.21467889903578907,
+          "cpu_seconds": 0.2062447530000071
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.20907479600282386,
+          "cpu_seconds": 0.20153573800000402
+        },
+        "static_all": {
+          "wall_seconds": 0.28167505899909884,
+          "cpu_seconds": 0.2716530980000016
+        },
+        "static_large": {
+          "wall_seconds": 0.3374167410074733,
+          "cpu_seconds": 0.32424690300000236
+        },
+        "static_input": {
+          "wall_seconds": 0.23318186000688002,
+          "cpu_seconds": 0.22446012300000007
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 4500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.3366082959691994,
+          "cpu_seconds": 0.3247732809999917
+        },
+        "static_input": {
+          "wall_seconds": 0.24834365997230634,
+          "cpu_seconds": 0.23904283900000678
+        },
+        "static_large": {
+          "wall_seconds": 0.3533604070544243,
+          "cpu_seconds": 0.3394134280000003
+        },
+        "static_all": {
+          "wall_seconds": 0.31745177903212607,
+          "cpu_seconds": 0.3066009669999943
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1990471840254031,
+          "cpu_seconds": 0.19473326899999677
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.23117521102540195,
+          "cpu_seconds": 0.2224160030000064
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.17164132703328505,
+          "cpu_seconds": 0.16567472599999178
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.16227169299963862,
+          "cpu_seconds": 0.1571783790000012
+        },
+        "fp32": {
+          "wall_seconds": 0.27621032402385026,
+          "cpu_seconds": 0.26596596800000327
+        },
+        "reference": {
+          "wall_seconds": 0.1547304069972597,
+          "cpu_seconds": 0.1493386180000016
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 5000,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.25300810200860724,
+          "cpu_seconds": 0.2439300560000106
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.17793887399602681,
+          "cpu_seconds": 0.17119747400001017
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.18671322602313012,
+          "cpu_seconds": 0.18190745500000105
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.2803315540077165,
+          "cpu_seconds": 0.27362464499999817
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.3258863579831086,
+          "cpu_seconds": 0.31635060099999635
+        },
+        "static_all": {
+          "wall_seconds": 0.4371936050010845,
+          "cpu_seconds": 0.41967179699999235
+        },
+        "static_large": {
+          "wall_seconds": 0.4018918360234238,
+          "cpu_seconds": 0.3843931630000128
+        },
+        "static_input": {
+          "wall_seconds": 0.38997014705091715,
+          "cpu_seconds": 0.366371939000004
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.4093752999906428,
+          "cpu_seconds": 0.3948386609999943
+        },
+        "reference": {
+          "wall_seconds": 0.12595289101591334,
+          "cpu_seconds": 0.12212157099999388
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 5500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.21242283895844594,
+          "cpu_seconds": 0.20761233599999684
+        },
+        "reference": {
+          "wall_seconds": 0.125743885000702,
+          "cpu_seconds": 0.12227236200000391
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.3928233780316077,
+          "cpu_seconds": 0.3788759819999967
+        },
+        "static_input": {
+          "wall_seconds": 0.23188932100310922,
+          "cpu_seconds": 0.22451271999999278
+        },
+        "static_large": {
+          "wall_seconds": 0.2440578950336203,
+          "cpu_seconds": 0.2381304080000035
+        },
+        "static_all": {
+          "wall_seconds": 0.2642009110422805,
+          "cpu_seconds": 0.2580998510000114
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.16731970303226262,
+          "cpu_seconds": 0.16388690100001213
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.18703150504734367,
+          "cpu_seconds": 0.1823700210000112
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.18107904499629512,
+          "cpu_seconds": 0.17449537199999554
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.16284768999321386,
+          "cpu_seconds": 0.159373973000001
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 6000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.16605464200256392,
+          "cpu_seconds": 0.16170875800000317
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.22256951703457162,
+          "cpu_seconds": 0.21721951000000672
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.18317123805172741,
+          "cpu_seconds": 0.1796534030000032
+        },
+        "static_all": {
+          "wall_seconds": 0.2603881420218386,
+          "cpu_seconds": 0.25428512800000647
+        },
+        "static_large": {
+          "wall_seconds": 0.3213225139770657,
+          "cpu_seconds": 0.3124943230000099
+        },
+        "static_input": {
+          "wall_seconds": 0.2507268069894053,
+          "cpu_seconds": 0.24499099700000215
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.31807875097729266,
+          "cpu_seconds": 0.31062613000000283
+        },
+        "reference": {
+          "wall_seconds": 0.1359567100298591,
+          "cpu_seconds": 0.13313821199999154
+        },
+        "fp32": {
+          "wall_seconds": 0.2091039659571834,
+          "cpu_seconds": 0.20456795000001193
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1752786870347336,
+          "cpu_seconds": 0.17113164799999936
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 6500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.16901364899240434,
+          "cpu_seconds": 0.16506615900000554
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.14721197896869853,
+          "cpu_seconds": 0.14408506300000568
+        },
+        "fp32": {
+          "wall_seconds": 0.24003883596742526,
+          "cpu_seconds": 0.23449795200001233
+        },
+        "reference": {
+          "wall_seconds": 0.13450965599622577,
+          "cpu_seconds": 0.13038328900000806
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.36816070100758225,
+          "cpu_seconds": 0.359749579999999
+        },
+        "static_input": {
+          "wall_seconds": 0.21678237203741446,
+          "cpu_seconds": 0.21208872799999767
+        },
+        "static_large": {
+          "wall_seconds": 0.2663389550289139,
+          "cpu_seconds": 0.2608430309999932
+        },
+        "static_all": {
+          "wall_seconds": 0.28577904601115733,
+          "cpu_seconds": 0.27915031299998816
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.21016125904861838,
+          "cpu_seconds": 0.20518211899999983
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.20595329900970683,
+          "cpu_seconds": 0.19985642099999268
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 7000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.24981704796664417,
+          "cpu_seconds": 0.24184297999998705
+        },
+        "static_all": {
+          "wall_seconds": 0.33602831402095035,
+          "cpu_seconds": 0.32631030599999633
+        },
+        "static_large": {
+          "wall_seconds": 0.3158705569803715,
+          "cpu_seconds": 0.30554450000001054
+        },
+        "static_input": {
+          "wall_seconds": 0.2926256689825095,
+          "cpu_seconds": 0.28444824600001084
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.5482711690128781,
+          "cpu_seconds": 0.5256077169999998
+        },
+        "reference": {
+          "wall_seconds": 0.1618279209942557,
+          "cpu_seconds": 0.15823197599999617
+        },
+        "fp32": {
+          "wall_seconds": 0.28628889098763466,
+          "cpu_seconds": 0.27664424799999665
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.20268441998632625,
+          "cpu_seconds": 0.19652803099999971
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.17185731802601367,
+          "cpu_seconds": 0.16773581400001092
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.19663426600163803,
+          "cpu_seconds": 0.19228278100000296
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 7500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1984001089585945,
+          "cpu_seconds": 0.19424021199999686
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.2086017259862274,
+          "cpu_seconds": 0.20381593299998713
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.18329506798181683,
+          "cpu_seconds": 0.17677231099999346
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.16854062402853742,
+          "cpu_seconds": 0.16456333200000017
+        },
+        "fp32": {
+          "wall_seconds": 0.24946966400602832,
+          "cpu_seconds": 0.24365590600000075
+        },
+        "reference": {
+          "wall_seconds": 0.19108860503183678,
+          "cpu_seconds": 0.1862302239999991
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.3661460490548052,
+          "cpu_seconds": 0.3577639279999971
+        },
+        "static_input": {
+          "wall_seconds": 0.18527367297792807,
+          "cpu_seconds": 0.18158342499999947
+        },
+        "static_large": {
+          "wall_seconds": 0.2671024019946344,
+          "cpu_seconds": 0.26105983000000776
+        },
+        "static_all": {
+          "wall_seconds": 0.2959582150215283,
+          "cpu_seconds": 0.28755003000000556
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 8000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.276340764015913,
+          "cpu_seconds": 0.26535849100000064
+        },
+        "static_input": {
+          "wall_seconds": 0.20397508196765557,
+          "cpu_seconds": 0.19943774800000824
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.38916744402376935,
+          "cpu_seconds": 0.37964995400000134
+        },
+        "reference": {
+          "wall_seconds": 0.17702866095351055,
+          "cpu_seconds": 0.17296108399999355
+        },
+        "fp32": {
+          "wall_seconds": 0.29184207500657067,
+          "cpu_seconds": 0.28534767899999736
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.19971425301628187,
+          "cpu_seconds": 0.19458905500000867
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.1730910650221631,
+          "cpu_seconds": 0.16957993399999793
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.20612926199100912,
+          "cpu_seconds": 0.20132087300000023
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.22737197304377332,
+          "cpu_seconds": 0.22127168599999436
+        },
+        "static_all": {
+          "wall_seconds": 0.2951286709867418,
+          "cpu_seconds": 0.28765811399999563
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 8500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.2822638369980268,
+          "cpu_seconds": 0.2731750760000011
+        },
+        "static_all": {
+          "wall_seconds": 0.27348342299228534,
+          "cpu_seconds": 0.267457080000014
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.22901693102903664,
+          "cpu_seconds": 0.22241368200000977
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1862769479630515,
+          "cpu_seconds": 0.18257881399999576
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.18346376897534356,
+          "cpu_seconds": 0.17899148600000103
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.2018664909992367,
+          "cpu_seconds": 0.1974800809999948
+        },
+        "fp32": {
+          "wall_seconds": 0.3015177210327238,
+          "cpu_seconds": 0.2916831249999916
+        },
+        "reference": {
+          "wall_seconds": 0.23307139199459925,
+          "cpu_seconds": 0.21814442500000553
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.5303073640097864,
+          "cpu_seconds": 0.5060789380000017
+        },
+        "static_input": {
+          "wall_seconds": 0.2767306450405158,
+          "cpu_seconds": 0.26695277199999623
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 9000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.4001697149942629,
+          "cpu_seconds": 0.3833879239999902
+        },
+        "reference": {
+          "wall_seconds": 0.16206517803948373,
+          "cpu_seconds": 0.1554175260000079
+        },
+        "fp32": {
+          "wall_seconds": 0.24983103200793266,
+          "cpu_seconds": 0.2402949490000026
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.15885963500477374,
+          "cpu_seconds": 0.1526369390000042
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.14792559103807434,
+          "cpu_seconds": 0.14422567699999433
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.19773913599783555,
+          "cpu_seconds": 0.19282997599999874
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.22639083297690377,
+          "cpu_seconds": 0.21650211300000421
+        },
+        "static_all": {
+          "wall_seconds": 0.2833211550023407,
+          "cpu_seconds": 0.27460861000000136
+        },
+        "static_large": {
+          "wall_seconds": 0.3364697669749148,
+          "cpu_seconds": 0.3218228540000041
+        },
+        "static_input": {
+          "wall_seconds": 0.26837130897911265,
+          "cpu_seconds": 0.2599847589999911
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 9500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.3155927230254747,
+          "cpu_seconds": 0.3071510090000089
+        },
+        "static_input": {
+          "wall_seconds": 0.32813459099270403,
+          "cpu_seconds": 0.3176825010000073
+        },
+        "static_large": {
+          "wall_seconds": 0.41551232198253274,
+          "cpu_seconds": 0.4011825599999952
+        },
+        "static_all": {
+          "wall_seconds": 0.34242091403575614,
+          "cpu_seconds": 0.33171650600000646
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.19334905198775232,
+          "cpu_seconds": 0.18877882499999998
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.19923798798117787,
+          "cpu_seconds": 0.19497752099999843
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.13947839802131057,
+          "cpu_seconds": 0.1366087159999978
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.14447960699908435,
+          "cpu_seconds": 0.1412752060000031
+        },
+        "fp32": {
+          "wall_seconds": 0.22257712099235505,
+          "cpu_seconds": 0.21719856299999662
+        },
+        "reference": {
+          "wall_seconds": 0.11944742896594107,
+          "cpu_seconds": 0.11699775000001011
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 10000,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.19568549597170204,
+          "cpu_seconds": 0.19092100800000367
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.15243378898594528,
+          "cpu_seconds": 0.14928759700001137
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.16621402703458443,
+          "cpu_seconds": 0.1619902399999944
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.19511268503265455,
+          "cpu_seconds": 0.18983571799999766
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.17925453500356525,
+          "cpu_seconds": 0.1752836640000055
+        },
+        "static_all": {
+          "wall_seconds": 0.26167427899781615,
+          "cpu_seconds": 0.25553713600000094
+        },
+        "static_large": {
+          "wall_seconds": 0.24402330099837855,
+          "cpu_seconds": 0.23919445100000303
+        },
+        "static_input": {
+          "wall_seconds": 0.18476158095290884,
+          "cpu_seconds": 0.1802893299999937
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.3338100889814086,
+          "cpu_seconds": 0.3249099940000093
+        },
+        "reference": {
+          "wall_seconds": 0.10833283001556993,
+          "cpu_seconds": 0.10585873899999854
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 10500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.21827414800645784,
+          "cpu_seconds": 0.2131397250000049
+        },
+        "reference": {
+          "wall_seconds": 0.14158521499484777,
+          "cpu_seconds": 0.13832577499999843
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.26351453800452873,
+          "cpu_seconds": 0.25781045799999447
+        },
+        "static_input": {
+          "wall_seconds": 0.16957870399346575,
+          "cpu_seconds": 0.164627897999992
+        },
+        "static_large": {
+          "wall_seconds": 0.3152259619673714,
+          "cpu_seconds": 0.3021580369999981
+        },
+        "static_all": {
+          "wall_seconds": 0.3011300190119073,
+          "cpu_seconds": 0.29168526499999814
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1985594630241394,
+          "cpu_seconds": 0.19295071499999494
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.16468464100034907,
+          "cpu_seconds": 0.15955511100000308
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.16262031201040372,
+          "cpu_seconds": 0.15704929000000334
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.157343327999115,
+          "cpu_seconds": 0.1519445750000017
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 11000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.14529312500962988,
+          "cpu_seconds": 0.14107408200000293
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.17161254002712667,
+          "cpu_seconds": 0.16670755500000212
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.17645321495365351,
+          "cpu_seconds": 0.1719873320000005
+        },
+        "static_all": {
+          "wall_seconds": 0.37314198800595477,
+          "cpu_seconds": 0.3609787749999924
+        },
+        "static_large": {
+          "wall_seconds": 0.30032257799757645,
+          "cpu_seconds": 0.2915921929999996
+        },
+        "static_input": {
+          "wall_seconds": 0.23868402797961608,
+          "cpu_seconds": 0.22918571700000712
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.3691972630331293,
+          "cpu_seconds": 0.35401456499999995
+        },
+        "reference": {
+          "wall_seconds": 0.1434385680477135,
+          "cpu_seconds": 0.13951249299999802
+        },
+        "fp32": {
+          "wall_seconds": 0.26948471600189805,
+          "cpu_seconds": 0.2627041960000014
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.15086881403112784,
+          "cpu_seconds": 0.14773993500000415
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 11500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.14210911805275828,
+          "cpu_seconds": 0.13965524399999651
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.16015142801916227,
+          "cpu_seconds": 0.15552071899999476
+        },
+        "fp32": {
+          "wall_seconds": 0.2709944149828516,
+          "cpu_seconds": 0.26403408699999886
+        },
+        "reference": {
+          "wall_seconds": 0.1393310860148631,
+          "cpu_seconds": 0.1354626530000047
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.2814951300388202,
+          "cpu_seconds": 0.27491604499999767
+        },
+        "static_input": {
+          "wall_seconds": 0.22597666300134733,
+          "cpu_seconds": 0.21932505799999547
+        },
+        "static_large": {
+          "wall_seconds": 0.23060927301412448,
+          "cpu_seconds": 0.2231020930000085
+        },
+        "static_all": {
+          "wall_seconds": 0.22076173301320523,
+          "cpu_seconds": 0.21614091300000382
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.16378638200694695,
+          "cpu_seconds": 0.15931071100000338
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.26692748203640804,
+          "cpu_seconds": 0.25881787000000145
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 12000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.18137642100919038,
+          "cpu_seconds": 0.17664078800000027
+        },
+        "static_all": {
+          "wall_seconds": 0.23141239903634414,
+          "cpu_seconds": 0.22508217099999683
+        },
+        "static_large": {
+          "wall_seconds": 0.21945340296952054,
+          "cpu_seconds": 0.2135795649999892
+        },
+        "static_input": {
+          "wall_seconds": 0.1506437649950385,
+          "cpu_seconds": 0.14697267400001124
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.22754090698435903,
+          "cpu_seconds": 0.21999973399999817
+        },
+        "reference": {
+          "wall_seconds": 0.14384210697608069,
+          "cpu_seconds": 0.13846635699999865
+        },
+        "fp32": {
+          "wall_seconds": 0.3044006139971316,
+          "cpu_seconds": 0.29201458100000366
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1513988440274261,
+          "cpu_seconds": 0.14751742299999648
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.16636177600594237,
+          "cpu_seconds": 0.16276594200000716
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.2399029160151258,
+          "cpu_seconds": 0.23340741599999149
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 12500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.28233219601679593,
+          "cpu_seconds": 0.2715159669999849
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.2145352740189992,
+          "cpu_seconds": 0.2101429029999906
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.18707282695686445,
+          "cpu_seconds": 0.18210007499999392
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.2036949400207959,
+          "cpu_seconds": 0.1970975289999899
+        },
+        "fp32": {
+          "wall_seconds": 0.2509636700269766,
+          "cpu_seconds": 0.24485053200001516
+        },
+        "reference": {
+          "wall_seconds": 0.14111068000784144,
+          "cpu_seconds": 0.137566803999988
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.422799389983993,
+          "cpu_seconds": 0.4121605570000213
+        },
+        "static_input": {
+          "wall_seconds": 0.2521826039883308,
+          "cpu_seconds": 0.24481684200000586
+        },
+        "static_large": {
+          "wall_seconds": 0.36523186502745375,
+          "cpu_seconds": 0.34990402500000073
+        },
+        "static_all": {
+          "wall_seconds": 0.36084794299677014,
+          "cpu_seconds": 0.3485731769999916
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 13000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.4789028869709,
+          "cpu_seconds": 0.46363946400001055
+        },
+        "static_input": {
+          "wall_seconds": 0.5078737720032223,
+          "cpu_seconds": 0.49144594100002337
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.6071945470175706,
+          "cpu_seconds": 0.5870861150000053
+        },
+        "reference": {
+          "wall_seconds": 0.15534606896108016,
+          "cpu_seconds": 0.1511102009999945
+        },
+        "fp32": {
+          "wall_seconds": 0.14678598300088197,
+          "cpu_seconds": 0.144486631999996
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11018364003393799,
+          "cpu_seconds": 0.10867245800000092
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10261915699811652,
+          "cpu_seconds": 0.1014540750000208
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11366257001645863,
+          "cpu_seconds": 0.11231970200000774
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11669555597472936,
+          "cpu_seconds": 0.11509654100001399
+        },
+        "static_all": {
+          "wall_seconds": 0.1670309360488318,
+          "cpu_seconds": 0.16478178099998786
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 13500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.13694623101036996,
+          "cpu_seconds": 0.13538280899999222
+        },
+        "static_all": {
+          "wall_seconds": 0.14205915498314425,
+          "cpu_seconds": 0.14011066199998368
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.10619497898733243,
+          "cpu_seconds": 0.10501993899998752
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11055947898421437,
+          "cpu_seconds": 0.10921727999999575
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09544032497797161,
+          "cpu_seconds": 0.09444198599999254
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.0904890579986386,
+          "cpu_seconds": 0.08941807499999754
+        },
+        "fp32": {
+          "wall_seconds": 0.10493062500609085,
+          "cpu_seconds": 0.1035392409999929
+        },
+        "reference": {
+          "wall_seconds": 0.07404753897571936,
+          "cpu_seconds": 0.07295002500001146
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.13723330397624522,
+          "cpu_seconds": 0.1354475290000039
+        },
+        "static_input": {
+          "wall_seconds": 0.0974262019735761,
+          "cpu_seconds": 0.09612073099998497
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 14000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.13321027101483196,
+          "cpu_seconds": 0.13078490999998849
+        },
+        "reference": {
+          "wall_seconds": 0.07206302700797096,
+          "cpu_seconds": 0.07113950499999078
+        },
+        "fp32": {
+          "wall_seconds": 0.10311818501213565,
+          "cpu_seconds": 0.10200751399997898
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10028168698772788,
+          "cpu_seconds": 0.0992035560000204
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10227492399280891,
+          "cpu_seconds": 0.10120685300000787
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10817952500656247,
+          "cpu_seconds": 0.10693324900000789
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.10219022602541372,
+          "cpu_seconds": 0.10099348900001814
+        },
+        "static_all": {
+          "wall_seconds": 0.13772453099954873,
+          "cpu_seconds": 0.13637027999999418
+        },
+        "static_large": {
+          "wall_seconds": 0.14302225201390684,
+          "cpu_seconds": 0.14126846299998874
+        },
+        "static_input": {
+          "wall_seconds": 0.09119307703804225,
+          "cpu_seconds": 0.09035611300001278
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 14500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.12086218799231574,
+          "cpu_seconds": 0.11951897299999814
+        },
+        "static_input": {
+          "wall_seconds": 0.09350302198436111,
+          "cpu_seconds": 0.09248335699999188
+        },
+        "static_large": {
+          "wall_seconds": 0.12719293200643733,
+          "cpu_seconds": 0.12601130699999885
+        },
+        "static_all": {
+          "wall_seconds": 0.1352488020202145,
+          "cpu_seconds": 0.13392514900002084
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09920037497067824,
+          "cpu_seconds": 0.09774370100001306
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.09135176002746448,
+          "cpu_seconds": 0.0903438149999829
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09329875401454046,
+          "cpu_seconds": 0.09198736300001542
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10226468200562522,
+          "cpu_seconds": 0.1002122609999958
+        },
+        "fp32": {
+          "wall_seconds": 0.108240919013042,
+          "cpu_seconds": 0.10696004400000447
+        },
+        "reference": {
+          "wall_seconds": 0.07163796498207375,
+          "cpu_seconds": 0.0707995589999939
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 15000,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.10444400203414261,
+          "cpu_seconds": 0.10324506500001007
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09497304202523082,
+          "cpu_seconds": 0.093951345999983
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09315116697689518,
+          "cpu_seconds": 0.09215305200001467
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10570240998640656,
+          "cpu_seconds": 0.10429214500001649
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.10725527995964512,
+          "cpu_seconds": 0.10589709699999617
+        },
+        "static_all": {
+          "wall_seconds": 0.17481909302296117,
+          "cpu_seconds": 0.1721115320000024
+        },
+        "static_large": {
+          "wall_seconds": 0.1579474449972622,
+          "cpu_seconds": 0.15563751299998785
+        },
+        "static_input": {
+          "wall_seconds": 0.10701153305126354,
+          "cpu_seconds": 0.10551618100001292
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.18816429999424145,
+          "cpu_seconds": 0.1840688519999958
+        },
+        "reference": {
+          "wall_seconds": 0.07980404503177851,
+          "cpu_seconds": 0.07823012800000129
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 15500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.11687361099757254,
+          "cpu_seconds": 0.11450067799998465
+        },
+        "reference": {
+          "wall_seconds": 0.07814112096093595,
+          "cpu_seconds": 0.07610254300001884
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.15381182497367263,
+          "cpu_seconds": 0.1502877420000175
+        },
+        "static_input": {
+          "wall_seconds": 0.11513440200360492,
+          "cpu_seconds": 0.1117837730000133
+        },
+        "static_large": {
+          "wall_seconds": 0.1608509340439923,
+          "cpu_seconds": 0.15677768599999808
+        },
+        "static_all": {
+          "wall_seconds": 0.16982551600085571,
+          "cpu_seconds": 0.1656247310000083
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11658989201532677,
+          "cpu_seconds": 0.11373948300001757
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11242394504370168,
+          "cpu_seconds": 0.10978970700000446
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09802776901051402,
+          "cpu_seconds": 0.09585497500000884
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09981915302341804,
+          "cpu_seconds": 0.09750380500000233
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 16000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.09874192002462223,
+          "cpu_seconds": 0.09666482299999757
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.17282993695698678,
+          "cpu_seconds": 0.16784620199999267
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.3071223419974558,
+          "cpu_seconds": 0.3004703699999993
+        },
+        "static_all": {
+          "wall_seconds": 0.20806652802275494,
+          "cpu_seconds": 0.20386556799999767
+        },
+        "static_large": {
+          "wall_seconds": 0.570342225022614,
+          "cpu_seconds": 0.5488726780000093
+        },
+        "static_input": {
+          "wall_seconds": 0.25057154503883794,
+          "cpu_seconds": 0.2429707809999968
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.3623099619871937,
+          "cpu_seconds": 0.3488688829999944
+        },
+        "reference": {
+          "wall_seconds": 0.13947488099802285,
+          "cpu_seconds": 0.13630403700000215
+        },
+        "fp32": {
+          "wall_seconds": 0.13932113198097795,
+          "cpu_seconds": 0.13744292699999505
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.18051597999874502,
+          "cpu_seconds": 0.17393332899999336
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 16500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.1292805440025404,
+          "cpu_seconds": 0.1252566320000028
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1115806499728933,
+          "cpu_seconds": 0.1091281910000248
+        },
+        "fp32": {
+          "wall_seconds": 0.12013593502342701,
+          "cpu_seconds": 0.11844909900000289
+        },
+        "reference": {
+          "wall_seconds": 0.10508320899680257,
+          "cpu_seconds": 0.10330635599999027
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.24619688600068912,
+          "cpu_seconds": 0.24145570700000007
+        },
+        "static_input": {
+          "wall_seconds": 0.13761104200966656,
+          "cpu_seconds": 0.13512783900000613
+        },
+        "static_large": {
+          "wall_seconds": 0.1565863189753145,
+          "cpu_seconds": 0.15494654200000468
+        },
+        "static_all": {
+          "wall_seconds": 0.1466363159706816,
+          "cpu_seconds": 0.1444359019999979
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09361982997506857,
+          "cpu_seconds": 0.09254211300000748
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.0928293940378353,
+          "cpu_seconds": 0.0914375600000028
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 17000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09082661295542493,
+          "cpu_seconds": 0.09007399600000099
+        },
+        "static_all": {
+          "wall_seconds": 0.13284428999759257,
+          "cpu_seconds": 0.13171782699998857
+        },
+        "static_large": {
+          "wall_seconds": 0.12887563795084134,
+          "cpu_seconds": 0.12693923000000495
+        },
+        "static_input": {
+          "wall_seconds": 0.08695834304671735,
+          "cpu_seconds": 0.08629281100002117
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1142602419713512,
+          "cpu_seconds": 0.11328051699999264
+        },
+        "reference": {
+          "wall_seconds": 0.0674824079615064,
+          "cpu_seconds": 0.06612987599999087
+        },
+        "fp32": {
+          "wall_seconds": 0.0989321669912897,
+          "cpu_seconds": 0.09722103999999376
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09396683896193281,
+          "cpu_seconds": 0.09313793299997997
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09544705500593409,
+          "cpu_seconds": 0.09400536500001522
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10604593600146472,
+          "cpu_seconds": 0.10407825699999762
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 17500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.10774104995653033,
+          "cpu_seconds": 0.1054462750000198
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11530881497310475,
+          "cpu_seconds": 0.11281868300000042
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10427345801144838,
+          "cpu_seconds": 0.10230632799999739
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09882958099478856,
+          "cpu_seconds": 0.09790366400000039
+        },
+        "fp32": {
+          "wall_seconds": 0.10706281696911901,
+          "cpu_seconds": 0.10610606800000255
+        },
+        "reference": {
+          "wall_seconds": 0.07055333198513836,
+          "cpu_seconds": 0.069925373000018
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.13178807095391676,
+          "cpu_seconds": 0.130318367000001
+        },
+        "static_input": {
+          "wall_seconds": 0.09715199400670826,
+          "cpu_seconds": 0.09627546199999415
+        },
+        "static_large": {
+          "wall_seconds": 0.13167073501972482,
+          "cpu_seconds": 0.13050728099997855
+        },
+        "static_all": {
+          "wall_seconds": 0.13261868699919432,
+          "cpu_seconds": 0.13141928799998936
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 18000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.12442120403284207,
+          "cpu_seconds": 0.12326719199998593
+        },
+        "static_input": {
+          "wall_seconds": 0.09220508101861924,
+          "cpu_seconds": 0.09135742000000846
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.12505561497528106,
+          "cpu_seconds": 0.12354738199999815
+        },
+        "reference": {
+          "wall_seconds": 0.07448592002037913,
+          "cpu_seconds": 0.07319811200000004
+        },
+        "fp32": {
+          "wall_seconds": 0.09818999003618956,
+          "cpu_seconds": 0.09721890099999086
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.0852738679968752,
+          "cpu_seconds": 0.0843842289999941
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.08853689295938239,
+          "cpu_seconds": 0.08717742900000758
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.0891951760277152,
+          "cpu_seconds": 0.08814760399999955
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.08393100096145645,
+          "cpu_seconds": 0.08315780800000994
+        },
+        "static_all": {
+          "wall_seconds": 0.12324983801227063,
+          "cpu_seconds": 0.12201406299999462
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 18500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.12014917196938768,
+          "cpu_seconds": 0.11917718000000832
+        },
+        "static_all": {
+          "wall_seconds": 0.13287147600203753,
+          "cpu_seconds": 0.13096869399998923
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.08855701697757468,
+          "cpu_seconds": 0.08719646299999795
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.08878588298102841,
+          "cpu_seconds": 0.08805727000000729
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.08817050699144602,
+          "cpu_seconds": 0.0871551850000003
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.08526399097172543,
+          "cpu_seconds": 0.0844527110000115
+        },
+        "fp32": {
+          "wall_seconds": 0.09377406997373328,
+          "cpu_seconds": 0.09232533700000545
+        },
+        "reference": {
+          "wall_seconds": 0.06158041104208678,
+          "cpu_seconds": 0.06107051600000091
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.11908665299415588,
+          "cpu_seconds": 0.11733057799997937
+        },
+        "static_input": {
+          "wall_seconds": 0.09896225202828646,
+          "cpu_seconds": 0.09696612700000173
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 19000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.14034619799349457,
+          "cpu_seconds": 0.13734415899997998
+        },
+        "reference": {
+          "wall_seconds": 0.07188955199671909,
+          "cpu_seconds": 0.07067173799998727
+        },
+        "fp32": {
+          "wall_seconds": 0.10400819702772424,
+          "cpu_seconds": 0.10275737800000684
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10001780098536983,
+          "cpu_seconds": 0.09837133700000322
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10295215499354526,
+          "cpu_seconds": 0.10120039800000313
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10567091702250764,
+          "cpu_seconds": 0.10442244000000755
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.10084354801801965,
+          "cpu_seconds": 0.099566225999979
+        },
+        "static_all": {
+          "wall_seconds": 0.15579170500859618,
+          "cpu_seconds": 0.15411046200000555
+        },
+        "static_large": {
+          "wall_seconds": 0.2419784909579903,
+          "cpu_seconds": 0.23290712700000427
+        },
+        "static_input": {
+          "wall_seconds": 0.1516338560031727,
+          "cpu_seconds": 0.1441769479999948
+        }
+      }
+    },
+    {
+      "group": 0,
+      "start": 19500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.39579805196262896,
+          "cpu_seconds": 0.3695910769999955
+        },
+        "static_input": {
+          "wall_seconds": 0.17527365201385692,
+          "cpu_seconds": 0.16937342700001068
+        },
+        "static_large": {
+          "wall_seconds": 0.2784382500103675,
+          "cpu_seconds": 0.26676718999999594
+        },
+        "static_all": {
+          "wall_seconds": 0.2477757100132294,
+          "cpu_seconds": 0.23882523400001787
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.17959467496257275,
+          "cpu_seconds": 0.17364672499999756
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.24427849397761747,
+          "cpu_seconds": 0.23604206199999567
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.20883083203807473,
+          "cpu_seconds": 0.19547175900001434
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.20290074701188132,
+          "cpu_seconds": 0.19404911200001607
+        },
+        "fp32": {
+          "wall_seconds": 0.16349308303324506,
+          "cpu_seconds": 0.15828565700002173
+        },
+        "reference": {
+          "wall_seconds": 0.1081101669697091,
+          "cpu_seconds": 0.10450943799997958
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 0,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.2116986140026711,
+          "cpu_seconds": 0.20471513800001162
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11564014898613095,
+          "cpu_seconds": 0.11423309899998912
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.12312549503985792,
+          "cpu_seconds": 0.12041757599999414
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11840866500278935,
+          "cpu_seconds": 0.11664664099998845
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.15100071002962068,
+          "cpu_seconds": 0.1470053810000138
+        },
+        "static_all": {
+          "wall_seconds": 0.20367203204659745,
+          "cpu_seconds": 0.1998273099999892
+        },
+        "static_large": {
+          "wall_seconds": 0.21153776702703908,
+          "cpu_seconds": 0.20587714699999538
+        },
+        "static_input": {
+          "wall_seconds": 0.182785298966337,
+          "cpu_seconds": 0.17902529099998787
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.2163831409998238,
+          "cpu_seconds": 0.21212143599998967
+        },
+        "reference": {
+          "wall_seconds": 0.08407503296621144,
+          "cpu_seconds": 0.08250992000000679
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.10946861695265397,
+          "cpu_seconds": 0.1078337220000094
+        },
+        "reference": {
+          "wall_seconds": 0.07300065201707184,
+          "cpu_seconds": 0.07223318499998754
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14991688198642805,
+          "cpu_seconds": 0.14820121700000755
+        },
+        "static_input": {
+          "wall_seconds": 0.10214399598771706,
+          "cpu_seconds": 0.10122574900000814
+        },
+        "static_large": {
+          "wall_seconds": 0.1582705740001984,
+          "cpu_seconds": 0.15494863700001815
+        },
+        "static_all": {
+          "wall_seconds": 0.14495102502405643,
+          "cpu_seconds": 0.14352625999998736
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09390084398910403,
+          "cpu_seconds": 0.09269721100000083
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.09154249302810058,
+          "cpu_seconds": 0.09078879399999096
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.08832693099975586,
+          "cpu_seconds": 0.08720505099998377
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09294130298076198,
+          "cpu_seconds": 0.0914852079999946
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 1000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.08500082499813288,
+          "cpu_seconds": 0.08434822499998518
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.0869389190338552,
+          "cpu_seconds": 0.086135650999978
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.0869391710148193,
+          "cpu_seconds": 0.08620444299998553
+        },
+        "static_all": {
+          "wall_seconds": 0.14760959905106574,
+          "cpu_seconds": 0.14347484099999974
+        },
+        "static_large": {
+          "wall_seconds": 0.13899718300672248,
+          "cpu_seconds": 0.1353865019999887
+        },
+        "static_input": {
+          "wall_seconds": 0.10480268497485667,
+          "cpu_seconds": 0.10195233100000678
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.5066106410231441,
+          "cpu_seconds": 0.49180520999999544
+        },
+        "reference": {
+          "wall_seconds": 0.09785320702940226,
+          "cpu_seconds": 0.09655749699999205
+        },
+        "fp32": {
+          "wall_seconds": 0.15814289299305528,
+          "cpu_seconds": 0.15557002799999964
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.12207030295394361,
+          "cpu_seconds": 0.12043634399998382
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 1500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.10565121698891744,
+          "cpu_seconds": 0.10448049900000456
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09766513097565621,
+          "cpu_seconds": 0.09680777299999477
+        },
+        "fp32": {
+          "wall_seconds": 0.09799882199149579,
+          "cpu_seconds": 0.09706933199998957
+        },
+        "reference": {
+          "wall_seconds": 0.07925979100400582,
+          "cpu_seconds": 0.07764215700001387
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.15548659500200301,
+          "cpu_seconds": 0.15139830300000767
+        },
+        "static_input": {
+          "wall_seconds": 0.10760502697667107,
+          "cpu_seconds": 0.10520386400000348
+        },
+        "static_large": {
+          "wall_seconds": 0.15805171796819195,
+          "cpu_seconds": 0.1549996869999859
+        },
+        "static_all": {
+          "wall_seconds": 0.19492786895716563,
+          "cpu_seconds": 0.1913355559999843
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.13732925802469254,
+          "cpu_seconds": 0.13521792399998844
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1469901530072093,
+          "cpu_seconds": 0.14448726900002384
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 2000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11997793900081888,
+          "cpu_seconds": 0.11752906300000632
+        },
+        "static_all": {
+          "wall_seconds": 0.15461850602878258,
+          "cpu_seconds": 0.15260165000000825
+        },
+        "static_large": {
+          "wall_seconds": 0.1368766810046509,
+          "cpu_seconds": 0.13555054400001154
+        },
+        "static_input": {
+          "wall_seconds": 0.09301942802267149,
+          "cpu_seconds": 0.0922225669999932
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.15154089900897816,
+          "cpu_seconds": 0.1491790230000163
+        },
+        "reference": {
+          "wall_seconds": 0.08260452997637913,
+          "cpu_seconds": 0.08158256400000141
+        },
+        "fp32": {
+          "wall_seconds": 0.15528391196858138,
+          "cpu_seconds": 0.15285122299999898
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11997519299620762,
+          "cpu_seconds": 0.1181912589999854
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09874635998858139,
+          "cpu_seconds": 0.09749866199999246
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.09822215000167489,
+          "cpu_seconds": 0.09640854299999546
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 2500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09352736797882244,
+          "cpu_seconds": 0.09280435900001294
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.09368503402220085,
+          "cpu_seconds": 0.0927654289999964
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.08965045498916879,
+          "cpu_seconds": 0.08877378200000408
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.08775398001307622,
+          "cpu_seconds": 0.08709490800001163
+        },
+        "fp32": {
+          "wall_seconds": 0.11802851903485134,
+          "cpu_seconds": 0.11544533800000067
+        },
+        "reference": {
+          "wall_seconds": 0.07089204801013693,
+          "cpu_seconds": 0.07026058499999976
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.11895475198980421,
+          "cpu_seconds": 0.11791004299999486
+        },
+        "static_input": {
+          "wall_seconds": 0.08877008000854403,
+          "cpu_seconds": 0.08791183100001376
+        },
+        "static_large": {
+          "wall_seconds": 0.13204369397135451,
+          "cpu_seconds": 0.13086004600000933
+        },
+        "static_all": {
+          "wall_seconds": 0.13691390899475664,
+          "cpu_seconds": 0.13508608300000446
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 3000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.13144019100582227,
+          "cpu_seconds": 0.1301076519999924
+        },
+        "static_input": {
+          "wall_seconds": 0.09447166003519669,
+          "cpu_seconds": 0.09296479600001817
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.11548500403296202,
+          "cpu_seconds": 0.114392166000016
+        },
+        "reference": {
+          "wall_seconds": 0.07928867300506681,
+          "cpu_seconds": 0.07753899799999431
+        },
+        "fp32": {
+          "wall_seconds": 0.11729815200669691,
+          "cpu_seconds": 0.11539307099999974
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11496372398687527,
+          "cpu_seconds": 0.11195334500001763
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.11801835900405422,
+          "cpu_seconds": 0.11590155400000413
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11096356296911836,
+          "cpu_seconds": 0.10916442000001325
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.10621202399488539,
+          "cpu_seconds": 0.10417023900001254
+        },
+        "static_all": {
+          "wall_seconds": 0.15337358397664502,
+          "cpu_seconds": 0.14944521799998256
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 3500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.13675324997166172,
+          "cpu_seconds": 0.13454492799999684
+        },
+        "static_all": {
+          "wall_seconds": 0.14208964898716658,
+          "cpu_seconds": 0.13944732999999587
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09225973597494885,
+          "cpu_seconds": 0.09105385500001262
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.09709147299872711,
+          "cpu_seconds": 0.09477455900000109
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.11287368199555203,
+          "cpu_seconds": 0.10894444900000622
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.13977622298989445,
+          "cpu_seconds": 0.13593468100000905
+        },
+        "fp32": {
+          "wall_seconds": 0.15061990200774744,
+          "cpu_seconds": 0.14636772700001188
+        },
+        "reference": {
+          "wall_seconds": 0.0908863460063003,
+          "cpu_seconds": 0.08857342300001392
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14656750595895573,
+          "cpu_seconds": 0.14368479199998774
+        },
+        "static_input": {
+          "wall_seconds": 0.11275182297686115,
+          "cpu_seconds": 0.11006663800000638
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 4000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.26994671201100573,
+          "cpu_seconds": 0.26017253700001675
+        },
+        "reference": {
+          "wall_seconds": 0.1369480669964105,
+          "cpu_seconds": 0.13084889199998884
+        },
+        "fp32": {
+          "wall_seconds": 0.12605920003261417,
+          "cpu_seconds": 0.12307626899999491
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10308280802564695,
+          "cpu_seconds": 0.10123075299998163
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.0971300009987317,
+          "cpu_seconds": 0.0951474160000032
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10193313099443913,
+          "cpu_seconds": 0.09978785799998491
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09338028397178277,
+          "cpu_seconds": 0.09225955400000885
+        },
+        "static_all": {
+          "wall_seconds": 0.1577399400412105,
+          "cpu_seconds": 0.15302452100002029
+        },
+        "static_large": {
+          "wall_seconds": 0.1485971639631316,
+          "cpu_seconds": 0.14637793599999327
+        },
+        "static_input": {
+          "wall_seconds": 0.10193036799319088,
+          "cpu_seconds": 0.10094880599999101
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 4500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.1619966799626127,
+          "cpu_seconds": 0.1587864250000166
+        },
+        "static_input": {
+          "wall_seconds": 0.15597562998300418,
+          "cpu_seconds": 0.15066195900001844
+        },
+        "static_large": {
+          "wall_seconds": 0.22818204894429073,
+          "cpu_seconds": 0.22446445399998538
+        },
+        "static_all": {
+          "wall_seconds": 0.1600321099977009,
+          "cpu_seconds": 0.1564531759999852
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12764530000276864,
+          "cpu_seconds": 0.12354974199999447
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.14712242799578235,
+          "cpu_seconds": 0.14196295799999348
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.11203530401689932,
+          "cpu_seconds": 0.10997668699999963
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11011010402580723,
+          "cpu_seconds": 0.10844915599997762
+        },
+        "fp32": {
+          "wall_seconds": 0.11380206904141232,
+          "cpu_seconds": 0.11186806300000285
+        },
+        "reference": {
+          "wall_seconds": 0.07745023001916707,
+          "cpu_seconds": 0.07616121899999939
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 5000,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.11400451505323872,
+          "cpu_seconds": 0.11250792600000636
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10975204297574237,
+          "cpu_seconds": 0.10778517600002147
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.1610898989601992,
+          "cpu_seconds": 0.1573607170000173
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.13028882798971608,
+          "cpu_seconds": 0.128464632999993
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.14182787598110735,
+          "cpu_seconds": 0.1393793440000195
+        },
+        "static_all": {
+          "wall_seconds": 0.18675432004965842,
+          "cpu_seconds": 0.18414811100001316
+        },
+        "static_large": {
+          "wall_seconds": 0.15858844097238034,
+          "cpu_seconds": 0.15534060600000998
+        },
+        "static_input": {
+          "wall_seconds": 0.10523694194853306,
+          "cpu_seconds": 0.10424468899998374
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1399283169885166,
+          "cpu_seconds": 0.13839316299998927
+        },
+        "reference": {
+          "wall_seconds": 0.09844200202496722,
+          "cpu_seconds": 0.0956770640000002
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 5500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.3227521969820373,
+          "cpu_seconds": 0.3181808010000111
+        },
+        "reference": {
+          "wall_seconds": 0.24626625899691135,
+          "cpu_seconds": 0.24466511400001423
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.6234126259805635,
+          "cpu_seconds": 0.6071069950000094
+        },
+        "static_input": {
+          "wall_seconds": 0.3567573339678347,
+          "cpu_seconds": 0.3536797449999938
+        },
+        "static_large": {
+          "wall_seconds": 0.5016778639983386,
+          "cpu_seconds": 0.4976332279999838
+        },
+        "static_all": {
+          "wall_seconds": 0.47652537596877664,
+          "cpu_seconds": 0.46804288399999905
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.2334464939776808,
+          "cpu_seconds": 0.22531479799999943
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.25060997798573226,
+          "cpu_seconds": 0.24359708100001853
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.22982059000059962,
+          "cpu_seconds": 0.221860587000009
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.14349654002580792,
+          "cpu_seconds": 0.13996443299998873
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 6000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.1550261929514818,
+          "cpu_seconds": 0.1509398830000066
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1800959010142833,
+          "cpu_seconds": 0.17487553399999456
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1741287229815498,
+          "cpu_seconds": 0.16790214599998876
+        },
+        "static_all": {
+          "wall_seconds": 0.2386559959850274,
+          "cpu_seconds": 0.23291139299999486
+        },
+        "static_large": {
+          "wall_seconds": 0.22278274997370318,
+          "cpu_seconds": 0.2180124600000113
+        },
+        "static_input": {
+          "wall_seconds": 0.11901137203676626,
+          "cpu_seconds": 0.11779570999999578
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14493680401938036,
+          "cpu_seconds": 0.14307510700001558
+        },
+        "reference": {
+          "wall_seconds": 0.08632506302092224,
+          "cpu_seconds": 0.08519586799999956
+        },
+        "fp32": {
+          "wall_seconds": 0.17868874000851065,
+          "cpu_seconds": 0.17621623600001612
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.16674766800133511,
+          "cpu_seconds": 0.16226685899999893
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 6500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.18955984100466594,
+          "cpu_seconds": 0.18406693299999688
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.22048021701630205,
+          "cpu_seconds": 0.21479914999997618
+        },
+        "fp32": {
+          "wall_seconds": 0.23208267899462953,
+          "cpu_seconds": 0.22669540799998344
+        },
+        "reference": {
+          "wall_seconds": 0.12372333701932803,
+          "cpu_seconds": 0.12213464999999246
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.23880324803758413,
+          "cpu_seconds": 0.23455982299998368
+        },
+        "static_input": {
+          "wall_seconds": 0.2400001210044138,
+          "cpu_seconds": 0.23355607599998507
+        },
+        "static_large": {
+          "wall_seconds": 0.2725572810159065,
+          "cpu_seconds": 0.2646324229999948
+        },
+        "static_all": {
+          "wall_seconds": 0.18976127298083156,
+          "cpu_seconds": 0.18501437599999804
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.14337435900233686,
+          "cpu_seconds": 0.14042199099998243
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.13346073403954506,
+          "cpu_seconds": 0.132008715000012
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 7000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1720632549840957,
+          "cpu_seconds": 0.16788108599999418
+        },
+        "static_all": {
+          "wall_seconds": 0.15978443797212094,
+          "cpu_seconds": 0.15795486700000083
+        },
+        "static_large": {
+          "wall_seconds": 0.17552972596604377,
+          "cpu_seconds": 0.17339750200000026
+        },
+        "static_input": {
+          "wall_seconds": 0.12300027598394081,
+          "cpu_seconds": 0.1211201140000071
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14363964495714754,
+          "cpu_seconds": 0.14196824200001856
+        },
+        "reference": {
+          "wall_seconds": 0.072447131969966,
+          "cpu_seconds": 0.07150029300001393
+        },
+        "fp32": {
+          "wall_seconds": 0.09598270803689957,
+          "cpu_seconds": 0.09447824700001206
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10625909903319553,
+          "cpu_seconds": 0.10399479199998041
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.1277921250439249,
+          "cpu_seconds": 0.1228718320000155
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.12419851199956611,
+          "cpu_seconds": 0.12132754499998555
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 7500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11001187504734844,
+          "cpu_seconds": 0.10780288200001564
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.13441806501941755,
+          "cpu_seconds": 0.1303808790000005
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10985196800902486,
+          "cpu_seconds": 0.10670717300001797
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09934098500525579,
+          "cpu_seconds": 0.09763255100000379
+        },
+        "fp32": {
+          "wall_seconds": 0.10758189199259505,
+          "cpu_seconds": 0.10604303100001289
+        },
+        "reference": {
+          "wall_seconds": 0.07135172199923545,
+          "cpu_seconds": 0.07042682299999115
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14137789502274245,
+          "cpu_seconds": 0.1389875970000105
+        },
+        "static_input": {
+          "wall_seconds": 0.1151723480434157,
+          "cpu_seconds": 0.11192882299999951
+        },
+        "static_large": {
+          "wall_seconds": 0.13985714595764875,
+          "cpu_seconds": 0.13800328400000694
+        },
+        "static_all": {
+          "wall_seconds": 0.13736052199965343,
+          "cpu_seconds": 0.1360839159999898
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 8000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.12829601601697505,
+          "cpu_seconds": 0.12720353200001
+        },
+        "static_input": {
+          "wall_seconds": 0.08812575205229223,
+          "cpu_seconds": 0.08733199799999625
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.11891526501858607,
+          "cpu_seconds": 0.11725202400000967
+        },
+        "reference": {
+          "wall_seconds": 0.06420931295724586,
+          "cpu_seconds": 0.063109752999992
+        },
+        "fp32": {
+          "wall_seconds": 0.11459911899873987,
+          "cpu_seconds": 0.10879043900001761
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09035653795581311,
+          "cpu_seconds": 0.08830214900001465
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09100106899859384,
+          "cpu_seconds": 0.08986304999999106
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1144840830238536,
+          "cpu_seconds": 0.11219461499999284
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.133549333026167,
+          "cpu_seconds": 0.13136499199998752
+        },
+        "static_all": {
+          "wall_seconds": 0.18483063200255856,
+          "cpu_seconds": 0.18155139899999995
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 8500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.1511828179936856,
+          "cpu_seconds": 0.1496367409999948
+        },
+        "static_all": {
+          "wall_seconds": 0.14631808997364715,
+          "cpu_seconds": 0.14414682000000312
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09432015899801627,
+          "cpu_seconds": 0.09339089100001274
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11286392505280674,
+          "cpu_seconds": 0.1092540070000041
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.13153415900887921,
+          "cpu_seconds": 0.12652971700001103
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10525645699817687,
+          "cpu_seconds": 0.10182881099999008
+        },
+        "fp32": {
+          "wall_seconds": 0.18412404198898003,
+          "cpu_seconds": 0.1789113769999915
+        },
+        "reference": {
+          "wall_seconds": 0.10607020399766043,
+          "cpu_seconds": 0.10395321600000784
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.15068082901416346,
+          "cpu_seconds": 0.14854232900000852
+        },
+        "static_input": {
+          "wall_seconds": 0.10189867200097069,
+          "cpu_seconds": 0.10080979599999296
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 9000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.1257659349939786,
+          "cpu_seconds": 0.12428401799999733
+        },
+        "reference": {
+          "wall_seconds": 0.06676278699887916,
+          "cpu_seconds": 0.0661622599999987
+        },
+        "fp32": {
+          "wall_seconds": 0.09272798395249993,
+          "cpu_seconds": 0.09173147199999221
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10039788903668523,
+          "cpu_seconds": 0.09861385900001096
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09574911399977282,
+          "cpu_seconds": 0.09423522499997716
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.09630152501631528,
+          "cpu_seconds": 0.09542849300001421
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09882829600246623,
+          "cpu_seconds": 0.09639016199997741
+        },
+        "static_all": {
+          "wall_seconds": 0.20904680201783776,
+          "cpu_seconds": 0.20116011600001116
+        },
+        "static_large": {
+          "wall_seconds": 0.24381633201846853,
+          "cpu_seconds": 0.23873863499997583
+        },
+        "static_input": {
+          "wall_seconds": 0.10892642696853727,
+          "cpu_seconds": 0.1077768019999894
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 9500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.1760451159789227,
+          "cpu_seconds": 0.17272775600000045
+        },
+        "static_input": {
+          "wall_seconds": 0.1306660000118427,
+          "cpu_seconds": 0.12864973500001042
+        },
+        "static_large": {
+          "wall_seconds": 0.18554133002180606,
+          "cpu_seconds": 0.1826312800000096
+        },
+        "static_all": {
+          "wall_seconds": 0.15153873502276838,
+          "cpu_seconds": 0.14926350400000388
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09730154497083277,
+          "cpu_seconds": 0.09603051900000992
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11098700203001499,
+          "cpu_seconds": 0.10868263799997635
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10627554502571002,
+          "cpu_seconds": 0.10340402599999265
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1145925399614498,
+          "cpu_seconds": 0.11075829199998566
+        },
+        "fp32": {
+          "wall_seconds": 0.13089751999359578,
+          "cpu_seconds": 0.12797629400000687
+        },
+        "reference": {
+          "wall_seconds": 0.07789492094889283,
+          "cpu_seconds": 0.07647732800000995
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 10000,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.10532737098401412,
+          "cpu_seconds": 0.10380338400000255
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09536799998022616,
+          "cpu_seconds": 0.09389248700000508
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09716386802028865,
+          "cpu_seconds": 0.09476392400000577
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10142895200988278,
+          "cpu_seconds": 0.09784431799999993
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1796810709638521,
+          "cpu_seconds": 0.1744305150000116
+        },
+        "static_all": {
+          "wall_seconds": 0.18788933800533414,
+          "cpu_seconds": 0.18344862600000056
+        },
+        "static_large": {
+          "wall_seconds": 0.1936650739517063,
+          "cpu_seconds": 0.19026166000000444
+        },
+        "static_input": {
+          "wall_seconds": 0.13620806799735874,
+          "cpu_seconds": 0.1340453880000041
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1907882199739106,
+          "cpu_seconds": 0.1880422349999833
+        },
+        "reference": {
+          "wall_seconds": 0.07713069801684469,
+          "cpu_seconds": 0.07642885900000351
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 10500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.10367404000135139,
+          "cpu_seconds": 0.10272307599998953
+        },
+        "reference": {
+          "wall_seconds": 0.0697235949919559,
+          "cpu_seconds": 0.0691476070000192
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14173950703116134,
+          "cpu_seconds": 0.13862834199997565
+        },
+        "static_input": {
+          "wall_seconds": 0.10883526701945812,
+          "cpu_seconds": 0.10710276399998975
+        },
+        "static_large": {
+          "wall_seconds": 0.17351264297030866,
+          "cpu_seconds": 0.1696152489999747
+        },
+        "static_all": {
+          "wall_seconds": 0.16740664700046182,
+          "cpu_seconds": 0.164892774000009
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09915933903539553,
+          "cpu_seconds": 0.09808117599999377
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.09349483397090808,
+          "cpu_seconds": 0.09255511500001035
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.0892422299948521,
+          "cpu_seconds": 0.08848384300000589
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.08652666298439726,
+          "cpu_seconds": 0.0857262789999993
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 11000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.08754758100258186,
+          "cpu_seconds": 0.08670203599999127
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.08781518100295216,
+          "cpu_seconds": 0.08711424599999873
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.08922629000153393,
+          "cpu_seconds": 0.08758568399997557
+        },
+        "static_all": {
+          "wall_seconds": 0.14949293801328167,
+          "cpu_seconds": 0.14659036599999808
+        },
+        "static_large": {
+          "wall_seconds": 0.13850364700192586,
+          "cpu_seconds": 0.13684649299997886
+        },
+        "static_input": {
+          "wall_seconds": 0.1019334519514814,
+          "cpu_seconds": 0.10030989599999884
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.13455567799974233,
+          "cpu_seconds": 0.13268229099998052
+        },
+        "reference": {
+          "wall_seconds": 0.08076457597780973,
+          "cpu_seconds": 0.07919803299998307
+        },
+        "fp32": {
+          "wall_seconds": 0.15921545500168577,
+          "cpu_seconds": 0.15611864999999625
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1022986660245806,
+          "cpu_seconds": 0.10119082599999274
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 11500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.09995343000628054,
+          "cpu_seconds": 0.09910969999998542
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10139452700968832,
+          "cpu_seconds": 0.10003277100000219
+        },
+        "fp32": {
+          "wall_seconds": 0.12420646898681298,
+          "cpu_seconds": 0.1218813090000026
+        },
+        "reference": {
+          "wall_seconds": 0.07756546401651576,
+          "cpu_seconds": 0.07682122800000002
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.13441824598703533,
+          "cpu_seconds": 0.13289137600000345
+        },
+        "static_input": {
+          "wall_seconds": 0.09850492601981387,
+          "cpu_seconds": 0.09756325899999752
+        },
+        "static_large": {
+          "wall_seconds": 0.13589833898004144,
+          "cpu_seconds": 0.13467900399999166
+        },
+        "static_all": {
+          "wall_seconds": 0.13257138198241591,
+          "cpu_seconds": 0.13121426699999006
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.08917341195046902,
+          "cpu_seconds": 0.08826741300001117
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.08776989101897925,
+          "cpu_seconds": 0.08706157799997527
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 12000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.08657265198417008,
+          "cpu_seconds": 0.08589192499999854
+        },
+        "static_all": {
+          "wall_seconds": 0.15540572203462943,
+          "cpu_seconds": 0.15242914799998175
+        },
+        "static_large": {
+          "wall_seconds": 0.1662941140239127,
+          "cpu_seconds": 0.16386015300000167
+        },
+        "static_input": {
+          "wall_seconds": 0.12149533501360565,
+          "cpu_seconds": 0.1196084380000002
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.15631296002538875,
+          "cpu_seconds": 0.15415481799999498
+        },
+        "reference": {
+          "wall_seconds": 0.06989526498364285,
+          "cpu_seconds": 0.06923758499999622
+        },
+        "fp32": {
+          "wall_seconds": 0.09977482102112845,
+          "cpu_seconds": 0.09886493300001575
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.0912266870145686,
+          "cpu_seconds": 0.09048325399999158
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.08855531900189817,
+          "cpu_seconds": 0.08778709699998899
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.0901502930209972,
+          "cpu_seconds": 0.08925123299999882
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 12500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09731348598143086,
+          "cpu_seconds": 0.09538483299999712
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1272550419671461,
+          "cpu_seconds": 0.12542360899999494
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.11639178299810737,
+          "cpu_seconds": 0.11447470499999213
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11313061398686841,
+          "cpu_seconds": 0.1115331309999874
+        },
+        "fp32": {
+          "wall_seconds": 0.11126391199650243,
+          "cpu_seconds": 0.10919183400000065
+        },
+        "reference": {
+          "wall_seconds": 0.07356863800669089,
+          "cpu_seconds": 0.07285164399999644
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1304034600034356,
+          "cpu_seconds": 0.1287868850000109
+        },
+        "static_input": {
+          "wall_seconds": 0.09513151599094272,
+          "cpu_seconds": 0.094313163999999
+        },
+        "static_large": {
+          "wall_seconds": 0.1301561759901233,
+          "cpu_seconds": 0.12858833600000708
+        },
+        "static_all": {
+          "wall_seconds": 0.1521493459586054,
+          "cpu_seconds": 0.1489043699999968
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 13000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.14859803597209975,
+          "cpu_seconds": 0.146765605000013
+        },
+        "static_input": {
+          "wall_seconds": 0.09416983398841694,
+          "cpu_seconds": 0.09333747700000572
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1295481760171242,
+          "cpu_seconds": 0.12731925399998545
+        },
+        "reference": {
+          "wall_seconds": 0.06650732504203916,
+          "cpu_seconds": 0.06590741300001923
+        },
+        "fp32": {
+          "wall_seconds": 0.08900985796935856,
+          "cpu_seconds": 0.08801317699999345
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09741590201156214,
+          "cpu_seconds": 0.09555064799999968
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.0933757089660503,
+          "cpu_seconds": 0.09122355499999912
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.09292122098850086,
+          "cpu_seconds": 0.09157672699998898
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09407915401970968,
+          "cpu_seconds": 0.09201734600000577
+        },
+        "static_all": {
+          "wall_seconds": 0.1663667139946483,
+          "cpu_seconds": 0.1633217780000109
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 13500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.19249527901411057,
+          "cpu_seconds": 0.1892280659999983
+        },
+        "static_all": {
+          "wall_seconds": 0.1895978730171919,
+          "cpu_seconds": 0.1853092740000193
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.10571183200227097,
+          "cpu_seconds": 0.10368601400000443
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10421866201795638,
+          "cpu_seconds": 0.10241919399999233
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10006691399030387,
+          "cpu_seconds": 0.09770663499998022
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.0932252939674072,
+          "cpu_seconds": 0.0921372530000042
+        },
+        "fp32": {
+          "wall_seconds": 0.10213730501709506,
+          "cpu_seconds": 0.10041891699998473
+        },
+        "reference": {
+          "wall_seconds": 0.07019192998996004,
+          "cpu_seconds": 0.06897531900000331
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.12117045896593481,
+          "cpu_seconds": 0.11979395800000248
+        },
+        "static_input": {
+          "wall_seconds": 0.09128629200858995,
+          "cpu_seconds": 0.09052513800000384
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 14000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.12294557801214978,
+          "cpu_seconds": 0.1211823139999808
+        },
+        "reference": {
+          "wall_seconds": 0.0655910630011931,
+          "cpu_seconds": 0.06469610099998135
+        },
+        "fp32": {
+          "wall_seconds": 0.09066953998990357,
+          "cpu_seconds": 0.08989345000000526
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.08724622603040189,
+          "cpu_seconds": 0.0863461619999839
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.085788008000236,
+          "cpu_seconds": 0.08469966600000589
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.0882812449708581,
+          "cpu_seconds": 0.08727346199998465
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.08702322002500296,
+          "cpu_seconds": 0.08624307900001327
+        },
+        "static_all": {
+          "wall_seconds": 0.14158544200472534,
+          "cpu_seconds": 0.13945487899999875
+        },
+        "static_large": {
+          "wall_seconds": 0.16489597299369052,
+          "cpu_seconds": 0.16246396699997945
+        },
+        "static_input": {
+          "wall_seconds": 0.118564413045533,
+          "cpu_seconds": 0.11682415000001356
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 14500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.1525511149666272,
+          "cpu_seconds": 0.15000211799997487
+        },
+        "static_input": {
+          "wall_seconds": 0.10110850300407037,
+          "cpu_seconds": 0.10009495200000629
+        },
+        "static_large": {
+          "wall_seconds": 0.13283709500683472,
+          "cpu_seconds": 0.13155202500001906
+        },
+        "static_all": {
+          "wall_seconds": 0.13342346000717953,
+          "cpu_seconds": 0.13190873700000338
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09357058099703863,
+          "cpu_seconds": 0.09209127300002251
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10341014200821519,
+          "cpu_seconds": 0.10112107399999104
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09250550402794033,
+          "cpu_seconds": 0.09133343400000626
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09130261500831693,
+          "cpu_seconds": 0.09000778999998715
+        },
+        "fp32": {
+          "wall_seconds": 0.0934376769582741,
+          "cpu_seconds": 0.09239503399999194
+        },
+        "reference": {
+          "wall_seconds": 0.06479641800979152,
+          "cpu_seconds": 0.06424036799998589
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 15000,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.1285699660074897,
+          "cpu_seconds": 0.12588562300001627
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.18493382999440655,
+          "cpu_seconds": 0.18025710699998854
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.19738141703419387,
+          "cpu_seconds": 0.19149684900000352
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.43400555598782375,
+          "cpu_seconds": 0.4191012709999882
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.35830864403396845,
+          "cpu_seconds": 0.32100379700000303
+        },
+        "static_all": {
+          "wall_seconds": 0.2626490229740739,
+          "cpu_seconds": 0.25439913100001377
+        },
+        "static_large": {
+          "wall_seconds": 0.38138228497700766,
+          "cpu_seconds": 0.3679876669999942
+        },
+        "static_input": {
+          "wall_seconds": 0.33974169503198937,
+          "cpu_seconds": 0.3285333749999779
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.21552128199255094,
+          "cpu_seconds": 0.21052336500000024
+        },
+        "reference": {
+          "wall_seconds": 0.09397134400205687,
+          "cpu_seconds": 0.09214917400001355
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 15500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.12550270499195904,
+          "cpu_seconds": 0.1236322749999772
+        },
+        "reference": {
+          "wall_seconds": 0.08754107303684577,
+          "cpu_seconds": 0.08506887499999038
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.18345039698760957,
+          "cpu_seconds": 0.17760035699998866
+        },
+        "static_input": {
+          "wall_seconds": 0.11265435902168974,
+          "cpu_seconds": 0.1104396910000105
+        },
+        "static_large": {
+          "wall_seconds": 0.1442549609928392,
+          "cpu_seconds": 0.1422059049999973
+        },
+        "static_all": {
+          "wall_seconds": 0.19265826500486583,
+          "cpu_seconds": 0.18795891899998196
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.13728142104810104,
+          "cpu_seconds": 0.1333990479999727
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.12057351996190846,
+          "cpu_seconds": 0.1183335389999911
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.12621092097833753,
+          "cpu_seconds": 0.1224837669999772
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11145327496342361,
+          "cpu_seconds": 0.10946926799999801
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 16000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.11537235003197566,
+          "cpu_seconds": 0.11306514000000334
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.12518069701036438,
+          "cpu_seconds": 0.12289949499998443
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12242402596166357,
+          "cpu_seconds": 0.11992179800000713
+        },
+        "static_all": {
+          "wall_seconds": 0.2316033219685778,
+          "cpu_seconds": 0.2265666929999952
+        },
+        "static_large": {
+          "wall_seconds": 0.1778871060232632,
+          "cpu_seconds": 0.17444899800000258
+        },
+        "static_input": {
+          "wall_seconds": 0.14925992500502616,
+          "cpu_seconds": 0.14550672400000053
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1663428260362707,
+          "cpu_seconds": 0.16288614199999074
+        },
+        "reference": {
+          "wall_seconds": 0.08255900803487748,
+          "cpu_seconds": 0.08125344600000517
+        },
+        "fp32": {
+          "wall_seconds": 0.11862349603325129,
+          "cpu_seconds": 0.11687387099999569
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1060166279785335,
+          "cpu_seconds": 0.10415090899999768
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 16500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.10276224499102682,
+          "cpu_seconds": 0.10077268800000638
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1253314460045658,
+          "cpu_seconds": 0.12282908999998199
+        },
+        "fp32": {
+          "wall_seconds": 0.13297893799608573,
+          "cpu_seconds": 0.13086856300000704
+        },
+        "reference": {
+          "wall_seconds": 0.08276963600656018,
+          "cpu_seconds": 0.08128810499999872
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1680497219786048,
+          "cpu_seconds": 0.16505064300000072
+        },
+        "static_input": {
+          "wall_seconds": 0.10562214098172262,
+          "cpu_seconds": 0.10438066800000456
+        },
+        "static_large": {
+          "wall_seconds": 0.15388628299115226,
+          "cpu_seconds": 0.15160948100000837
+        },
+        "static_all": {
+          "wall_seconds": 0.15352014498785138,
+          "cpu_seconds": 0.15141372900001215
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09779406304005533,
+          "cpu_seconds": 0.09669971700000701
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1036192619940266,
+          "cpu_seconds": 0.10202077600001758
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 17000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09632815502118319,
+          "cpu_seconds": 0.09518181800001457
+        },
+        "static_all": {
+          "wall_seconds": 0.14867811900330707,
+          "cpu_seconds": 0.1464263280000182
+        },
+        "static_large": {
+          "wall_seconds": 0.18043236195808277,
+          "cpu_seconds": 0.1759765609999988
+        },
+        "static_input": {
+          "wall_seconds": 0.12691851798444986,
+          "cpu_seconds": 0.12350221599999145
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1726871649734676,
+          "cpu_seconds": 0.16834144800000672
+        },
+        "reference": {
+          "wall_seconds": 0.08183636498870328,
+          "cpu_seconds": 0.07896245999998541
+        },
+        "fp32": {
+          "wall_seconds": 0.11575561203062534,
+          "cpu_seconds": 0.11246415200000115
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1028861909871921,
+          "cpu_seconds": 0.10037101000000348
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10339097800897434,
+          "cpu_seconds": 0.10035695099998065
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11493454803712666,
+          "cpu_seconds": 0.1108720450000078
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 17500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.15933804400265217,
+          "cpu_seconds": 0.1532964579999998
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1604060039971955,
+          "cpu_seconds": 0.154686278000014
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.13849374902201816,
+          "cpu_seconds": 0.13530802299999323
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.12506138300523162,
+          "cpu_seconds": 0.12189897499999347
+        },
+        "fp32": {
+          "wall_seconds": 0.13007188198389485,
+          "cpu_seconds": 0.12659773999999402
+        },
+        "reference": {
+          "wall_seconds": 0.08162266598083079,
+          "cpu_seconds": 0.07948766600000567
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.19851753301918507,
+          "cpu_seconds": 0.18913473599999975
+        },
+        "static_input": {
+          "wall_seconds": 0.159644739003852,
+          "cpu_seconds": 0.1562603499999966
+        },
+        "static_large": {
+          "wall_seconds": 0.22030089399777353,
+          "cpu_seconds": 0.21586940599999593
+        },
+        "static_all": {
+          "wall_seconds": 0.2978339729597792,
+          "cpu_seconds": 0.2859673060000034
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 18000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.2385156549862586,
+          "cpu_seconds": 0.22987153999997645
+        },
+        "static_input": {
+          "wall_seconds": 0.11957701499341056,
+          "cpu_seconds": 0.11703189400000724
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.23481421096948907,
+          "cpu_seconds": 0.22600596200001632
+        },
+        "reference": {
+          "wall_seconds": 0.10202453995589167,
+          "cpu_seconds": 0.0998549199999843
+        },
+        "fp32": {
+          "wall_seconds": 0.13106962601887062,
+          "cpu_seconds": 0.12862966099999085
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11661503504728898,
+          "cpu_seconds": 0.11436600199999702
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10331034497357905,
+          "cpu_seconds": 0.10065755400000853
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11130232003051788,
+          "cpu_seconds": 0.10828054600000314
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1162829190143384,
+          "cpu_seconds": 0.11441796100001511
+        },
+        "static_all": {
+          "wall_seconds": 0.19236086000455543,
+          "cpu_seconds": 0.1879847449999943
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 18500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.28938741399906576,
+          "cpu_seconds": 0.28176603
+        },
+        "static_all": {
+          "wall_seconds": 0.6033199180383235,
+          "cpu_seconds": 0.5924533550000035
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.39040613401448354,
+          "cpu_seconds": 0.37509896099999196
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.17781373002799228,
+          "cpu_seconds": 0.17264220900000282
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.13787509000394493,
+          "cpu_seconds": 0.13409772300002487
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11424007202731445,
+          "cpu_seconds": 0.11246391599999583
+        },
+        "fp32": {
+          "wall_seconds": 0.15834673901554197,
+          "cpu_seconds": 0.15471311799998944
+        },
+        "reference": {
+          "wall_seconds": 0.09998946002451703,
+          "cpu_seconds": 0.09836252799999556
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.24833462602691725,
+          "cpu_seconds": 0.23893722299999354
+        },
+        "static_input": {
+          "wall_seconds": 0.1417073589982465,
+          "cpu_seconds": 0.1383673839999915
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 19000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.16205848701065406,
+          "cpu_seconds": 0.15859842000000413
+        },
+        "reference": {
+          "wall_seconds": 0.10607912100385875,
+          "cpu_seconds": 0.10094885600000225
+        },
+        "fp32": {
+          "wall_seconds": 0.15574972302420065,
+          "cpu_seconds": 0.14889594499999248
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1244451500242576,
+          "cpu_seconds": 0.11915143799998873
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.12305756501154974,
+          "cpu_seconds": 0.11870516400000497
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1450498400372453,
+          "cpu_seconds": 0.1393358340000077
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.13761601399164647,
+          "cpu_seconds": 0.13269735600002264
+        },
+        "static_all": {
+          "wall_seconds": 0.1955905180075206,
+          "cpu_seconds": 0.1881867179999972
+        },
+        "static_large": {
+          "wall_seconds": 0.16168315999675542,
+          "cpu_seconds": 0.15806490800000006
+        },
+        "static_input": {
+          "wall_seconds": 0.1363328280276619,
+          "cpu_seconds": 0.1316605089999996
+        }
+      }
+    },
+    {
+      "group": 936,
+      "start": 19500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.20819739601574838,
+          "cpu_seconds": 0.19964417399998524
+        },
+        "static_input": {
+          "wall_seconds": 0.21853359596570954,
+          "cpu_seconds": 0.2088684779999994
+        },
+        "static_large": {
+          "wall_seconds": 0.4926433409564197,
+          "cpu_seconds": 0.47490170200001103
+        },
+        "static_all": {
+          "wall_seconds": 0.6020501189632341,
+          "cpu_seconds": 0.5766092089999972
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.2570230439887382,
+          "cpu_seconds": 0.2506175599999949
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.21370176802156493,
+          "cpu_seconds": 0.2087089780000042
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.18075132800731808,
+          "cpu_seconds": 0.17665702299998998
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.36734037299174815,
+          "cpu_seconds": 0.3611178950000067
+        },
+        "fp32": {
+          "wall_seconds": 0.31662281503668055,
+          "cpu_seconds": 0.31086679100002357
+        },
+        "reference": {
+          "wall_seconds": 0.18741895601851866,
+          "cpu_seconds": 0.18205141700002514
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 0,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.14493243303149939,
+          "cpu_seconds": 0.14131268099998806
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1131189779844135,
+          "cpu_seconds": 0.11144206299999837
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.159062160004396,
+          "cpu_seconds": 0.1558841720000146
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1336681850370951,
+          "cpu_seconds": 0.13045391200000722
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12089138402370736,
+          "cpu_seconds": 0.11835788799999136
+        },
+        "static_all": {
+          "wall_seconds": 0.18180363101419061,
+          "cpu_seconds": 0.17738192600000957
+        },
+        "static_large": {
+          "wall_seconds": 0.19732100499095395,
+          "cpu_seconds": 0.19151913599998238
+        },
+        "static_input": {
+          "wall_seconds": 0.13310605997685343,
+          "cpu_seconds": 0.1291360159999897
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.17419313098071143,
+          "cpu_seconds": 0.169780142999997
+        },
+        "reference": {
+          "wall_seconds": 0.07868505996884778,
+          "cpu_seconds": 0.07714782299999001
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.1021597920334898,
+          "cpu_seconds": 0.10102904100000387
+        },
+        "reference": {
+          "wall_seconds": 0.06871774996398017,
+          "cpu_seconds": 0.06807174499999746
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.15247514098882675,
+          "cpu_seconds": 0.1493806599999914
+        },
+        "static_input": {
+          "wall_seconds": 0.11675491399364546,
+          "cpu_seconds": 0.1130602549999935
+        },
+        "static_large": {
+          "wall_seconds": 0.16745576402172446,
+          "cpu_seconds": 0.16233022500000516
+        },
+        "static_all": {
+          "wall_seconds": 0.17343368200818077,
+          "cpu_seconds": 0.16891963199998372
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12148398498538882,
+          "cpu_seconds": 0.11839337899999691
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11946368898497894,
+          "cpu_seconds": 0.11644793699997535
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10955513402586803,
+          "cpu_seconds": 0.10650471400001038
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1180403939797543,
+          "cpu_seconds": 0.11468422999999461
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 1000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.11444678599946201,
+          "cpu_seconds": 0.1122758939999926
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11331324302591383,
+          "cpu_seconds": 0.11140411200000244
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12042215402470902,
+          "cpu_seconds": 0.1170107800000153
+        },
+        "static_all": {
+          "wall_seconds": 0.17447083303704858,
+          "cpu_seconds": 0.1703933690000099
+        },
+        "static_large": {
+          "wall_seconds": 0.1674900219659321,
+          "cpu_seconds": 0.16426866799997697
+        },
+        "static_input": {
+          "wall_seconds": 0.11857121594948694,
+          "cpu_seconds": 0.11555237600001078
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1621003890177235,
+          "cpu_seconds": 0.1592826709999997
+        },
+        "reference": {
+          "wall_seconds": 0.08054655598243698,
+          "cpu_seconds": 0.07826862699999992
+        },
+        "fp32": {
+          "wall_seconds": 0.11791224702028558,
+          "cpu_seconds": 0.11540391299999442
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.101329330005683,
+          "cpu_seconds": 0.09984344200000805
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 1500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.0935451760306023,
+          "cpu_seconds": 0.0927502560000164
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09274994902079925,
+          "cpu_seconds": 0.09177484800000002
+        },
+        "fp32": {
+          "wall_seconds": 0.12429138401057571,
+          "cpu_seconds": 0.12139194700000644
+        },
+        "reference": {
+          "wall_seconds": 0.09272083599353209,
+          "cpu_seconds": 0.09013252100001523
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.18162615096662194,
+          "cpu_seconds": 0.17686209199999325
+        },
+        "static_input": {
+          "wall_seconds": 0.12094580597477034,
+          "cpu_seconds": 0.11727912500001025
+        },
+        "static_large": {
+          "wall_seconds": 0.170016200048849,
+          "cpu_seconds": 0.1649132350000002
+        },
+        "static_all": {
+          "wall_seconds": 0.17031252302695066,
+          "cpu_seconds": 0.1663047840000047
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12036954902578145,
+          "cpu_seconds": 0.11723410000001877
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11036540503846481,
+          "cpu_seconds": 0.10893011499999261
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 2000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09927600697847083,
+          "cpu_seconds": 0.09827216700000463
+        },
+        "static_all": {
+          "wall_seconds": 0.15696446201764047,
+          "cpu_seconds": 0.15379516000001558
+        },
+        "static_large": {
+          "wall_seconds": 0.16930211801081896,
+          "cpu_seconds": 0.16446459499999833
+        },
+        "static_input": {
+          "wall_seconds": 0.1243942379951477,
+          "cpu_seconds": 0.1205816099999879
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.16094538301695138,
+          "cpu_seconds": 0.15673614400000702
+        },
+        "reference": {
+          "wall_seconds": 0.08748831500997767,
+          "cpu_seconds": 0.08494739400001095
+        },
+        "fp32": {
+          "wall_seconds": 0.127298166975379,
+          "cpu_seconds": 0.12422667199999182
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11254538403591141,
+          "cpu_seconds": 0.1098362270000166
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10884779499610886,
+          "cpu_seconds": 0.10550630100001968
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10360166698228568,
+          "cpu_seconds": 0.1022566450000113
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 2500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09595430199988186,
+          "cpu_seconds": 0.09517652100001328
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10890970402397215,
+          "cpu_seconds": 0.10637328100000332
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10105873399879783,
+          "cpu_seconds": 0.09902513199997998
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10206653596833348,
+          "cpu_seconds": 0.09974953099998629
+        },
+        "fp32": {
+          "wall_seconds": 0.11659391497960314,
+          "cpu_seconds": 0.11423794999998904
+        },
+        "reference": {
+          "wall_seconds": 0.07845878298394382,
+          "cpu_seconds": 0.0767145019999873
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.18222261901246384,
+          "cpu_seconds": 0.17880269400001225
+        },
+        "static_input": {
+          "wall_seconds": 0.12440125696593896,
+          "cpu_seconds": 0.12225482600001669
+        },
+        "static_large": {
+          "wall_seconds": 0.1825231869588606,
+          "cpu_seconds": 0.17757543499999429
+        },
+        "static_all": {
+          "wall_seconds": 0.1666618239833042,
+          "cpu_seconds": 0.16464802100000497
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 3000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.15088197001023218,
+          "cpu_seconds": 0.14844688799999517
+        },
+        "static_input": {
+          "wall_seconds": 0.1239372729905881,
+          "cpu_seconds": 0.12078501299998834
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.15256744297221303,
+          "cpu_seconds": 0.14894250599999737
+        },
+        "reference": {
+          "wall_seconds": 0.07667180203134194,
+          "cpu_seconds": 0.07545114000001263
+        },
+        "fp32": {
+          "wall_seconds": 0.11430113401729614,
+          "cpu_seconds": 0.111756430000014
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10532112198416144,
+          "cpu_seconds": 0.1034260579999966
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10369022900704294,
+          "cpu_seconds": 0.10202988500000743
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11344139400171116,
+          "cpu_seconds": 0.11031520400001682
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11190341302426532,
+          "cpu_seconds": 0.10950812999999471
+        },
+        "static_all": {
+          "wall_seconds": 0.14964632800547406,
+          "cpu_seconds": 0.14727941099999953
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 3500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.14091002300847322,
+          "cpu_seconds": 0.13868143999999916
+        },
+        "static_all": {
+          "wall_seconds": 0.1693124519661069,
+          "cpu_seconds": 0.16570832500002552
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11308757297229022,
+          "cpu_seconds": 0.11074903900001232
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11576081800740212,
+          "cpu_seconds": 0.1130938130000061
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10297281201928854,
+          "cpu_seconds": 0.10023262299998237
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10935238096863031,
+          "cpu_seconds": 0.1071388670000033
+        },
+        "fp32": {
+          "wall_seconds": 0.12006448995089158,
+          "cpu_seconds": 0.11773936700001286
+        },
+        "reference": {
+          "wall_seconds": 0.07982261897996068,
+          "cpu_seconds": 0.07817958600000452
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.19373884599190205,
+          "cpu_seconds": 0.1891499650000128
+        },
+        "static_input": {
+          "wall_seconds": 0.09805151401087642,
+          "cpu_seconds": 0.09720119799999338
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 4000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.15066738601308316,
+          "cpu_seconds": 0.14833704299999795
+        },
+        "reference": {
+          "wall_seconds": 0.08084432897157967,
+          "cpu_seconds": 0.07919263799999499
+        },
+        "fp32": {
+          "wall_seconds": 0.11551347799832001,
+          "cpu_seconds": 0.11269880199998283
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10574570001335815,
+          "cpu_seconds": 0.10361149700000283
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10842658102046698,
+          "cpu_seconds": 0.10624373300001366
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11212605400942266,
+          "cpu_seconds": 0.109777385000001
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.10788912995485589,
+          "cpu_seconds": 0.10582476100000804
+        },
+        "static_all": {
+          "wall_seconds": 0.16049416601890698,
+          "cpu_seconds": 0.15737956099999906
+        },
+        "static_large": {
+          "wall_seconds": 0.15171129500959069,
+          "cpu_seconds": 0.14860386899999867
+        },
+        "static_input": {
+          "wall_seconds": 0.0982270409585908,
+          "cpu_seconds": 0.09707567699999231
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 4500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.13981740397866815,
+          "cpu_seconds": 0.13756014300000174
+        },
+        "static_input": {
+          "wall_seconds": 0.10551685199607164,
+          "cpu_seconds": 0.1029012579999744
+        },
+        "static_large": {
+          "wall_seconds": 0.15475146297831088,
+          "cpu_seconds": 0.15126910199998633
+        },
+        "static_all": {
+          "wall_seconds": 0.1609494020231068,
+          "cpu_seconds": 0.156768698999997
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1069364279974252,
+          "cpu_seconds": 0.10439240700000596
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10729436500696465,
+          "cpu_seconds": 0.10474578200000906
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09771369595546275,
+          "cpu_seconds": 0.0965567300000032
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09959490498295054,
+          "cpu_seconds": 0.0981051720000039
+        },
+        "fp32": {
+          "wall_seconds": 0.10878809599671513,
+          "cpu_seconds": 0.10692890900000407
+        },
+        "reference": {
+          "wall_seconds": 0.06981655396521091,
+          "cpu_seconds": 0.06919877300001076
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 5000,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.0974941430031322,
+          "cpu_seconds": 0.09656575100001419
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09897827601525933,
+          "cpu_seconds": 0.09734898400000702
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09861735196318477,
+          "cpu_seconds": 0.09604046099997277
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10413726599654183,
+          "cpu_seconds": 0.10233245800000645
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.109634100983385,
+          "cpu_seconds": 0.10763952199999949
+        },
+        "static_all": {
+          "wall_seconds": 0.1530158490058966,
+          "cpu_seconds": 0.1505365989999916
+        },
+        "static_large": {
+          "wall_seconds": 0.1493914279853925,
+          "cpu_seconds": 0.14691635600001973
+        },
+        "static_input": {
+          "wall_seconds": 0.10859448602423072,
+          "cpu_seconds": 0.10664954999998599
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14891799702309072,
+          "cpu_seconds": 0.14577231300000904
+        },
+        "reference": {
+          "wall_seconds": 0.07400265097385272,
+          "cpu_seconds": 0.07305609000002278
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 5500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.097153257986065,
+          "cpu_seconds": 0.09621755199998461
+        },
+        "reference": {
+          "wall_seconds": 0.06632993399398401,
+          "cpu_seconds": 0.06530025200001432
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14718324597924948,
+          "cpu_seconds": 0.14411757400000624
+        },
+        "static_input": {
+          "wall_seconds": 0.10890366102103144,
+          "cpu_seconds": 0.10696997099998384
+        },
+        "static_large": {
+          "wall_seconds": 0.1623293019947596,
+          "cpu_seconds": 0.15893166600000086
+        },
+        "static_all": {
+          "wall_seconds": 0.16507486498448998,
+          "cpu_seconds": 0.1615312039999992
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12161040503997356,
+          "cpu_seconds": 0.11866977199997564
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1054987899842672,
+          "cpu_seconds": 0.10363360300002
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10616417397977784,
+          "cpu_seconds": 0.10354632400000696
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10390596999786794,
+          "cpu_seconds": 0.10154677500000275
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 6000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.09415471000829712,
+          "cpu_seconds": 0.09335117399999149
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10225868702400476,
+          "cpu_seconds": 0.10085400099998765
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12332146801054478,
+          "cpu_seconds": 0.12087472399997523
+        },
+        "static_all": {
+          "wall_seconds": 0.17741476005176082,
+          "cpu_seconds": 0.16915439600001037
+        },
+        "static_large": {
+          "wall_seconds": 0.16716317896498367,
+          "cpu_seconds": 0.16302565200001595
+        },
+        "static_input": {
+          "wall_seconds": 0.1143759879632853,
+          "cpu_seconds": 0.11129983499998275
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.17323695501545444,
+          "cpu_seconds": 0.1688607149999939
+        },
+        "reference": {
+          "wall_seconds": 0.08894664898980409,
+          "cpu_seconds": 0.08642735700001936
+        },
+        "fp32": {
+          "wall_seconds": 0.13147359900176525,
+          "cpu_seconds": 0.12785888999999884
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09667627897579223,
+          "cpu_seconds": 0.09569320299999617
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 6500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.09194222203223035,
+          "cpu_seconds": 0.09116352500001312
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10489353898447007,
+          "cpu_seconds": 0.10221948899999234
+        },
+        "fp32": {
+          "wall_seconds": 0.1276846940163523,
+          "cpu_seconds": 0.12344900099998313
+        },
+        "reference": {
+          "wall_seconds": 0.08057978801662102,
+          "cpu_seconds": 0.07735737400000176
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.16411198797868565,
+          "cpu_seconds": 0.15882028199999354
+        },
+        "static_input": {
+          "wall_seconds": 0.11785594903631136,
+          "cpu_seconds": 0.1140387480000129
+        },
+        "static_large": {
+          "wall_seconds": 0.1716797369881533,
+          "cpu_seconds": 0.16595626700001276
+        },
+        "static_all": {
+          "wall_seconds": 0.18056543602142483,
+          "cpu_seconds": 0.17510436399999207
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11900367704220116,
+          "cpu_seconds": 0.11586733499999013
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10661694500595331,
+          "cpu_seconds": 0.10520412299999293
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 7000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11135618499247357,
+          "cpu_seconds": 0.10910676899999316
+        },
+        "static_all": {
+          "wall_seconds": 0.1768607110134326,
+          "cpu_seconds": 0.17115459699999747
+        },
+        "static_large": {
+          "wall_seconds": 0.18340644502313808,
+          "cpu_seconds": 0.17777769700001045
+        },
+        "static_input": {
+          "wall_seconds": 0.132897317991592,
+          "cpu_seconds": 0.12858246999999778
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.17852801899425685,
+          "cpu_seconds": 0.17339045800000008
+        },
+        "reference": {
+          "wall_seconds": 0.08198018500115722,
+          "cpu_seconds": 0.08021323200000552
+        },
+        "fp32": {
+          "wall_seconds": 0.12521886598551646,
+          "cpu_seconds": 0.1217895879999844
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10409158800030127,
+          "cpu_seconds": 0.10224743599999897
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09468973299954087,
+          "cpu_seconds": 0.09391768700001535
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10678036202443764,
+          "cpu_seconds": 0.10508455200002231
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 7500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.10878216702258214,
+          "cpu_seconds": 0.10661406899998838
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11297351896064356,
+          "cpu_seconds": 0.10951918199998545
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10939939203672111,
+          "cpu_seconds": 0.1065295300000173
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1091877410071902,
+          "cpu_seconds": 0.106424493999981
+        },
+        "fp32": {
+          "wall_seconds": 0.12287832197034732,
+          "cpu_seconds": 0.1202052249999781
+        },
+        "reference": {
+          "wall_seconds": 0.08360703900689259,
+          "cpu_seconds": 0.08162574700000391
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.17601631197612733,
+          "cpu_seconds": 0.1711134169999866
+        },
+        "static_input": {
+          "wall_seconds": 0.17026872496353462,
+          "cpu_seconds": 0.1669320139999968
+        },
+        "static_large": {
+          "wall_seconds": 0.1444271330256015,
+          "cpu_seconds": 0.14286650599999007
+        },
+        "static_all": {
+          "wall_seconds": 0.16288894601166248,
+          "cpu_seconds": 0.15857599899999286
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 8000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.15089164394885302,
+          "cpu_seconds": 0.14816231599999696
+        },
+        "static_input": {
+          "wall_seconds": 0.10894457099493593,
+          "cpu_seconds": 0.10645893199998113
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.15067857800750062,
+          "cpu_seconds": 0.14720676999999682
+        },
+        "reference": {
+          "wall_seconds": 0.0854158730362542,
+          "cpu_seconds": 0.08362727000002224
+        },
+        "fp32": {
+          "wall_seconds": 0.11992521403590217,
+          "cpu_seconds": 0.11758110300002045
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11565012502251193,
+          "cpu_seconds": 0.11250545199999351
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.11171347100753337,
+          "cpu_seconds": 0.10963201200002004
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10246228001778945,
+          "cpu_seconds": 0.10082980100000327
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09435674804262817,
+          "cpu_seconds": 0.09322632300001032
+        },
+        "static_all": {
+          "wall_seconds": 0.15506968996487558,
+          "cpu_seconds": 0.15111439099999302
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 8500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.1569002600153908,
+          "cpu_seconds": 0.1530171189999976
+        },
+        "static_all": {
+          "wall_seconds": 0.16804325301200151,
+          "cpu_seconds": 0.16535361300000773
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11230413400335237,
+          "cpu_seconds": 0.10934897900000351
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11482129903743044,
+          "cpu_seconds": 0.11162890299999617
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09905610902933404,
+          "cpu_seconds": 0.09706600999999182
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10188148700399324,
+          "cpu_seconds": 0.09891540599997484
+        },
+        "fp32": {
+          "wall_seconds": 0.11446118599269539,
+          "cpu_seconds": 0.11172675499997808
+        },
+        "reference": {
+          "wall_seconds": 0.07286433398257941,
+          "cpu_seconds": 0.07179066099999432
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.13432909100083634,
+          "cpu_seconds": 0.13273968499999
+        },
+        "static_input": {
+          "wall_seconds": 0.12164312700042501,
+          "cpu_seconds": 0.11906876000000466
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 9000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.2077257669880055,
+          "cpu_seconds": 0.20294954299998835
+        },
+        "reference": {
+          "wall_seconds": 0.09307839698158205,
+          "cpu_seconds": 0.09103876000000355
+        },
+        "fp32": {
+          "wall_seconds": 0.13311514403903857,
+          "cpu_seconds": 0.13018196999999532
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1174034409923479,
+          "cpu_seconds": 0.11414701699999341
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.11209326598327607,
+          "cpu_seconds": 0.11010154099997749
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1227399890194647,
+          "cpu_seconds": 0.11934729799997967
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11064443201757967,
+          "cpu_seconds": 0.1087750369999867
+        },
+        "static_all": {
+          "wall_seconds": 0.14099517598515376,
+          "cpu_seconds": 0.13977023299997882
+        },
+        "static_large": {
+          "wall_seconds": 0.15178083500359207,
+          "cpu_seconds": 0.1490523209999992
+        },
+        "static_input": {
+          "wall_seconds": 0.10952689603436738,
+          "cpu_seconds": 0.10746490700000777
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 9500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.2159779949579388,
+          "cpu_seconds": 0.20983806300000651
+        },
+        "static_input": {
+          "wall_seconds": 0.11417023604735732,
+          "cpu_seconds": 0.11159641800000486
+        },
+        "static_large": {
+          "wall_seconds": 0.16155849903589115,
+          "cpu_seconds": 0.1579642149999927
+        },
+        "static_all": {
+          "wall_seconds": 0.15800433896947652,
+          "cpu_seconds": 0.15494124900001793
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.13869631104171276,
+          "cpu_seconds": 0.13429941799998346
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.12052418198436499,
+          "cpu_seconds": 0.11929187600000546
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.1606267699971795,
+          "cpu_seconds": 0.15708653699999786
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.12485780601855367,
+          "cpu_seconds": 0.12189684300000181
+        },
+        "fp32": {
+          "wall_seconds": 0.13561683899024501,
+          "cpu_seconds": 0.13188144200000806
+        },
+        "reference": {
+          "wall_seconds": 0.09282153501408175,
+          "cpu_seconds": 0.09046314799999777
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 10000,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.12962253601290286,
+          "cpu_seconds": 0.12642356300000301
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11121437401743606,
+          "cpu_seconds": 0.10956711699998323
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.11216100200545043,
+          "cpu_seconds": 0.11047566799999231
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1284040089813061,
+          "cpu_seconds": 0.1257235630000082
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11245967104332522,
+          "cpu_seconds": 0.11075246100000413
+        },
+        "static_all": {
+          "wall_seconds": 0.1454167470219545,
+          "cpu_seconds": 0.14398889400001735
+        },
+        "static_large": {
+          "wall_seconds": 0.1620291419676505,
+          "cpu_seconds": 0.15806821599997534
+        },
+        "static_input": {
+          "wall_seconds": 0.12385452899616212,
+          "cpu_seconds": 0.12073186399999258
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.17084829695522785,
+          "cpu_seconds": 0.1672018870000045
+        },
+        "reference": {
+          "wall_seconds": 0.08578833099454641,
+          "cpu_seconds": 0.08412514599999099
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 10500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.1249997679842636,
+          "cpu_seconds": 0.1222309629999927
+        },
+        "reference": {
+          "wall_seconds": 0.08618521800963208,
+          "cpu_seconds": 0.08415529000001243
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.2350525840301998,
+          "cpu_seconds": 0.2289168740000207
+        },
+        "static_input": {
+          "wall_seconds": 0.1228359910310246,
+          "cpu_seconds": 0.1207122360000028
+        },
+        "static_large": {
+          "wall_seconds": 0.1704541920335032,
+          "cpu_seconds": 0.16802065300001345
+        },
+        "static_all": {
+          "wall_seconds": 0.1931655230000615,
+          "cpu_seconds": 0.18781674199999543
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.14348640496609733,
+          "cpu_seconds": 0.13930957200000194
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.15220324200345203,
+          "cpu_seconds": 0.14724758500000235
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.14219253201736137,
+          "cpu_seconds": 0.13765135899998882
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1386924129910767,
+          "cpu_seconds": 0.1344806769999991
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 11000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.17534219601657242,
+          "cpu_seconds": 0.16842823499999326
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1300956629565917,
+          "cpu_seconds": 0.12750881700000605
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12618945899885148,
+          "cpu_seconds": 0.12353107999999224
+        },
+        "static_all": {
+          "wall_seconds": 0.20061180100310594,
+          "cpu_seconds": 0.19409011399997667
+        },
+        "static_large": {
+          "wall_seconds": 0.197292179975193,
+          "cpu_seconds": 0.19137582700000166
+        },
+        "static_input": {
+          "wall_seconds": 0.13620352698490024,
+          "cpu_seconds": 0.13189182599998617
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.184658368001692,
+          "cpu_seconds": 0.17942783499998427
+        },
+        "reference": {
+          "wall_seconds": 0.09001408400945365,
+          "cpu_seconds": 0.08797944399998414
+        },
+        "fp32": {
+          "wall_seconds": 0.12904605001676828,
+          "cpu_seconds": 0.12509447700000464
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10971463698660955,
+          "cpu_seconds": 0.10843324399999688
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 11500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.10356761497678235,
+          "cpu_seconds": 0.10212649799998985
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.11041345197008923,
+          "cpu_seconds": 0.10719767599999841
+        },
+        "fp32": {
+          "wall_seconds": 0.1329788080183789,
+          "cpu_seconds": 0.12818520400000466
+        },
+        "reference": {
+          "wall_seconds": 0.08871816197643057,
+          "cpu_seconds": 0.08584155400001237
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.16243814904009923,
+          "cpu_seconds": 0.15685632900002133
+        },
+        "static_input": {
+          "wall_seconds": 0.12981645099353045,
+          "cpu_seconds": 0.1256782899999962
+        },
+        "static_large": {
+          "wall_seconds": 0.18804440496023744,
+          "cpu_seconds": 0.18232271699997682
+        },
+        "static_all": {
+          "wall_seconds": 0.19358555204235017,
+          "cpu_seconds": 0.18952598499998885
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.12153539498103783,
+          "cpu_seconds": 0.12018706399999246
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.12194044596981257,
+          "cpu_seconds": 0.11925145299997553
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 12000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1308791539631784,
+          "cpu_seconds": 0.12705217800001378
+        },
+        "static_all": {
+          "wall_seconds": 0.18769699399126694,
+          "cpu_seconds": 0.18205948700000363
+        },
+        "static_large": {
+          "wall_seconds": 0.18349905603099614,
+          "cpu_seconds": 0.177802330999981
+        },
+        "static_input": {
+          "wall_seconds": 0.13170536904362962,
+          "cpu_seconds": 0.12784907599998974
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.1742119390401058,
+          "cpu_seconds": 0.16936761499999875
+        },
+        "reference": {
+          "wall_seconds": 0.0933732190169394,
+          "cpu_seconds": 0.0905286719999765
+        },
+        "fp32": {
+          "wall_seconds": 0.12057531403843313,
+          "cpu_seconds": 0.11805793799999265
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10447427904000506,
+          "cpu_seconds": 0.10329775900001437
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.11482929199701175,
+          "cpu_seconds": 0.11092295600002444
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.12641982798231766,
+          "cpu_seconds": 0.12193265400000541
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 12500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1296185910468921,
+          "cpu_seconds": 0.12509367800001314
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.13147551100701094,
+          "cpu_seconds": 0.12714138399999797
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.11983520397916436,
+          "cpu_seconds": 0.1157403279999869
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.12214426405262202,
+          "cpu_seconds": 0.11754535500000429
+        },
+        "fp32": {
+          "wall_seconds": 0.14511717902496457,
+          "cpu_seconds": 0.14057728399998837
+        },
+        "reference": {
+          "wall_seconds": 0.09211300598690286,
+          "cpu_seconds": 0.08965118899999425
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14168360899202526,
+          "cpu_seconds": 0.13937248800002067
+        },
+        "static_input": {
+          "wall_seconds": 0.09973496099701151,
+          "cpu_seconds": 0.09845783800000163
+        },
+        "static_large": {
+          "wall_seconds": 0.15869719203328714,
+          "cpu_seconds": 0.15388575099999002
+        },
+        "static_all": {
+          "wall_seconds": 0.17236481799045578,
+          "cpu_seconds": 0.16735826400000064
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 13000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.18114320002496243,
+          "cpu_seconds": 0.17599319699999683
+        },
+        "static_input": {
+          "wall_seconds": 0.13081757503096014,
+          "cpu_seconds": 0.1270084119999808
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.17020308395149186,
+          "cpu_seconds": 0.16530050399998686
+        },
+        "reference": {
+          "wall_seconds": 0.09273627900984138,
+          "cpu_seconds": 0.08976524400000585
+        },
+        "fp32": {
+          "wall_seconds": 0.13003993703750893,
+          "cpu_seconds": 0.12709805900001925
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.10476716799894348,
+          "cpu_seconds": 0.10378461899998115
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10420282499399036,
+          "cpu_seconds": 0.1022780970000099
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.11093692597933114,
+          "cpu_seconds": 0.10875259199997345
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11313315900042653,
+          "cpu_seconds": 0.11079833299999109
+        },
+        "static_all": {
+          "wall_seconds": 0.16609550901921466,
+          "cpu_seconds": 0.16177090899998348
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 13500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.1530378109891899,
+          "cpu_seconds": 0.14977923600000054
+        },
+        "static_all": {
+          "wall_seconds": 0.1584728870075196,
+          "cpu_seconds": 0.15510936999999103
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.11508129397407174,
+          "cpu_seconds": 0.11209059099999763
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10960204200819135,
+          "cpu_seconds": 0.10803880599999616
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.09735840099165216,
+          "cpu_seconds": 0.0964384060000043
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09112671500770375,
+          "cpu_seconds": 0.090415562000004
+        },
+        "fp32": {
+          "wall_seconds": 0.10218918399186805,
+          "cpu_seconds": 0.10051291499999593
+        },
+        "reference": {
+          "wall_seconds": 0.07594758801860735,
+          "cpu_seconds": 0.07432192099997792
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.14574029500363395,
+          "cpu_seconds": 0.14248835500001178
+        },
+        "static_input": {
+          "wall_seconds": 0.1084793740301393,
+          "cpu_seconds": 0.10586577800000896
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 14000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.14835834101540968,
+          "cpu_seconds": 0.14472430300000383
+        },
+        "reference": {
+          "wall_seconds": 0.08154660399304703,
+          "cpu_seconds": 0.07948576399999752
+        },
+        "fp32": {
+          "wall_seconds": 0.11412778700469062,
+          "cpu_seconds": 0.11203646300000969
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.09967794502153993,
+          "cpu_seconds": 0.09805356599997594
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.10048546403413638,
+          "cpu_seconds": 0.09766620899998202
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.10318894998636097,
+          "cpu_seconds": 0.10088826899999503
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.09518643200863153,
+          "cpu_seconds": 0.09434740500000771
+        },
+        "static_all": {
+          "wall_seconds": 0.1585306579945609,
+          "cpu_seconds": 0.1557346559999928
+        },
+        "static_large": {
+          "wall_seconds": 0.1580799809889868,
+          "cpu_seconds": 0.15472865899999988
+        },
+        "static_input": {
+          "wall_seconds": 0.11230963899288327,
+          "cpu_seconds": 0.1098786880000091
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 14500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.1506302409688942,
+          "cpu_seconds": 0.14703581399999166
+        },
+        "static_input": {
+          "wall_seconds": 0.3524481930071488,
+          "cpu_seconds": 0.34077505600001246
+        },
+        "static_large": {
+          "wall_seconds": 0.4069311850471422,
+          "cpu_seconds": 0.395206308000013
+        },
+        "static_all": {
+          "wall_seconds": 0.31083317601587623,
+          "cpu_seconds": 0.30114643300001376
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.14570902899140492,
+          "cpu_seconds": 0.14313285200000792
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.13764271704712883,
+          "cpu_seconds": 0.13554726499998537
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.1255498139653355,
+          "cpu_seconds": 0.12309659299998543
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.12408158602192998,
+          "cpu_seconds": 0.12136953099999914
+        },
+        "fp32": {
+          "wall_seconds": 0.13134105695644394,
+          "cpu_seconds": 0.12891141099999004
+        },
+        "reference": {
+          "wall_seconds": 0.08489128499059007,
+          "cpu_seconds": 0.08302694399998245
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 15000,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.12753719999454916,
+          "cpu_seconds": 0.12401822299997889
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.12013402301818132,
+          "cpu_seconds": 0.11713195900000528
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.1185761820524931,
+          "cpu_seconds": 0.11645697699998436
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.1449678600183688,
+          "cpu_seconds": 0.14191468399999962
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.2869035149924457,
+          "cpu_seconds": 0.2789906309999992
+        },
+        "static_all": {
+          "wall_seconds": 0.2696985230431892,
+          "cpu_seconds": 0.2614683699999887
+        },
+        "static_large": {
+          "wall_seconds": 0.17087465501390398,
+          "cpu_seconds": 0.16923483799999417
+        },
+        "static_input": {
+          "wall_seconds": 0.18772458902094513,
+          "cpu_seconds": 0.18345508000001587
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.27756610000506043,
+          "cpu_seconds": 0.2704004629999872
+        },
+        "reference": {
+          "wall_seconds": 0.1493434360018,
+          "cpu_seconds": 0.14137452200000666
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 15500,
+      "timings": {
+        "fp32": {
+          "wall_seconds": 0.3018387719639577,
+          "cpu_seconds": 0.28513514599998757
+        },
+        "reference": {
+          "wall_seconds": 0.2911475130240433,
+          "cpu_seconds": 0.2700812450000001
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.3522376479813829,
+          "cpu_seconds": 0.3365167859999758
+        },
+        "static_input": {
+          "wall_seconds": 0.18220283597474918,
+          "cpu_seconds": 0.1758579730000065
+        },
+        "static_large": {
+          "wall_seconds": 0.25533324101706967,
+          "cpu_seconds": 0.24632639400002176
+        },
+        "static_all": {
+          "wall_seconds": 0.2568306280300021,
+          "cpu_seconds": 0.2508880569999974
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.2091993439826183,
+          "cpu_seconds": 0.19878961700001696
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.15908619994297624,
+          "cpu_seconds": 0.15094180299999493
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.15069726499496028,
+          "cpu_seconds": 0.1440309769999999
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.12528238398954272,
+          "cpu_seconds": 0.12158518799998319
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 16000,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.11835930601228029,
+          "cpu_seconds": 0.1151122689999795
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.17848475597565994,
+          "cpu_seconds": 0.16526862800000686
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.2274183360277675,
+          "cpu_seconds": 0.20944407799998999
+        },
+        "static_all": {
+          "wall_seconds": 0.2075062890071422,
+          "cpu_seconds": 0.2002496319999807
+        },
+        "static_large": {
+          "wall_seconds": 0.24568494700361043,
+          "cpu_seconds": 0.235978498999998
+        },
+        "static_input": {
+          "wall_seconds": 0.23592815501615405,
+          "cpu_seconds": 0.22256694399999333
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.4965089060133323,
+          "cpu_seconds": 0.4222413880000033
+        },
+        "reference": {
+          "wall_seconds": 0.15277680900180712,
+          "cpu_seconds": 0.1460130640000159
+        },
+        "fp32": {
+          "wall_seconds": 0.21728289703605697,
+          "cpu_seconds": 0.20779813200002195
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.14542691799579188,
+          "cpu_seconds": 0.14126021600000627
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 16500,
+      "timings": {
+        "dynamic_large": {
+          "wall_seconds": 0.16090403404086828,
+          "cpu_seconds": 0.15605828400001087
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1903384029865265,
+          "cpu_seconds": 0.1714154619999988
+        },
+        "fp32": {
+          "wall_seconds": 0.40211373596685007,
+          "cpu_seconds": 0.35132931199999007
+        },
+        "reference": {
+          "wall_seconds": 0.1641415370395407,
+          "cpu_seconds": 0.15041060300001163
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.34200107399374247,
+          "cpu_seconds": 0.3095032079999953
+        },
+        "static_input": {
+          "wall_seconds": 0.21323442598804832,
+          "cpu_seconds": 0.19736313800001426
+        },
+        "static_large": {
+          "wall_seconds": 0.21109005401376635,
+          "cpu_seconds": 0.20488359899999864
+        },
+        "static_all": {
+          "wall_seconds": 0.23954307299572974,
+          "cpu_seconds": 0.23339106699998524
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.222614593047183,
+          "cpu_seconds": 0.21469119300002149
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.30802260898053646,
+          "cpu_seconds": 0.29246375100001387
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 17000,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.32579504302702844,
+          "cpu_seconds": 0.31100237499998684
+        },
+        "static_all": {
+          "wall_seconds": 0.35948949900921434,
+          "cpu_seconds": 0.3423289830000158
+        },
+        "static_large": {
+          "wall_seconds": 0.33353020704817027,
+          "cpu_seconds": 0.31986583499997323
+        },
+        "static_input": {
+          "wall_seconds": 0.2345823929645121,
+          "cpu_seconds": 0.22326282199998104
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.4321205349988304,
+          "cpu_seconds": 0.41326252199996816
+        },
+        "reference": {
+          "wall_seconds": 0.15890891500748694,
+          "cpu_seconds": 0.15383120500001723
+        },
+        "fp32": {
+          "wall_seconds": 0.5931370260077529,
+          "cpu_seconds": 0.5104924199999914
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.21372896601678804,
+          "cpu_seconds": 0.2004674780000073
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.2216917190235108,
+          "cpu_seconds": 0.20793367099997795
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.20056525099789724,
+          "cpu_seconds": 0.1952333099999919
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 17500,
+      "timings": {
+        "dynamic_recurrent": {
+          "wall_seconds": 0.21448984096059576,
+          "cpu_seconds": 0.20853236099998185
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.20495679799932986,
+          "cpu_seconds": 0.19944436200000837
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.15797889803070575,
+          "cpu_seconds": 0.15398884899997256
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.17149551899638027,
+          "cpu_seconds": 0.16621629999997367
+        },
+        "fp32": {
+          "wall_seconds": 0.2560956709785387,
+          "cpu_seconds": 0.2482227109999826
+        },
+        "reference": {
+          "wall_seconds": 0.13307248102501035,
+          "cpu_seconds": 0.13039168000000245
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.312932793982327,
+          "cpu_seconds": 0.29789163499998494
+        },
+        "static_input": {
+          "wall_seconds": 0.24014702200656757,
+          "cpu_seconds": 0.23119184799998038
+        },
+        "static_large": {
+          "wall_seconds": 0.3031532680033706,
+          "cpu_seconds": 0.2939654209999958
+        },
+        "static_all": {
+          "wall_seconds": 0.3506164400023408,
+          "cpu_seconds": 0.3384353649999525
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 18000,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.2864316789782606,
+          "cpu_seconds": 0.2781390700000088
+        },
+        "static_input": {
+          "wall_seconds": 0.22424781904555857,
+          "cpu_seconds": 0.21610207999998465
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.3284315670025535,
+          "cpu_seconds": 0.3185396789999686
+        },
+        "reference": {
+          "wall_seconds": 0.14762546902056783,
+          "cpu_seconds": 0.14296012300002303
+        },
+        "fp32": {
+          "wall_seconds": 0.25882828899193555,
+          "cpu_seconds": 0.2526359530000377
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.1706238540355116,
+          "cpu_seconds": 0.16641665899999225
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.19490532600320876,
+          "cpu_seconds": 0.18947380900004873
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.23324117402080446,
+          "cpu_seconds": 0.2269180659999961
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.21492861799197271,
+          "cpu_seconds": 0.20935499999995955
+        },
+        "static_all": {
+          "wall_seconds": 0.2471464019617997,
+          "cpu_seconds": 0.23994564899999204
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 18500,
+      "timings": {
+        "static_large": {
+          "wall_seconds": 0.25918499898398295,
+          "cpu_seconds": 0.25115946800002575
+        },
+        "static_all": {
+          "wall_seconds": 0.27965378802036867,
+          "cpu_seconds": 0.27179081999997834
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.1834329420235008,
+          "cpu_seconds": 0.1782024170000227
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.20722632500110194,
+          "cpu_seconds": 0.20050981599996476
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.23833582497900352,
+          "cpu_seconds": 0.23199394499999926
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.24354419898008928,
+          "cpu_seconds": 0.23647600000003877
+        },
+        "fp32": {
+          "wall_seconds": 0.25687270500930026,
+          "cpu_seconds": 0.25082186599996703
+        },
+        "reference": {
+          "wall_seconds": 0.1310348020051606,
+          "cpu_seconds": 0.12743984799999453
+        },
+        "static_recurrent": {
+          "wall_seconds": 0.40442514000460505,
+          "cpu_seconds": 0.3945717109999691
+        },
+        "static_input": {
+          "wall_seconds": 0.2750944359577261,
+          "cpu_seconds": 0.2686537410000369
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 19000,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.41876159800449386,
+          "cpu_seconds": 0.4075359779999985
+        },
+        "reference": {
+          "wall_seconds": 0.18580732500413433,
+          "cpu_seconds": 0.18107185099995604
+        },
+        "fp32": {
+          "wall_seconds": 0.32173165504354984,
+          "cpu_seconds": 0.31186201700000993
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.2363142830436118,
+          "cpu_seconds": 0.22965553500000624
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.2300148280337453,
+          "cpu_seconds": 0.22352661299999
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.26287303399294615,
+          "cpu_seconds": 0.2560538070000007
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.26978101703571156,
+          "cpu_seconds": 0.2624979159999725
+        },
+        "static_all": {
+          "wall_seconds": 0.40361662494251505,
+          "cpu_seconds": 0.39028129100000797
+        },
+        "static_large": {
+          "wall_seconds": 0.34529791702516377,
+          "cpu_seconds": 0.33388658999996323
+        },
+        "static_input": {
+          "wall_seconds": 0.27035950601566583,
+          "cpu_seconds": 0.2593868619999853
+        }
+      }
+    },
+    {
+      "group": 1872,
+      "start": 19500,
+      "timings": {
+        "static_recurrent": {
+          "wall_seconds": 0.36042953794822097,
+          "cpu_seconds": 0.34808562400002074
+        },
+        "static_input": {
+          "wall_seconds": 0.18034176202490926,
+          "cpu_seconds": 0.17583120699998744
+        },
+        "static_large": {
+          "wall_seconds": 0.24225953500717878,
+          "cpu_seconds": 0.23704900000001317
+        },
+        "static_all": {
+          "wall_seconds": 0.24773552699480206,
+          "cpu_seconds": 0.24204407600001332
+        },
+        "dynamic_recurrent": {
+          "wall_seconds": 0.27003927394980565,
+          "cpu_seconds": 0.25989612799997985
+        },
+        "dynamic_input": {
+          "wall_seconds": 0.16710610198788345,
+          "cpu_seconds": 0.16211592399997699
+        },
+        "dynamic_large": {
+          "wall_seconds": 0.2297888189787045,
+          "cpu_seconds": 0.22286302099996647
+        },
+        "dynamic_all": {
+          "wall_seconds": 0.24795469199307263,
+          "cpu_seconds": 0.23922412000001714
+        },
+        "fp32": {
+          "wall_seconds": 0.20396798296133056,
+          "cpu_seconds": 0.19972978399999874
+        },
+        "reference": {
+          "wall_seconds": 0.10779346799245104,
+          "cpu_seconds": 0.10512315199997602
+        }
+      }
+    }
+  ],
+  "reset_repeatability_warmup_shape_dtype_checks": "passed",
+  "note": "One CPU core/thread, alternating 500-row windows. Server minutes calibrated to recorded 46-minute reference, not measured on server; excludes loading and scoring.",
+  "conversions": {
+    "dynamic_all": {
+      "bytes": 605542,
+      "operators": {
+        "Constant": 122,
+        "Sub": 10,
+        "DynamicQuantizeLinear": 6,
+        "Mul": 33,
+        "Slice": 26,
+        "Div": 9,
+        "MatMulInteger": 6,
+        "Add": 23,
+        "Gather": 7,
+        "Cast": 6,
+        "Reciprocal": 1,
+        "Clip": 6,
+        "Shape": 3,
+        "Sqrt": 1,
+        "Flatten": 2,
+        "Unsqueeze": 2,
+        "Log": 4,
+        "Concat": 5,
+        "Split": 1,
+        "Sigmoid": 2,
+        "Tanh": 2,
+        "LayerNormalization": 1,
+        "Erf": 1,
+        "Reshape": 1
+      },
+      "sha256": "0a4e624a2ecd6c310afe8ce4cff24cf534c085d6870e509843aa2d1ebd017ad8"
+    },
+    "dynamic_large": {
+      "bytes": 659364,
+      "operators": {
+        "Constant": 122,
+        "Sub": 10,
+        "DynamicQuantizeLinear": 3,
+        "Mul": 27,
+        "Slice": 26,
+        "Div": 9,
+        "MatMulInteger": 3,
+        "Add": 23,
+        "Gather": 7,
+        "Cast": 3,
+        "Reciprocal": 1,
+        "MatMul": 3,
+        "Shape": 3,
+        "Clip": 6,
+        "Sqrt": 1,
+        "Flatten": 2,
+        "Unsqueeze": 2,
+        "Log": 4,
+        "Concat": 5,
+        "Split": 1,
+        "Sigmoid": 2,
+        "Tanh": 2,
+        "LayerNormalization": 1,
+        "Erf": 1,
+        "Reshape": 1
+      },
+      "sha256": "feedd976c5ab179fbf6504de844df2b587f48fb39dc1a0e7c2bb4baea2f3fb18"
+    },
+    "dynamic_input": {
+      "bytes": 1542700,
+      "operators": {
+        "Constant": 122,
+        "Sub": 10,
+        "MatMul": 5,
+        "Mul": 23,
+        "Slice": 26,
+        "Div": 9,
+        "Add": 23,
+        "Gather": 7,
+        "Reciprocal": 1,
+        "Shape": 3,
+        "Clip": 6,
+        "Sqrt": 1,
+        "Flatten": 2,
+        "Unsqueeze": 2,
+        "Log": 4,
+        "Concat": 5,
+        "DynamicQuantizeLinear": 1,
+        "MatMulInteger": 1,
+        "Cast": 1,
+        "Split": 1,
+        "Sigmoid": 2,
+        "Tanh": 2,
+        "LayerNormalization": 1,
+        "Erf": 1,
+        "Reshape": 1
+      },
+      "sha256": "04feff16da08080fa31745d9d65a2eacfa4705977eb968280564fcaa2922b6d7"
+    },
+    "dynamic_recurrent": {
+      "bytes": 1657018,
+      "operators": {
+        "Constant": 122,
+        "Sub": 10,
+        "DynamicQuantizeLinear": 1,
+        "Mul": 23,
+        "Slice": 26,
+        "Div": 9,
+        "MatMulInteger": 1,
+        "Add": 23,
+        "Gather": 7,
+        "Cast": 1,
+        "Reciprocal": 1,
+        "MatMul": 5,
+        "Shape": 3,
+        "Clip": 6,
+        "Sqrt": 1,
+        "Flatten": 2,
+        "Unsqueeze": 2,
+        "Log": 4,
+        "Concat": 5,
+        "Split": 1,
+        "Sigmoid": 2,
+        "Tanh": 2,
+        "LayerNormalization": 1,
+        "Erf": 1,
+        "Reshape": 1
+      },
+      "sha256": "38c68fd89bf37f8124de4dc89e537bc073a1f93ef7884c96373a99320064bc04"
+    },
+    "static_all": {
+      "bytes": 608359,
+      "operators": {
+        "Constant": 122,
+        "Sub": 10,
+        "DequantizeLinear": 18,
+        "QuantizeLinear": 12,
+        "Mul": 21,
+        "Div": 9,
+        "Add": 23,
+        "Gather": 7,
+        "MatMul": 6,
+        "Slice": 26,
+        "Reciprocal": 1,
+        "Clip": 6,
+        "Shape": 3,
+        "Sqrt": 1,
+        "Flatten": 2,
+        "Unsqueeze": 2,
+        "Log": 4,
+        "Concat": 5,
+        "Split": 1,
+        "Sigmoid": 2,
+        "Tanh": 2,
+        "LayerNormalization": 1,
+        "Erf": 1,
+        "Reshape": 1
+      },
+      "sha256": "a33a87e6126fb2ead15cb23e2c9f3b2a7fe7c1768732af70271ae8efd36fcced"
+    },
+    "static_large": {
+      "bytes": 660786,
+      "operators": {
+        "Constant": 122,
+        "Sub": 10,
+        "QuantizeLinear": 6,
+        "DequantizeLinear": 9,
+        "Mul": 21,
+        "Div": 9,
+        "Add": 23,
+        "Gather": 7,
+        "MatMul": 6,
+        "Slice": 26,
+        "Reciprocal": 1,
+        "Shape": 3,
+        "Clip": 6,
+        "Sqrt": 1,
+        "Flatten": 2,
+        "Unsqueeze": 2,
+        "Log": 4,
+        "Concat": 5,
+        "Split": 1,
+        "Sigmoid": 2,
+        "Tanh": 2,
+        "LayerNormalization": 1,
+        "Erf": 1,
+        "Reshape": 1
+      },
+      "sha256": "dd2dfb484ca2192e92a26590aada54ae9b64e81002036c19c5d997150626aa81"
+    },
+    "static_input": {
+      "bytes": 1543178,
+      "operators": {
+        "Constant": 122,
+        "Sub": 10,
+        "DequantizeLinear": 3,
+        "MatMul": 6,
+        "Mul": 21,
+        "Slice": 26,
+        "Div": 9,
+        "Add": 23,
+        "Gather": 7,
+        "Reciprocal": 1,
+        "Shape": 3,
+        "Clip": 6,
+        "Sqrt": 1,
+        "Flatten": 2,
+        "Unsqueeze": 2,
+        "Log": 4,
+        "Concat": 5,
+        "QuantizeLinear": 2,
+        "Split": 1,
+        "Sigmoid": 2,
+        "Tanh": 2,
+        "LayerNormalization": 1,
+        "Erf": 1,
+        "Reshape": 1
+      },
+      "sha256": "6d766e13bcc936851ebd4f9ce37a464b5c53472ab3d0d974c161b27bba9f2f1e"
+    },
+    "static_recurrent": {
+      "bytes": 1657466,
+      "operators": {
+        "Constant": 122,
+        "Sub": 10,
+        "QuantizeLinear": 2,
+        "DequantizeLinear": 3,
+        "Mul": 21,
+        "Div": 9,
+        "Add": 23,
+        "Gather": 7,
+        "MatMul": 6,
+        "Slice": 26,
+        "Reciprocal": 1,
+        "Shape": 3,
+        "Clip": 6,
+        "Sqrt": 1,
+        "Flatten": 2,
+        "Unsqueeze": 2,
+        "Log": 4,
+        "Concat": 5,
+        "Split": 1,
+        "Sigmoid": 2,
+        "Tanh": 2,
+        "LayerNormalization": 1,
+        "Erf": 1,
+        "Reshape": 1
+      },
+      "sha256": "54dada22796e1f59b6dc7cb692747aac344608b016d51a704bc6b6f4c86f71ea"
+    }
+  },
+  "calibration_groups": [
+    1,
+    937,
+    1871
+  ],
+  "source": {
+    "bytes": 2235505,
+    "operators": {
+      "Sub": 10,
+      "Div": 9,
+      "Constant": 122,
+      "Gather": 7,
+      "Mul": 21,
+      "Add": 23,
+      "Reciprocal": 1,
+      "Clip": 6,
+      "Sqrt": 1,
+      "Slice": 26,
+      "Flatten": 2,
+      "Unsqueeze": 2,
+      "Log": 4,
+      "Concat": 5,
+      "MatMul": 6,
+      "Split": 1,
+      "Sigmoid": 2,
+      "Shape": 3,
+      "Tanh": 2,
+      "LayerNormalization": 1,
+      "Erf": 1,
+      "Reshape": 1
+    },
+    "sha256": "18376109f15dd0ef0e85c63c565fd457a50309be02e09637fc9141e073acb2a4"
+  }
+}

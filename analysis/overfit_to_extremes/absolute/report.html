@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>MLP_EMA absolute target quartiles</title>
+<style>body{font:16px/1.6 system-ui;max-width:1050px;margin:40px auto;padding:0 24px;color:#182536}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:10px;border-bottom:1px solid #ccd5df}th:first-child,td:first-child{text-align:left}img{width:100%}code{background:#edf1f5;padding:2px 5px}</style>
+<h1>MLP_EMA: absolute target quartiles</h1>
+<p>Evaluated <code>experiments/mlp_ema/best.pt</code> on all 1,873 validation sequences and 3,528,273 scored rows. Quartiles use absolute target magnitude; scores retain signed targets and predictions.</p>
+<table><thead><tr><th>Magnitude quartile</th><th>t0 WP</th><th>t1 WP</th><th>Average WP</th><th>MAE</th><th>MSE</th><th>Zero-prediction MSE</th></tr></thead><tbody>
+<tr><td>Q1: smallest</td><td>0.314504</td><td>0.235748</td><td>0.275126</td><td>0.561625</td><td>0.478240</td><td>0.053449</td></tr>
+<tr><td>Q2</td><td>0.583827</td><td>0.586581</td><td>0.585204</td><td>0.503366</td><td>0.431076</td><td>0.417783</td></tr>
+<tr><td>Q3</td><td>0.698283</td><td>0.698638</td><td>0.698460</td><td>0.578513</td><td>0.671782</td><td>1.370581</td></tr>
+<tr><td>Q4: largest</td><td>0.645357</td><td>0.660455</td><td>0.652906</td><td>0.905532</td><td>1.305888</td><td>3.129783</td></tr>
+</tbody></table>
+<img src="quartile_scores.png" alt="Weighted Pearson and mean absolute error across absolute target quartiles">
+<h2>Interpretation</h2>
+<p>Correlation is weakest for small targets, rises through Q3, then decreases modestly in Q4. Relative to predicting zero, mean MSE is about 8.95 times higher in Q1 and 1.03 times higher in Q2, but about 51% lower in Q3 and 58% lower in Q4. The model's error improvements over zero predictions are concentrated in larger targets.</p>
+<p>This is consistent with emphasizing large targets at the expense of small-target accuracy. It does not establish overfitting or prove that the weighted loss caused the pattern. Target-range and sign variation differ by quartile, and ties change the contributing sequence sets. A matched alternative-loss experiment and train-versus-validation comparison would test causation and generalization.</p>
+<h2>Method</h2>
+<p>Within each sequence and target separately, retain <code>need_prediction AND is_scored</code> rows and calculate quartile boundaries on <code>abs(raw target)</code>, before clipping. Use Q1 ≤ p25, Q2 (p25,p50], Q3 (p50,p75], Q4 &gt; p75. Equal values stay together in the lower bin, so bins may be unequal or empty.</p>
+<p>Compute reference weighted Pearson on signed targets and signed predictions within each nonempty bin. Both are clipped to [−2,2]; weights are absolute clipped targets. Degenerate correlations are zero. Average equally over contributing sequences for each target, then equally over the two targets. Empty bins are excluded.</p>
+<table><thead><tr><th>Contributing sequences</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr></thead><tbody><tr><td>t0</td><td>1873</td><td>1520</td><td>1301</td><td>1858</td></tr><tr><td>t1</td><td>1873</td><td>1638</td><td>1312</td><td>1861</td></tr></tbody></table>
+<p>MAE, MSE and bias compare raw predictions with clipped signed targets. The zero-prediction baseline uses the same rows and averaging. Weight shares are averaged over nonempty bins and need not sum to one across quartiles. Quartile correlations are not directly comparable to the pooled global validation WP, 0.674740.</p>
+<h2>Artifacts and reproduction</h2>
+<ul><li><a href="average_scores.csv">Average scores</a></li><li><a href="quartile_metrics.csv">Per-target metrics and counts</a></li><li><a href="sequence_quartile_metrics.csv">Per-sequence metrics and boundaries</a></li><li><a href="metadata.json">Evaluation metadata</a></li><li><a href="../report.html">Previous signed-quartile report</a></li></ul>
+<p>From the starterpack root: <code>PYTHONPATH=. python analysis/overfit_to_extremes/analyze.py --basis absolute</code>. This regenerates CSVs, metadata and the chart; this HTML records interpretation of this run.</p>
+</html>

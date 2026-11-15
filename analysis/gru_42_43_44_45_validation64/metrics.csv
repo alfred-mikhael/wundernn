@@ -1,0 +1,19 @@
+model,panel,t0,t1,weighted_pearson,blocks,blocks_with_scored_rows,selected_rows,effective_scored_rows,metric_clip,metric_specification,aggregation
+gru_42,scored,0.6619856923659121,0.7036238747243496,0.6828047835451309,64,64,140433,140433,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_42,unscored,0.4794403734044021,0.46415612445561777,0.47179824893000993,64,64,1133231,1133231,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_42,all,0.510316537055925,0.5063775755450516,0.5083470563004883,64,64,1273664,1273664,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_43,scored,0.6829254497713376,0.7118899306388937,0.6974076902051156,64,64,140433,140433,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_43,unscored,0.4926744942143009,0.46500993446501176,0.47884221433965635,64,64,1133231,1133231,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_43,all,0.5248873386411604,0.5087169102118426,0.5168021244265015,64,64,1273664,1273664,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_44,scored,0.6833001703027727,0.7073976661163576,0.6953489182095651,64,64,140433,140433,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_44,unscored,0.4895849995113742,0.4699584133361839,0.47977170642377903,64,64,1133231,1133231,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_44,all,0.5224030524277843,0.5117700374826861,0.5170865449552352,64,64,1273664,1273664,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_45,scored,0.6675665744034084,0.7067751168779864,0.6871708456406974,64,64,140433,140433,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_45,unscored,0.48668388670234675,0.4657261469046078,0.47620501680347727,64,64,1133231,1133231,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+gru_45,all,0.5170817030995252,0.5083384255101653,0.5127100643048452,64,64,1273664,1273664,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+ensemble_42_43_44,scored,0.6816822083995614,0.7135352142171196,0.6976087113083405,64,64,140433,140433,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+ensemble_42_43_44,unscored,0.49731326683909494,0.4773625915952206,0.4873379292171578,64,64,1133231,1133231,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+ensemble_42_43_44,all,0.5283512043148593,0.5187693025009318,0.5235602534078956,64,64,1273664,1273664,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+ensemble_equal,scored,0.6800715434970854,0.7137742972180969,0.6969229203575912,64,64,140433,140433,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+ensemble_equal,unscored,0.498517067516856,0.478572666985352,0.488544867251104,64,64,1133231,1133231,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows
+ensemble_equal,all,0.5289873335341266,0.5197673701636669,0.5243773518488968,64,64,1273664,1273664,"[-2.0, 2.0]",global_wp,mean of two target-wise global clipped Weighted Pearson correlations over all masked rows

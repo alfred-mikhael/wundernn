@@ -1,0 +1,102 @@
+{
+  "results": [
+    {
+      "variant": "fp32",
+      "model": "analysis/gru_ensemble_optimization/film_pair/int8/fp32.onnx",
+      "us_per_row": 256.3695515598738,
+      "estimated_server_minutes": 68.8363074616181,
+      "weighted_pearson": 0.5902222838219162,
+      "fp32_weighted_pearson": 0.5902222838219162,
+      "paired_fp32_minutes": 68.8363074616181,
+      "validation_sequences": 16,
+      "validation_rows": 320000
+    },
+    {
+      "variant": "dynamic_all",
+      "model": "analysis/gru_ensemble_optimization/film_pair/int8/dynamic_all.onnx",
+      "us_per_row": 219.0779927321273,
+      "estimated_server_minutes": 58.8233664022339,
+      "weighted_pearson": 0.5874649990900265,
+      "fp32_weighted_pearson": 0.5902222838219162,
+      "paired_fp32_minutes": 68.8363074616181,
+      "validation_sequences": 16,
+      "validation_rows": 320000
+    },
+    {
+      "variant": "dynamic_large",
+      "model": "analysis/gru_ensemble_optimization/film_pair/int8/dynamic_large.onnx",
+      "us_per_row": 219.69866122617532,
+      "estimated_server_minutes": 58.99001851449947,
+      "weighted_pearson": 0.5875323415306561,
+      "fp32_weighted_pearson": 0.5902222838219162,
+      "paired_fp32_minutes": 68.8363074616181,
+      "validation_sequences": 16,
+      "validation_rows": 320000
+    },
+    {
+      "variant": "dynamic_large_reduced",
+      "model": "analysis/gru_ensemble_optimization/film_pair/int8/dynamic_large_reduced.onnx",
+      "us_per_row": 183.75569290383282,
+      "estimated_server_minutes": 61.157268791497984,
+      "weighted_pearson": 0.5912686743668434,
+      "fp32_weighted_pearson": 0.5902222838219162,
+      "paired_fp32_minutes": 66.70561787312377,
+      "validation_sequences": 16,
+      "validation_rows": 320000
+    }
+  ],
+  "screening_statistics": {
+    "fp32": {
+      "us_per_row": 335.3323311030787,
+      "estimated_server_minutes": 72.60515124096068
+    },
+    "dynamic_all": {
+      "us_per_row": 264.43188403500244,
+      "estimated_server_minutes": 57.253998951242984
+    },
+    "dynamic_large": {
+      "us_per_row": 263.16343914174166,
+      "estimated_server_minutes": 56.97935906485603
+    },
+    "dynamic_input": {
+      "us_per_row": 300.6044736432765,
+      "estimated_server_minutes": 65.08597963335212
+    },
+    "dynamic_recurrent": {
+      "us_per_row": 313.3799376849007,
+      "estimated_server_minutes": 67.85208481582693
+    },
+    "static_all": {
+      "us_per_row": 440.97847294372815,
+      "estimated_server_minutes": 95.47933721978448
+    },
+    "static_large": {
+      "us_per_row": 439.9588609298614,
+      "estimated_server_minutes": 95.2585738826187
+    },
+    "static_input": {
+      "us_per_row": 324.3436644018705,
+      "estimated_server_minutes": 70.22591806307639
+    },
+    "static_recurrent": {
+      "us_per_row": 472.4084070437433,
+      "estimated_server_minutes": 102.28445234637681
+    },
+    "reference": {
+      "us_per_row": 212.4544466486744,
+      "estimated_server_minutes": 46.0
+    }
+  },
+  "screening_report": "screening.json",
+  "verification_reports": [
+    "verification.json",
+    "reduced_verification.json"
+  ],
+  "refinement_report": "refinements.json",
+  "notes": [
+    "Projections calibrated to a recorded 46-minute reference; excludes loading and scoring, not a server measurement.",
+    "All accuracy figures in results are from the same 16 sequences (320,000 rows), not full validation.",
+    "Per-channel refinements are unsupported by the tested packed DynamicQuantizeMatMul kernel; see refinement errors.",
+    "All variants preserve FP32 feature statistics, nonlinearities and persistent state; selected matrix multiplications use INT8."
+  ]
+}

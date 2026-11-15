@@ -1,0 +1,83 @@
+{
+  "torch_version": "2.15.0+cu132",
+  "checkpoints": [
+    "analysis/gru_ensemble_optimization/film_pair/gru_lag_profile_long_horizon_debiased_full_training.pt",
+    "analysis/gru_ensemble_optimization/film_pair/gru_film_smooth_loss_full_train.pt"
+  ],
+  "models": {
+    "fp32": {
+      "input_shapes": [
+        [
+          1,
+          1,
+          112
+        ],
+        [
+          4,
+          1,
+          128
+        ],
+        [
+          1,
+          4,
+          30
+        ],
+        [
+          1,
+          4,
+          30
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ],
+      "bf16_buffers": []
+    },
+    "bf16": {
+      "input_shapes": [
+        [
+          1,
+          1,
+          112
+        ],
+        [
+          4,
+          1,
+          128
+        ],
+        [
+          1,
+          4,
+          30
+        ],
+        [
+          1,
+          4,
+          30
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ],
+      "bf16_buffers": [
+        "input_weight",
+        "layer_weight",
+        "recurrent_weight"
+      ]
+    }
+  }
+}

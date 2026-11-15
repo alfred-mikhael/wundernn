@@ -1,0 +1,46 @@
+{
+  "checkpoint": {
+    "path": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/gru_raw_mse_then_finetune/best.pt",
+    "epoch": 10,
+    "architecture": "gru",
+    "checkpoint_metrics": {
+      "epoch": 10,
+      "train_loss": 1.3628363598894615,
+      "train_mse": 0.9482307881962978,
+      "valid_mse": 0.9803012002808279,
+      "valid_wp": 0.6609036532260952,
+      "valid_unscored_wp": 0.4689292341917447,
+      "valid_all_wp": 0.49921962318377033,
+      "valid_t0_wp": 0.6637798178591449,
+      "valid_t1_wp": 0.6580274885930457,
+      "learning_rate": 0.0007940987335200904,
+      "next_learning_rate": 0.00075025,
+      "loss_alpha": 1.0
+    }
+  },
+  "dataset": "datasets/valid.parquet",
+  "inference_result": {
+    "mse": 0.8204862388416703,
+    "loss": 0.8204862379133716,
+    "t0": 0.663337064436419,
+    "t1": 0.672128484598578,
+    "weighted_pearson": 0.6677327745174986,
+    "blocks": 1873,
+    "blocks_with_scored_rows": 1873,
+    "selected_rows": 3528273,
+    "effective_scored_rows": 3528273,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows",
+    "unscored_weighted_pearson": 0.4541610645099251,
+    "all_weighted_pearson": 0.48745904045796545
+  },
+  "mask": "need_prediction AND is_scored",
+  "quartiles": "Raw absolute targets; ties stay in lower bin",
+  "errors": "Raw predictions minus targets clipped to [-2,2]",
+  "score": "Reference weighted Pearson, clips targets and predictions to [-2,2]",
+  "sequence_aggregation": "Equal sequence weight then equal target weight"
+}

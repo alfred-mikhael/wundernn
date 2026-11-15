@@ -1,0 +1,2259 @@
+{
+  "statistics": {
+    "ensemble": {
+      "sequence_seconds": [
+        4.282979587034788,
+        4.097436478128657,
+        4.176470507809427
+      ],
+      "us_per_row": 209.28144288288118,
+      "local_minutes": 137.42814749309198,
+      "server_minutes": 59.84152627877841,
+      "paired_median_server_minutes": 59.03884449428745,
+      "paired_10th_90th_server_minutes": [
+        52.88105477407126,
+        66.65915029071418
+      ]
+    },
+    "single": {
+      "sequence_seconds": [
+        1.97398528305348,
+        1.906988536939025,
+        1.916200695966836
+      ],
+      "us_per_row": 96.61957526598901,
+      "local_minutes": 63.446854424666114,
+      "server_minutes": 27.627212296886526,
+      "paired_median_server_minutes": 27.95350336122057,
+      "paired_10th_90th_server_minutes": [
+        24.744346445928517,
+        30.43396015976805
+      ]
+    },
+    "server_reference": {
+      "sequence_seconds": [
+        3.276709354831837,
+        3.0592361538438126,
+        3.3164951671496965
+      ],
+      "us_per_row": 160.87401126375576,
+      "local_minutes": 105.64060072986628
+    }
+  },
+  "server_reference": {
+    "model": "gru_ema_std",
+    "minutes": 46,
+    "rows": 39400000
+  },
+  "server_reference_source": "analysis/validation_failures_gru_tcn_vs_small/ensemble_runtime.json",
+  "ensemble_to_single_ratio": 2.166035633118232,
+  "checkpoints": [
+    {
+      "path": "experiments/gru_ensemble/gru_42/best.pt",
+      "sha256": "4df759eb6fb52efdbeb28ede6169934bb6e84349d59b1c1d24e19bbbedb9c95b",
+      "epoch": 16
+    },
+    {
+      "path": "experiments/gru_ensemble/gru_43/best.pt",
+      "sha256": "7c83bf81175fd9a412b004f79f259c1e5819362b49817503595602251637d5e6",
+      "epoch": 16
+    },
+    {
+      "path": "experiments/gru_ensemble/gru_44/best.pt",
+      "sha256": "d89f2cfe1f41d79bcf01a35db0cac0f1825ec2848e986b51f9ac592c773c5877",
+      "epoch": 15
+    },
+    {
+      "path": "experiments/gru_ensemble/gru_45/best.pt",
+      "sha256": "0a5cb5b8ce9117c4d1ae6ee2d979812f2eec0f9d1a2734c1d92b30d37d0e2b70",
+      "epoch": 13
+    }
+  ],
+  "weights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "samples": [
+    {
+      "row_group": 0,
+      "start": 0,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.1237797670182772,
+          "cpu_seconds": 0.11974769400000085
+        },
+        "single": {
+          "wall_seconds": 0.05330699804471806,
+          "cpu_seconds": 0.05202130500000024
+        },
+        "server_reference": {
+          "wall_seconds": 0.09313766402192414,
+          "cpu_seconds": 0.09121934600000081
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08980823296587914,
+          "cpu_seconds": 0.08822350400000012
+        },
+        "single": {
+          "wall_seconds": 0.05238252499839291,
+          "cpu_seconds": 0.050919140999997836
+        },
+        "ensemble": {
+          "wall_seconds": 0.10822735395049676,
+          "cpu_seconds": 0.10609120399999838
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 1000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.05183843901613727,
+          "cpu_seconds": 0.050383712000002134
+        },
+        "server_reference": {
+          "wall_seconds": 0.08654370601288974,
+          "cpu_seconds": 0.08396518200000003
+        },
+        "ensemble": {
+          "wall_seconds": 0.10840728698531166,
+          "cpu_seconds": 0.10569677700000213
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 1500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.10595200298121199,
+          "cpu_seconds": 0.10361212599999803
+        },
+        "server_reference": {
+          "wall_seconds": 0.10263214801670983,
+          "cpu_seconds": 0.09918346899999975
+        },
+        "single": {
+          "wall_seconds": 0.05222665797919035,
+          "cpu_seconds": 0.05083545399999778
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 2000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.11683323897887021,
+          "cpu_seconds": 0.1147354699999994
+        },
+        "ensemble": {
+          "wall_seconds": 0.13119327800814062,
+          "cpu_seconds": 0.12809031799999815
+        },
+        "single": {
+          "wall_seconds": 0.05737511097686365,
+          "cpu_seconds": 0.055706543999999525
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 2500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.05740258103469387,
+          "cpu_seconds": 0.05602843699999838
+        },
+        "ensemble": {
+          "wall_seconds": 0.11444396898150444,
+          "cpu_seconds": 0.11175663999999941
+        },
+        "server_reference": {
+          "wall_seconds": 0.08522920799441636,
+          "cpu_seconds": 0.08326993799999727
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 3000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.1104664370068349,
+          "cpu_seconds": 0.10709078999999733
+        },
+        "single": {
+          "wall_seconds": 0.05115914298221469,
+          "cpu_seconds": 0.049304633999998515
+        },
+        "server_reference": {
+          "wall_seconds": 0.08074514399049804,
+          "cpu_seconds": 0.07838880999999986
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 3500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07829147699521855,
+          "cpu_seconds": 0.07647302800000233
+        },
+        "single": {
+          "wall_seconds": 0.04729304899228737,
+          "cpu_seconds": 0.04600059999999928
+        },
+        "ensemble": {
+          "wall_seconds": 0.11294039199128747,
+          "cpu_seconds": 0.10957497400000094
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 4000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04904876695945859,
+          "cpu_seconds": 0.04811129400000169
+        },
+        "server_reference": {
+          "wall_seconds": 0.07632303703576326,
+          "cpu_seconds": 0.07455326899999903
+        },
+        "ensemble": {
+          "wall_seconds": 0.0962411219952628,
+          "cpu_seconds": 0.09389218899999818
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 4500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09618703200249001,
+          "cpu_seconds": 0.09345899000000202
+        },
+        "server_reference": {
+          "wall_seconds": 0.07346116099506617,
+          "cpu_seconds": 0.07198799800000089
+        },
+        "single": {
+          "wall_seconds": 0.04371772496961057,
+          "cpu_seconds": 0.042569061000001795
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 5000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.06920329696731642,
+          "cpu_seconds": 0.06843206000000279
+        },
+        "ensemble": {
+          "wall_seconds": 0.09115601697703823,
+          "cpu_seconds": 0.08893593500000208
+        },
+        "single": {
+          "wall_seconds": 0.045423336036037654,
+          "cpu_seconds": 0.044222044000001404
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 5500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04328550200443715,
+          "cpu_seconds": 0.04236372099999741
+        },
+        "ensemble": {
+          "wall_seconds": 0.09456914698239416,
+          "cpu_seconds": 0.0926612829999982
+        },
+        "server_reference": {
+          "wall_seconds": 0.0796710720169358,
+          "cpu_seconds": 0.07734335900000033
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 6000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.10794741299469024,
+          "cpu_seconds": 0.10575457699999902
+        },
+        "single": {
+          "wall_seconds": 0.0500661589903757,
+          "cpu_seconds": 0.04820137400000135
+        },
+        "server_reference": {
+          "wall_seconds": 0.08510117401601747,
+          "cpu_seconds": 0.08306926799999914
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 6500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08254422998288646,
+          "cpu_seconds": 0.08111907500000015
+        },
+        "single": {
+          "wall_seconds": 0.048436290002427995,
+          "cpu_seconds": 0.04715506100000155
+        },
+        "ensemble": {
+          "wall_seconds": 0.10773236100794747,
+          "cpu_seconds": 0.10590613200000121
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 7000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04702959500718862,
+          "cpu_seconds": 0.04618094199999945
+        },
+        "server_reference": {
+          "wall_seconds": 0.0883975499891676,
+          "cpu_seconds": 0.08621467399999716
+        },
+        "ensemble": {
+          "wall_seconds": 0.09926248894771561,
+          "cpu_seconds": 0.09632318100000248
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 7500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09334639902226627,
+          "cpu_seconds": 0.09111589699999811
+        },
+        "server_reference": {
+          "wall_seconds": 0.08027956896694377,
+          "cpu_seconds": 0.07751498400000045
+        },
+        "single": {
+          "wall_seconds": 0.043967957026325166,
+          "cpu_seconds": 0.043485058999998216
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 8000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07904840697301552,
+          "cpu_seconds": 0.07717303500000128
+        },
+        "ensemble": {
+          "wall_seconds": 0.10907025303458795,
+          "cpu_seconds": 0.1064298920000013
+        },
+        "single": {
+          "wall_seconds": 0.04738179600099102,
+          "cpu_seconds": 0.04614184100000074
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 8500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04942906298674643,
+          "cpu_seconds": 0.0479637540000013
+        },
+        "ensemble": {
+          "wall_seconds": 0.10476413503056392,
+          "cpu_seconds": 0.10267673799999955
+        },
+        "server_reference": {
+          "wall_seconds": 0.08871350804110989,
+          "cpu_seconds": 0.08670034999999743
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 9000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.14515691401902586,
+          "cpu_seconds": 0.14178750900000026
+        },
+        "single": {
+          "wall_seconds": 0.05323262501042336,
+          "cpu_seconds": 0.0521530640000023
+        },
+        "server_reference": {
+          "wall_seconds": 0.07953225099481642,
+          "cpu_seconds": 0.0777008309999978
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 9500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07793803000822663,
+          "cpu_seconds": 0.07600042600000023
+        },
+        "single": {
+          "wall_seconds": 0.04582649900112301,
+          "cpu_seconds": 0.045107248000000766
+        },
+        "ensemble": {
+          "wall_seconds": 0.09925071703037247,
+          "cpu_seconds": 0.09671652899999827
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 10000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.05940882704453543,
+          "cpu_seconds": 0.05810854799999987
+        },
+        "server_reference": {
+          "wall_seconds": 0.09551104495767504,
+          "cpu_seconds": 0.09349364500000235
+        },
+        "ensemble": {
+          "wall_seconds": 0.13390160899143666,
+          "cpu_seconds": 0.12926627100000232
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 10500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.1355288649792783,
+          "cpu_seconds": 0.1305239339999993
+        },
+        "server_reference": {
+          "wall_seconds": 0.10382060799747705,
+          "cpu_seconds": 0.101186043000002
+        },
+        "single": {
+          "wall_seconds": 0.058166132017504424,
+          "cpu_seconds": 0.057033743999998165
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 11000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.09143063396913931,
+          "cpu_seconds": 0.08901349199999942
+        },
+        "ensemble": {
+          "wall_seconds": 0.11598251498071477,
+          "cpu_seconds": 0.11270358599999852
+        },
+        "single": {
+          "wall_seconds": 0.053799235029146075,
+          "cpu_seconds": 0.052488703000001635
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 11500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.052328441001009196,
+          "cpu_seconds": 0.05088776600000244
+        },
+        "ensemble": {
+          "wall_seconds": 0.10457665001740679,
+          "cpu_seconds": 0.10227811699999734
+        },
+        "server_reference": {
+          "wall_seconds": 0.07705898495623842,
+          "cpu_seconds": 0.0749527669999992
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 12000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.11472241801675409,
+          "cpu_seconds": 0.11153975700000274
+        },
+        "single": {
+          "wall_seconds": 0.05124405201058835,
+          "cpu_seconds": 0.05019859300000107
+        },
+        "server_reference": {
+          "wall_seconds": 0.08270000602351502,
+          "cpu_seconds": 0.08073681299999791
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 12500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.09321180102415383,
+          "cpu_seconds": 0.091239293000001
+        },
+        "single": {
+          "wall_seconds": 0.06270883599063382,
+          "cpu_seconds": 0.061870591999998226
+        },
+        "ensemble": {
+          "wall_seconds": 0.11243352497695014,
+          "cpu_seconds": 0.11004696100000189
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 13000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.047328300948720425,
+          "cpu_seconds": 0.045907481000000416
+        },
+        "server_reference": {
+          "wall_seconds": 0.07550176698714495,
+          "cpu_seconds": 0.07422803899999764
+        },
+        "ensemble": {
+          "wall_seconds": 0.09370129596209154,
+          "cpu_seconds": 0.09161976200000055
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 13500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.08967504202155396,
+          "cpu_seconds": 0.088718085
+        },
+        "server_reference": {
+          "wall_seconds": 0.07279734598705545,
+          "cpu_seconds": 0.07047767100000257
+        },
+        "single": {
+          "wall_seconds": 0.04288241203175858,
+          "cpu_seconds": 0.04213704800000073
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 14000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07119952497305349,
+          "cpu_seconds": 0.06952573099999881
+        },
+        "ensemble": {
+          "wall_seconds": 0.09114192303968593,
+          "cpu_seconds": 0.08955537100000299
+        },
+        "single": {
+          "wall_seconds": 0.04678272601449862,
+          "cpu_seconds": 0.04551837800000058
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 14500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04509321000659838,
+          "cpu_seconds": 0.044097674999999725
+        },
+        "ensemble": {
+          "wall_seconds": 0.09660489001544192,
+          "cpu_seconds": 0.09376071899999872
+        },
+        "server_reference": {
+          "wall_seconds": 0.07328889501513913,
+          "cpu_seconds": 0.07130091399999827
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 15000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09257467900170013,
+          "cpu_seconds": 0.09021428400000175
+        },
+        "single": {
+          "wall_seconds": 0.04464307299349457,
+          "cpu_seconds": 0.04317739600000081
+        },
+        "server_reference": {
+          "wall_seconds": 0.06990155699895695,
+          "cpu_seconds": 0.06888543600000219
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 15500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.06980603601550683,
+          "cpu_seconds": 0.0684800509999981
+        },
+        "single": {
+          "wall_seconds": 0.04475428396835923,
+          "cpu_seconds": 0.04356791100000024
+        },
+        "ensemble": {
+          "wall_seconds": 0.0931079969741404,
+          "cpu_seconds": 0.09147436499999984
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 16000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04415376397082582,
+          "cpu_seconds": 0.043653276000000574
+        },
+        "server_reference": {
+          "wall_seconds": 0.06970272795297205,
+          "cpu_seconds": 0.06893739999999937
+        },
+        "ensemble": {
+          "wall_seconds": 0.0898143969825469,
+          "cpu_seconds": 0.0881214849999985
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 16500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09032989904517308,
+          "cpu_seconds": 0.08833938200000091
+        },
+        "server_reference": {
+          "wall_seconds": 0.073564492049627,
+          "cpu_seconds": 0.07185303800000042
+        },
+        "single": {
+          "wall_seconds": 0.04646827996475622,
+          "cpu_seconds": 0.04530464099999776
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 17000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08036587998503819,
+          "cpu_seconds": 0.07857960999999847
+        },
+        "ensemble": {
+          "wall_seconds": 0.10900216904701665,
+          "cpu_seconds": 0.1065285220000014
+        },
+        "single": {
+          "wall_seconds": 0.04830031201709062,
+          "cpu_seconds": 0.047350667999999985
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 17500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.05261667998274788,
+          "cpu_seconds": 0.05156744299999971
+        },
+        "ensemble": {
+          "wall_seconds": 0.1056251089903526,
+          "cpu_seconds": 0.10393869199999983
+        },
+        "server_reference": {
+          "wall_seconds": 0.07434612698853016,
+          "cpu_seconds": 0.07273312900000306
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 18000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09458482300397009,
+          "cpu_seconds": 0.09279406099999932
+        },
+        "single": {
+          "wall_seconds": 0.046017180022317916,
+          "cpu_seconds": 0.04444523100000097
+        },
+        "server_reference": {
+          "wall_seconds": 0.07577672699699178,
+          "cpu_seconds": 0.0736108729999998
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 18500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07540150301065296,
+          "cpu_seconds": 0.07318214900000086
+        },
+        "single": {
+          "wall_seconds": 0.046226261008996516,
+          "cpu_seconds": 0.04465856299999871
+        },
+        "ensemble": {
+          "wall_seconds": 0.09478922799462453,
+          "cpu_seconds": 0.09246927799999938
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 19000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04364942602114752,
+          "cpu_seconds": 0.04288522599999922
+        },
+        "server_reference": {
+          "wall_seconds": 0.08016412000870332,
+          "cpu_seconds": 0.07793841200000173
+        },
+        "ensemble": {
+          "wall_seconds": 0.16458930203225464,
+          "cpu_seconds": 0.15896716099999963
+        }
+      }
+    },
+    {
+      "row_group": 0,
+      "start": 19500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.10019876499427482,
+          "cpu_seconds": 0.09759225599999866
+        },
+        "server_reference": {
+          "wall_seconds": 0.07772546797059476,
+          "cpu_seconds": 0.07530058300000064
+        },
+        "single": {
+          "wall_seconds": 0.04758403298910707,
+          "cpu_seconds": 0.04689364699999743
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 0,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09989235596731305,
+          "cpu_seconds": 0.09704162699999941
+        },
+        "single": {
+          "wall_seconds": 0.04466297599719837,
+          "cpu_seconds": 0.043628933000000814
+        },
+        "server_reference": {
+          "wall_seconds": 0.07094571803463623,
+          "cpu_seconds": 0.06991552799999923
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07294941000873223,
+          "cpu_seconds": 0.07121616800000297
+        },
+        "single": {
+          "wall_seconds": 0.04448210698319599,
+          "cpu_seconds": 0.043177330999998986
+        },
+        "ensemble": {
+          "wall_seconds": 0.09150107199093327,
+          "cpu_seconds": 0.08915863800000068
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 1000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04292254999745637,
+          "cpu_seconds": 0.04201668500000011
+        },
+        "server_reference": {
+          "wall_seconds": 0.07603862101677805,
+          "cpu_seconds": 0.07349165399999791
+        },
+        "ensemble": {
+          "wall_seconds": 0.10929911001585424,
+          "cpu_seconds": 0.10647798300000133
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 1500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.1070371360401623,
+          "cpu_seconds": 0.1048400220000012
+        },
+        "server_reference": {
+          "wall_seconds": 0.08408243797020987,
+          "cpu_seconds": 0.0819424220000009
+        },
+        "single": {
+          "wall_seconds": 0.048548124032095075,
+          "cpu_seconds": 0.047719770000000494
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 2000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07877971295965835,
+          "cpu_seconds": 0.0768162499999967
+        },
+        "ensemble": {
+          "wall_seconds": 0.09443417697912082,
+          "cpu_seconds": 0.09227984999999705
+        },
+        "single": {
+          "wall_seconds": 0.04296047700336203,
+          "cpu_seconds": 0.042360838000000456
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 2500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04311116598546505,
+          "cpu_seconds": 0.04213580300000075
+        },
+        "ensemble": {
+          "wall_seconds": 0.09074513899395242,
+          "cpu_seconds": 0.08874999700000075
+        },
+        "server_reference": {
+          "wall_seconds": 0.0897471520002,
+          "cpu_seconds": 0.08832426800000093
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 3000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.14127619500504807,
+          "cpu_seconds": 0.1366807130000005
+        },
+        "single": {
+          "wall_seconds": 0.04375599301420152,
+          "cpu_seconds": 0.042506237000001335
+        },
+        "server_reference": {
+          "wall_seconds": 0.08313143596751615,
+          "cpu_seconds": 0.0802088569999988
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 3500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07339070498710498,
+          "cpu_seconds": 0.07113300099999975
+        },
+        "single": {
+          "wall_seconds": 0.0475345510058105,
+          "cpu_seconds": 0.04600014400000063
+        },
+        "ensemble": {
+          "wall_seconds": 0.11563583399401978,
+          "cpu_seconds": 0.1120165720000017
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 4000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04561031999764964,
+          "cpu_seconds": 0.045202239999998284
+        },
+        "server_reference": {
+          "wall_seconds": 0.07281719899037853,
+          "cpu_seconds": 0.07146253000000158
+        },
+        "ensemble": {
+          "wall_seconds": 0.09749283804558218,
+          "cpu_seconds": 0.09486403100000018
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 4500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09238007699605078,
+          "cpu_seconds": 0.09052692999999934
+        },
+        "server_reference": {
+          "wall_seconds": 0.0714315990335308,
+          "cpu_seconds": 0.06945721199999966
+        },
+        "single": {
+          "wall_seconds": 0.043327676015906036,
+          "cpu_seconds": 0.04220017300000123
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 5000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.06922109099105,
+          "cpu_seconds": 0.06791239300000029
+        },
+        "ensemble": {
+          "wall_seconds": 0.08963182003935799,
+          "cpu_seconds": 0.08809404099999796
+        },
+        "single": {
+          "wall_seconds": 0.04349594499217346,
+          "cpu_seconds": 0.04227787399999983
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 5500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04341148800449446,
+          "cpu_seconds": 0.042375061000001324
+        },
+        "ensemble": {
+          "wall_seconds": 0.10590572899673134,
+          "cpu_seconds": 0.10231858899999935
+        },
+        "server_reference": {
+          "wall_seconds": 0.07354766101343557,
+          "cpu_seconds": 0.07114638999999912
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 6000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09058073500636965,
+          "cpu_seconds": 0.0896611440000008
+        },
+        "single": {
+          "wall_seconds": 0.04283897898858413,
+          "cpu_seconds": 0.04246363500000072
+        },
+        "server_reference": {
+          "wall_seconds": 0.07077667897101492,
+          "cpu_seconds": 0.06929137399999874
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 6500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.06998304201988503,
+          "cpu_seconds": 0.06921675599999944
+        },
+        "single": {
+          "wall_seconds": 0.06981978297699243,
+          "cpu_seconds": 0.0676664219999985
+        },
+        "ensemble": {
+          "wall_seconds": 0.12131911003962159,
+          "cpu_seconds": 0.11802676199999951
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 7000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04349297599401325,
+          "cpu_seconds": 0.042282587999999066
+        },
+        "server_reference": {
+          "wall_seconds": 0.07082824897952378,
+          "cpu_seconds": 0.06904432500000013
+        },
+        "ensemble": {
+          "wall_seconds": 0.09000201901653782,
+          "cpu_seconds": 0.08802893000000012
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 7500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09054572501918301,
+          "cpu_seconds": 0.08897238699999832
+        },
+        "server_reference": {
+          "wall_seconds": 0.0715076089836657,
+          "cpu_seconds": 0.06943496799999949
+        },
+        "single": {
+          "wall_seconds": 0.04321527399588376,
+          "cpu_seconds": 0.042369309999997995
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 8000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08786389097804204,
+          "cpu_seconds": 0.08558195400000201
+        },
+        "ensemble": {
+          "wall_seconds": 0.1012168790330179,
+          "cpu_seconds": 0.09844365700000068
+        },
+        "single": {
+          "wall_seconds": 0.04949083301471546,
+          "cpu_seconds": 0.0479405419999992
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 8500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04957584902876988,
+          "cpu_seconds": 0.04810434399999863
+        },
+        "ensemble": {
+          "wall_seconds": 0.10356825601775199,
+          "cpu_seconds": 0.10017859899999948
+        },
+        "server_reference": {
+          "wall_seconds": 0.07153282995568588,
+          "cpu_seconds": 0.06986485499999873
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 9000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09813570498954505,
+          "cpu_seconds": 0.09599820900000111
+        },
+        "single": {
+          "wall_seconds": 0.04808095598127693,
+          "cpu_seconds": 0.04652752800000215
+        },
+        "server_reference": {
+          "wall_seconds": 0.07891717401798815,
+          "cpu_seconds": 0.07631475500000207
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 9500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07366064499365166,
+          "cpu_seconds": 0.072583912999999
+        },
+        "single": {
+          "wall_seconds": 0.04631306295050308,
+          "cpu_seconds": 0.0449989869999996
+        },
+        "ensemble": {
+          "wall_seconds": 0.09685834299307317,
+          "cpu_seconds": 0.09419635500000112
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 10000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.045443209004588425,
+          "cpu_seconds": 0.044248061999997645
+        },
+        "server_reference": {
+          "wall_seconds": 0.07512156898155808,
+          "cpu_seconds": 0.07315880000000163
+        },
+        "ensemble": {
+          "wall_seconds": 0.16973207698902115,
+          "cpu_seconds": 0.16419943300000028
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 10500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.11724189697997645,
+          "cpu_seconds": 0.11487725699999984
+        },
+        "server_reference": {
+          "wall_seconds": 0.07898695801850408,
+          "cpu_seconds": 0.07793873800000028
+        },
+        "single": {
+          "wall_seconds": 0.04722482501529157,
+          "cpu_seconds": 0.046659808000001135
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 11000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07779254700290039,
+          "cpu_seconds": 0.07578460099999873
+        },
+        "ensemble": {
+          "wall_seconds": 0.0953318759566173,
+          "cpu_seconds": 0.0932694259999991
+        },
+        "single": {
+          "wall_seconds": 0.0440967230242677,
+          "cpu_seconds": 0.04371174299999936
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 11500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.045083607954438776,
+          "cpu_seconds": 0.04396658799999997
+        },
+        "ensemble": {
+          "wall_seconds": 0.09481381200021133,
+          "cpu_seconds": 0.09235169999999826
+        },
+        "server_reference": {
+          "wall_seconds": 0.07165199099108577,
+          "cpu_seconds": 0.06981099600000107
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 12000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09131694899406284,
+          "cpu_seconds": 0.08941775699999965
+        },
+        "single": {
+          "wall_seconds": 0.04369697702350095,
+          "cpu_seconds": 0.043002817000001414
+        },
+        "server_reference": {
+          "wall_seconds": 0.07874361297581345,
+          "cpu_seconds": 0.07646015299999931
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 12500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08128977997694165,
+          "cpu_seconds": 0.07974410499999962
+        },
+        "single": {
+          "wall_seconds": 0.046115404984448105,
+          "cpu_seconds": 0.04542311599999849
+        },
+        "ensemble": {
+          "wall_seconds": 0.1045481349574402,
+          "cpu_seconds": 0.10190058700000293
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 13000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04853680299129337,
+          "cpu_seconds": 0.047182303000003145
+        },
+        "server_reference": {
+          "wall_seconds": 0.08297288900939748,
+          "cpu_seconds": 0.08122107699999859
+        },
+        "ensemble": {
+          "wall_seconds": 0.09930965298553929,
+          "cpu_seconds": 0.09740826600000219
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 13500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09713845298392698,
+          "cpu_seconds": 0.0948676259999992
+        },
+        "server_reference": {
+          "wall_seconds": 0.07379108102759346,
+          "cpu_seconds": 0.07197319400000168
+        },
+        "single": {
+          "wall_seconds": 0.0674728819867596,
+          "cpu_seconds": 0.06585885499999833
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 14000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.11373970098793507,
+          "cpu_seconds": 0.10981000600000002
+        },
+        "ensemble": {
+          "wall_seconds": 0.09628065902506933,
+          "cpu_seconds": 0.09353871900000144
+        },
+        "single": {
+          "wall_seconds": 0.04598055098904297,
+          "cpu_seconds": 0.04418583800000064
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 14500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.0483267160016112,
+          "cpu_seconds": 0.046807647000001396
+        },
+        "ensemble": {
+          "wall_seconds": 0.09474645700538531,
+          "cpu_seconds": 0.09289940800000096
+        },
+        "server_reference": {
+          "wall_seconds": 0.07308342703618109,
+          "cpu_seconds": 0.07168318399999762
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 15000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.10839824698632583,
+          "cpu_seconds": 0.10584196100000298
+        },
+        "single": {
+          "wall_seconds": 0.04870218597352505,
+          "cpu_seconds": 0.048094961000000325
+        },
+        "server_reference": {
+          "wall_seconds": 0.07997885101940483,
+          "cpu_seconds": 0.07787347800000077
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 15500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07825949101243168,
+          "cpu_seconds": 0.075880429999998
+        },
+        "single": {
+          "wall_seconds": 0.04724998795427382,
+          "cpu_seconds": 0.046158798000000445
+        },
+        "ensemble": {
+          "wall_seconds": 0.10041228798218071,
+          "cpu_seconds": 0.09758558100000059
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 16000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04695523402187973,
+          "cpu_seconds": 0.04588059700000002
+        },
+        "server_reference": {
+          "wall_seconds": 0.07158227200852707,
+          "cpu_seconds": 0.0697253439999983
+        },
+        "ensemble": {
+          "wall_seconds": 0.09631335601443425,
+          "cpu_seconds": 0.09464051100000148
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 16500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09993166400818154,
+          "cpu_seconds": 0.09763416599999886
+        },
+        "server_reference": {
+          "wall_seconds": 0.08148544694995508,
+          "cpu_seconds": 0.0795474119999966
+        },
+        "single": {
+          "wall_seconds": 0.049098843010142446,
+          "cpu_seconds": 0.04833682900000014
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 17000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08261067897547036,
+          "cpu_seconds": 0.0814402869999995
+        },
+        "ensemble": {
+          "wall_seconds": 0.11469958099769428,
+          "cpu_seconds": 0.11166446000000008
+        },
+        "single": {
+          "wall_seconds": 0.058233319025021046,
+          "cpu_seconds": 0.057403260000000955
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 17500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.07530096604023129,
+          "cpu_seconds": 0.07376989400000156
+        },
+        "ensemble": {
+          "wall_seconds": 0.12190333503531292,
+          "cpu_seconds": 0.1189520590000015
+        },
+        "server_reference": {
+          "wall_seconds": 0.06939791899640113,
+          "cpu_seconds": 0.06878697299999459
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 18000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09063547902042046,
+          "cpu_seconds": 0.08871109199999694
+        },
+        "single": {
+          "wall_seconds": 0.04321502096718177,
+          "cpu_seconds": 0.04227316499999745
+        },
+        "server_reference": {
+          "wall_seconds": 0.06895632500527427,
+          "cpu_seconds": 0.0677863480000056
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 18500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.06790952698793262,
+          "cpu_seconds": 0.06706892900000128
+        },
+        "single": {
+          "wall_seconds": 0.042538326990325004,
+          "cpu_seconds": 0.04102330299999579
+        },
+        "ensemble": {
+          "wall_seconds": 0.09438750403933227,
+          "cpu_seconds": 0.0914048550000004
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 19000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.043615680013317615,
+          "cpu_seconds": 0.042121106000003294
+        },
+        "server_reference": {
+          "wall_seconds": 0.07145802798913792,
+          "cpu_seconds": 0.06946481599999998
+        },
+        "ensemble": {
+          "wall_seconds": 0.09144429996376857,
+          "cpu_seconds": 0.08905684500000177
+        }
+      }
+    },
+    {
+      "row_group": 160,
+      "start": 19500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09139250102452934,
+          "cpu_seconds": 0.08868932499999715
+        },
+        "server_reference": {
+          "wall_seconds": 0.06927119701867923,
+          "cpu_seconds": 0.06799597100000199
+        },
+        "single": {
+          "wall_seconds": 0.04345018800813705,
+          "cpu_seconds": 0.04237656199999407
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 0,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09271233400795609,
+          "cpu_seconds": 0.08999620099999817
+        },
+        "single": {
+          "wall_seconds": 0.0425588859943673,
+          "cpu_seconds": 0.042044855999996855
+        },
+        "server_reference": {
+          "wall_seconds": 0.06908631505211815,
+          "cpu_seconds": 0.0680090110000009
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07180703699123114,
+          "cpu_seconds": 0.06935579499999989
+        },
+        "single": {
+          "wall_seconds": 0.044157675991300493,
+          "cpu_seconds": 0.042629441999999074
+        },
+        "ensemble": {
+          "wall_seconds": 0.09081319498363882,
+          "cpu_seconds": 0.08841051299999947
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 1000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04241656803060323,
+          "cpu_seconds": 0.04202933300000211
+        },
+        "server_reference": {
+          "wall_seconds": 0.0685386550030671,
+          "cpu_seconds": 0.06738364299999944
+        },
+        "ensemble": {
+          "wall_seconds": 0.14335943898186088,
+          "cpu_seconds": 0.13850501599999632
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 1500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.13715484098065645,
+          "cpu_seconds": 0.13458198800000076
+        },
+        "server_reference": {
+          "wall_seconds": 0.08868307701777667,
+          "cpu_seconds": 0.08667028499999674
+        },
+        "single": {
+          "wall_seconds": 0.049252631957642734,
+          "cpu_seconds": 0.048667888999993636
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 2000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08914572198409587,
+          "cpu_seconds": 0.08691238099999765
+        },
+        "ensemble": {
+          "wall_seconds": 0.10542573599377647,
+          "cpu_seconds": 0.10239006399999795
+        },
+        "single": {
+          "wall_seconds": 0.04919416701886803,
+          "cpu_seconds": 0.04772044599999958
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 2500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04818444198463112,
+          "cpu_seconds": 0.04744934800000067
+        },
+        "ensemble": {
+          "wall_seconds": 0.09971925895661116,
+          "cpu_seconds": 0.09791943799999814
+        },
+        "server_reference": {
+          "wall_seconds": 0.07813093101140112,
+          "cpu_seconds": 0.07652332299999642
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 3000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09811721497680992,
+          "cpu_seconds": 0.09604920700000008
+        },
+        "single": {
+          "wall_seconds": 0.045292080962099135,
+          "cpu_seconds": 0.044404270999997664
+        },
+        "server_reference": {
+          "wall_seconds": 0.0912871320033446,
+          "cpu_seconds": 0.08873753800000372
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 3500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08906727499561384,
+          "cpu_seconds": 0.0865613789999955
+        },
+        "single": {
+          "wall_seconds": 0.050876200024504215,
+          "cpu_seconds": 0.04956549099999563
+        },
+        "ensemble": {
+          "wall_seconds": 0.11225680803181604,
+          "cpu_seconds": 0.10982621799999492
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 4000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04719391599064693,
+          "cpu_seconds": 0.04594222899999778
+        },
+        "server_reference": {
+          "wall_seconds": 0.0861070139799267,
+          "cpu_seconds": 0.08367519800000167
+        },
+        "ensemble": {
+          "wall_seconds": 0.09713899798225611,
+          "cpu_seconds": 0.0948169710000002
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 4500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.10548417503014207,
+          "cpu_seconds": 0.10336338500000153
+        },
+        "server_reference": {
+          "wall_seconds": 0.11322776100132614,
+          "cpu_seconds": 0.11073452600000167
+        },
+        "single": {
+          "wall_seconds": 0.07347085699439049,
+          "cpu_seconds": 0.07149638599999975
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 5000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.0819286210462451,
+          "cpu_seconds": 0.07954265800000115
+        },
+        "ensemble": {
+          "wall_seconds": 0.1196599510149099,
+          "cpu_seconds": 0.11618536199999596
+        },
+        "single": {
+          "wall_seconds": 0.05446543998550624,
+          "cpu_seconds": 0.05264914099999629
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 5500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04859361599665135,
+          "cpu_seconds": 0.047457422000000804
+        },
+        "ensemble": {
+          "wall_seconds": 0.10004134400514886,
+          "cpu_seconds": 0.09759125899999788
+        },
+        "server_reference": {
+          "wall_seconds": 0.07722544996067882,
+          "cpu_seconds": 0.0747989380000007
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 6000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.10280644195154309,
+          "cpu_seconds": 0.09981738100000115
+        },
+        "single": {
+          "wall_seconds": 0.05175354395760223,
+          "cpu_seconds": 0.05065166999999349
+        },
+        "server_reference": {
+          "wall_seconds": 0.08375955797964707,
+          "cpu_seconds": 0.08154115199999978
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 6500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08037345699267462,
+          "cpu_seconds": 0.0778207020000039
+        },
+        "single": {
+          "wall_seconds": 0.04989537998335436,
+          "cpu_seconds": 0.04843373099999582
+        },
+        "ensemble": {
+          "wall_seconds": 0.11155163001967594,
+          "cpu_seconds": 0.10754313900000056
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 7000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04936562798684463,
+          "cpu_seconds": 0.04814135299999833
+        },
+        "server_reference": {
+          "wall_seconds": 0.07808142103021964,
+          "cpu_seconds": 0.07683835400000305
+        },
+        "ensemble": {
+          "wall_seconds": 0.09824339399347082,
+          "cpu_seconds": 0.09436038800000546
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 7500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.11214713897788897,
+          "cpu_seconds": 0.10988987100000003
+        },
+        "server_reference": {
+          "wall_seconds": 0.08816289901733398,
+          "cpu_seconds": 0.08664166199999812
+        },
+        "single": {
+          "wall_seconds": 0.05118245002813637,
+          "cpu_seconds": 0.05011837700000399
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 8000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.10857402300462127,
+          "cpu_seconds": 0.10548412899999704
+        },
+        "ensemble": {
+          "wall_seconds": 0.15382507402682677,
+          "cpu_seconds": 0.15108347400000355
+        },
+        "single": {
+          "wall_seconds": 0.04492521804058924,
+          "cpu_seconds": 0.04410096400000185
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 8500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.045372252992819995,
+          "cpu_seconds": 0.043895596999995234
+        },
+        "ensemble": {
+          "wall_seconds": 0.09406303497962654,
+          "cpu_seconds": 0.09191022499999946
+        },
+        "server_reference": {
+          "wall_seconds": 0.07326707197353244,
+          "cpu_seconds": 0.07157110200000005
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 9000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09262213797774166,
+          "cpu_seconds": 0.09023632200000264
+        },
+        "single": {
+          "wall_seconds": 0.04365746502298862,
+          "cpu_seconds": 0.04245533899999998
+        },
+        "server_reference": {
+          "wall_seconds": 0.06871325802057981,
+          "cpu_seconds": 0.06797713200000288
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 9500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.0763794929953292,
+          "cpu_seconds": 0.07445183699999802
+        },
+        "single": {
+          "wall_seconds": 0.04570171202067286,
+          "cpu_seconds": 0.04438153400000289
+        },
+        "ensemble": {
+          "wall_seconds": 0.09692130802432075,
+          "cpu_seconds": 0.09457678399999736
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 10000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.043493445962667465,
+          "cpu_seconds": 0.042497713999999576
+        },
+        "server_reference": {
+          "wall_seconds": 0.07058282499201596,
+          "cpu_seconds": 0.06932308700000078
+        },
+        "ensemble": {
+          "wall_seconds": 0.09155426203506067,
+          "cpu_seconds": 0.0892517710000007
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 10500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09171536599751562,
+          "cpu_seconds": 0.08900512499999991
+        },
+        "server_reference": {
+          "wall_seconds": 0.0708599470090121,
+          "cpu_seconds": 0.06929227300000207
+        },
+        "single": {
+          "wall_seconds": 0.04320827702758834,
+          "cpu_seconds": 0.04267931100000055
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 11000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.0704916890244931,
+          "cpu_seconds": 0.06868005300000135
+        },
+        "ensemble": {
+          "wall_seconds": 0.09119739098241553,
+          "cpu_seconds": 0.08898661799999985
+        },
+        "single": {
+          "wall_seconds": 0.045912056986708194,
+          "cpu_seconds": 0.04481410500000038
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 11500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.0435238640056923,
+          "cpu_seconds": 0.04255152500000037
+        },
+        "ensemble": {
+          "wall_seconds": 0.09299477998865768,
+          "cpu_seconds": 0.09039425699999981
+        },
+        "server_reference": {
+          "wall_seconds": 0.08964958600699902,
+          "cpu_seconds": 0.08689913499999591
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 12000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.1613747160299681,
+          "cpu_seconds": 0.15701320600000201
+        },
+        "single": {
+          "wall_seconds": 0.04888061300152913,
+          "cpu_seconds": 0.04753894299999928
+        },
+        "server_reference": {
+          "wall_seconds": 0.08121710299747065,
+          "cpu_seconds": 0.0799014970000016
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 12500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08563618897460401,
+          "cpu_seconds": 0.08372156699999778
+        },
+        "single": {
+          "wall_seconds": 0.05136135400971398,
+          "cpu_seconds": 0.05036572099999859
+        },
+        "ensemble": {
+          "wall_seconds": 0.10381929099094123,
+          "cpu_seconds": 0.10122075599999647
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 13000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04712492402177304,
+          "cpu_seconds": 0.04604834399999902
+        },
+        "server_reference": {
+          "wall_seconds": 0.0774958049878478,
+          "cpu_seconds": 0.07554327800000493
+        },
+        "ensemble": {
+          "wall_seconds": 0.099324451002758,
+          "cpu_seconds": 0.09703692099999728
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 13500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.10332409798866138,
+          "cpu_seconds": 0.10120073800000284
+        },
+        "server_reference": {
+          "wall_seconds": 0.08173777104821056,
+          "cpu_seconds": 0.07950113700000117
+        },
+        "single": {
+          "wall_seconds": 0.04491466999752447,
+          "cpu_seconds": 0.04387877700000331
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 14000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.08715900196693838,
+          "cpu_seconds": 0.0849180910000058
+        },
+        "ensemble": {
+          "wall_seconds": 0.11133249301929027,
+          "cpu_seconds": 0.10808705000000174
+        },
+        "single": {
+          "wall_seconds": 0.04880496801342815,
+          "cpu_seconds": 0.047399261999999
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 14500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.05101255001500249,
+          "cpu_seconds": 0.04990621000000317
+        },
+        "ensemble": {
+          "wall_seconds": 0.10304377402644604,
+          "cpu_seconds": 0.10047949400000533
+        },
+        "server_reference": {
+          "wall_seconds": 0.07533640402834862,
+          "cpu_seconds": 0.07332019399999723
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 15000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09908124298090115,
+          "cpu_seconds": 0.09683388500000234
+        },
+        "single": {
+          "wall_seconds": 0.047027990978676826,
+          "cpu_seconds": 0.045806203999994466
+        },
+        "server_reference": {
+          "wall_seconds": 0.10031130496645346,
+          "cpu_seconds": 0.09833441600000015
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 15500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.10703526600264013,
+          "cpu_seconds": 0.10340363600000302
+        },
+        "single": {
+          "wall_seconds": 0.04340793297160417,
+          "cpu_seconds": 0.04226275199999918
+        },
+        "ensemble": {
+          "wall_seconds": 0.09292521397583187,
+          "cpu_seconds": 0.09037818499999872
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 16000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.04351777699775994,
+          "cpu_seconds": 0.04240948400000377
+        },
+        "server_reference": {
+          "wall_seconds": 0.08184059103950858,
+          "cpu_seconds": 0.0795679829999969
+        },
+        "ensemble": {
+          "wall_seconds": 0.09557587996823713,
+          "cpu_seconds": 0.09367636500000032
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 16500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09378528699744493,
+          "cpu_seconds": 0.09168142299999715
+        },
+        "server_reference": {
+          "wall_seconds": 0.0736734860111028,
+          "cpu_seconds": 0.07214022099999795
+        },
+        "single": {
+          "wall_seconds": 0.04697604896500707,
+          "cpu_seconds": 0.046144539000003704
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 17000,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07890942500671372,
+          "cpu_seconds": 0.07603443900000428
+        },
+        "ensemble": {
+          "wall_seconds": 0.09703340398846194,
+          "cpu_seconds": 0.09405801999999852
+        },
+        "single": {
+          "wall_seconds": 0.04495798598509282,
+          "cpu_seconds": 0.04379878999999676
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 17500,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.045058204035740346,
+          "cpu_seconds": 0.043740518999996425
+        },
+        "ensemble": {
+          "wall_seconds": 0.09729343897197396,
+          "cpu_seconds": 0.09546706299999386
+        },
+        "server_reference": {
+          "wall_seconds": 0.08366177201969549,
+          "cpu_seconds": 0.08212922999999961
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 18000,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.10136133100604638,
+          "cpu_seconds": 0.09890509099999889
+        },
+        "single": {
+          "wall_seconds": 0.04546446196036413,
+          "cpu_seconds": 0.0440628930000031
+        },
+        "server_reference": {
+          "wall_seconds": 0.07900620601139963,
+          "cpu_seconds": 0.07716722500000373
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 18500,
+      "timings": {
+        "server_reference": {
+          "wall_seconds": 0.07897323899669573,
+          "cpu_seconds": 0.07727550100000258
+        },
+        "single": {
+          "wall_seconds": 0.04823076201137155,
+          "cpu_seconds": 0.0468796270000027
+        },
+        "ensemble": {
+          "wall_seconds": 0.09644891897914931,
+          "cpu_seconds": 0.0941945949999976
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 19000,
+      "timings": {
+        "single": {
+          "wall_seconds": 0.06219385901931673,
+          "cpu_seconds": 0.06023400600000173
+        },
+        "server_reference": {
+          "wall_seconds": 0.11016675300197676,
+          "cpu_seconds": 0.10811149500000283
+        },
+        "ensemble": {
+          "wall_seconds": 0.09641980199376121,
+          "cpu_seconds": 0.09348435500000107
+        }
+      }
+    },
+    {
+      "row_group": 809,
+      "start": 19500,
+      "timings": {
+        "ensemble": {
+          "wall_seconds": 0.09280191198922694,
+          "cpu_seconds": 0.08983976700000085
+        },
+        "server_reference": {
+          "wall_seconds": 0.07120463199680671,
+          "cpu_seconds": 0.06962142899999435
+        },
+        "single": {
+          "wall_seconds": 0.043618819036055356,
+          "cpu_seconds": 0.042619139000002804
+        }
+      }
+    }
+  ],
+  "max_absolute_errors": {
+    "single": [
+      2.4020671844482422e-05,
+      1.0460615158081055e-05,
+      1.30385160446167e-05
+    ],
+    "ensemble": [
+      6.556510925292969e-06,
+      6.332993507385254e-06,
+      5.751848220825195e-06
+    ]
+  },
+  "reset_checks_passed": true,
+  "rows_per_stream": 60000,
+  "cpu_affinity": [
+    0
+  ],
+  "threads": 1,
+  "note": "FP32 ONNX, single-row inference, one shared lag-profile calculation for all four GRUs. Alternating 500-row windows on three full validation sequences, including warmup, state updates, callbacks and output collection. Excludes IO, loading and scoring. Server estimates are calibrated projections, not server measurements; timing quantiles are not confidence intervals."
+}

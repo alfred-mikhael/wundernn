@@ -1,0 +1,38 @@
+{
+  "rows": 20000,
+  "group": 1257,
+  "submission": {
+    "t0": 0.6269895124848316,
+    "t1": 0.5247214014790066,
+    "weighted_pearson": 0.5758554569819191,
+    "blocks": 1,
+    "blocks_with_scored_rows": 1,
+    "selected_rows": 5717,
+    "effective_scored_rows": 5717,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+  },
+  "compiled": {
+    "t0": 0.6270163500438014,
+    "t1": 0.5248080150423282,
+    "weighted_pearson": 0.5759121825430649,
+    "blocks": 1,
+    "blocks_with_scored_rows": 1,
+    "selected_rows": 5717,
+    "effective_scored_rows": 5717,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+  },
+  "max_absolute_error": 0.004050001502037048,
+  "rmse": 0.000325550208799541,
+  "isolated_archive_warmup_dtype_shape_finite_reset_checks": "passed",
+  "torchscript_uses_custom_operators": false
+}

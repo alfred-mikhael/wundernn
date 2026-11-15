@@ -1,0 +1,228 @@
+{
+  "checkpoints": {
+    "gru": {
+      "path": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/gru_lag_profile_long_horizon_debiased_full_training/best.pt",
+      "epoch": 17,
+      "architecture": "gru",
+      "checkpoint_metrics": {
+        "epoch": 17,
+        "train_loss": 1.2605232806466384,
+        "train_mse": 0.9390534515123782,
+        "valid_mse": 0.8001228964557004,
+        "valid_wp": 0.6749440229038599,
+        "valid_unscored_wp": 0.4674897073363029,
+        "valid_all_wp": 0.4999672950281829,
+        "valid_t0_wp": 0.6702992842072247,
+        "valid_t1_wp": 0.679588761600495,
+        "learning_rate": 0.0008960238009639803,
+        "next_learning_rate": 0.0007926922650276492,
+        "loss_alpha": 0.85
+      }
+    },
+    "film": {
+      "path": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/gru_film_smooth_loss_full_train/best.pt",
+      "epoch": 8,
+      "architecture": "gru_film",
+      "checkpoint_metrics": {
+        "epoch": 8,
+        "train_loss": 1.0934334922229627,
+        "train_mse": 0.9146889677535138,
+        "valid_mse": 0.7622305203783861,
+        "valid_wp": 0.6737104351966423,
+        "valid_unscored_wp": 0.46613389536135275,
+        "valid_all_wp": 0.4986461473432645,
+        "valid_t0_wp": 0.6696210351226658,
+        "valid_t1_wp": 0.6777998352706189,
+        "learning_rate": 0.001307487046695307,
+        "next_learning_rate": 0.0012520133894659644,
+        "loss_alpha": 0.5
+      }
+    }
+  },
+  "dataset": "datasets/valid.parquet",
+  "device": "cuda",
+  "weights": {
+    "gru": 0.5,
+    "film": 0.5
+  },
+  "blend": "Raw predictions averaged before metric clipping",
+  "panels": {
+    "scored": "need_prediction AND is_scored",
+    "unscored": "Post-warmup complement of scored rows",
+    "all": "All rows after the first 99 warm-up rows of each sequence"
+  },
+  "inference_result": {
+    "mse": 0.8001228962149368,
+    "loss": 0.8001229001369446,
+    "t0": 0.670299284492052,
+    "t1": 0.6795887618093428,
+    "weighted_pearson": 0.6749440231506973,
+    "blocks": 1873,
+    "blocks_with_scored_rows": 1873,
+    "selected_rows": 3528273,
+    "effective_scored_rows": 3528273,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows",
+    "unscored_weighted_pearson": 0.4674897074170171,
+    "all_weighted_pearson": 0.49996729513795235
+  },
+  "metrics": [
+    {
+      "model": "gru",
+      "panel": "scored",
+      "t0": 0.670299284492052,
+      "t1": 0.6795887618093428,
+      "weighted_pearson": 0.6749440231506973,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 3528273,
+      "effective_scored_rows": 3528273,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru",
+      "panel": "unscored",
+      "t0": 0.469383262282296,
+      "t1": 0.4655961525517383,
+      "weighted_pearson": 0.4674897074170171,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 33746300,
+      "effective_scored_rows": 33746300,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "gru",
+      "panel": "all",
+      "t0": 0.5000493420349463,
+      "t1": 0.4998852482409583,
+      "weighted_pearson": 0.49996729513795235,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 37274573,
+      "effective_scored_rows": 37274573,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "film",
+      "panel": "scored",
+      "t0": 0.6696210351226658,
+      "t1": 0.6777998352706189,
+      "weighted_pearson": 0.6737104351966423,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 3528273,
+      "effective_scored_rows": 3528273,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "film",
+      "panel": "unscored",
+      "t0": 0.4699607045932678,
+      "t1": 0.4623070861294377,
+      "weighted_pearson": 0.46613389536135275,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 33746300,
+      "effective_scored_rows": 33746300,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "film",
+      "panel": "all",
+      "t0": 0.5003965501711196,
+      "t1": 0.49689574451540947,
+      "weighted_pearson": 0.4986461473432645,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 37274573,
+      "effective_scored_rows": 37274573,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "blend_50_50",
+      "panel": "scored",
+      "t0": 0.6739881173777219,
+      "t1": 0.6830998600953394,
+      "weighted_pearson": 0.6785439887365307,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 3528273,
+      "effective_scored_rows": 3528273,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "blend_50_50",
+      "panel": "unscored",
+      "t0": 0.4780843824499653,
+      "t1": 0.47267632807063553,
+      "weighted_pearson": 0.4753803552603004,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 33746300,
+      "effective_scored_rows": 33746300,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    },
+    {
+      "model": "blend_50_50",
+      "panel": "all",
+      "t0": 0.5078516413218633,
+      "t1": 0.5062905317384926,
+      "weighted_pearson": 0.507071086530178,
+      "blocks": 1873,
+      "blocks_with_scored_rows": 1873,
+      "selected_rows": 37274573,
+      "effective_scored_rows": 37274573,
+      "metric_clip": [
+        -2.0,
+        2.0
+      ],
+      "metric_specification": "global_wp",
+      "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+    }
+  ]
+}

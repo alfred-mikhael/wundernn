@@ -1,0 +1,33 @@
+{
+  "cpu_affinity": [
+    0
+  ],
+  "threads": 1,
+  "sequence_seconds": [
+    4.817471383023076,
+    5.825960402959026,
+    5.919574237021152
+  ],
+  "sequence_cpu_seconds": [
+    4.6977284799999985,
+    5.707767336,
+    5.8007435009999995
+  ],
+  "median_us_per_row": 291.2980201479513,
+  "test_minutes": 191.2856998971547,
+  "test_minutes_range": [
+    158.173643742591,
+    191.2856998971547,
+    194.35935411552782
+  ],
+  "pytorch_eager_us_per_row": 1473.2754700235091,
+  "pytorch_eager_test_minutes": 967.4508919821043,
+  "max_absolute_errors": [
+    3.781914710998535e-05,
+    3.49879264831543e-05,
+    0.0002063363790512085
+  ],
+  "onnx_bytes": 2192353,
+  "onnxruntime_version": "1.31.1",
+  "note": "Prototype ONNX combined graph, direct single-row statistics, bound reusable buffers. Includes callback and output collection; excludes data IO, scoring and initialization. Local hardware only."
+}

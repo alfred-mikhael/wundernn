@@ -1,0 +1,42 @@
+{
+  "checkpoint": {
+    "path": "/home/alfred/git/python/wundernn/wnn_connectome_starterpack/experiments/mlp_ema/best.pt",
+    "epoch": 27,
+    "architecture": "mlp",
+    "checkpoint_metrics": {
+      "epoch": 27,
+      "train_loss": 1.3371142935087412,
+      "train_mse": 0.9502524725554655,
+      "valid_mse": 0.8162164669644357,
+      "valid_wp": 0.6747401396034403,
+      "valid_t0_wp": 0.6695605650466833,
+      "valid_t1_wp": 0.6799197141601973,
+      "learning_rate": 4.418404390752082e-05,
+      "next_learning_rate": 2.5447270110570814e-05
+    }
+  },
+  "dataset": "datasets/valid.parquet",
+  "loss": "weighted_clipped_mse",
+  "inference_result": {
+    "mse": 0.8162164936938197,
+    "loss": 0.8162164961525809,
+    "t0": 0.669560565213255,
+    "t1": 0.6799197148954688,
+    "weighted_pearson": 0.6747401400543619,
+    "blocks": 1873,
+    "blocks_with_scored_rows": 1873,
+    "selected_rows": 3528273,
+    "effective_scored_rows": 3528273,
+    "metric_clip": [
+      -2.0,
+      2.0
+    ],
+    "metric_specification": "global_wp",
+    "aggregation": "mean of two target-wise global clipped Weighted Pearson correlations over all masked rows"
+  },
+  "quartiles": "Per sequence and target, raw absolute targets; quantile ties stay in lower bin; empty bins excluded",
+  "mask": "need_prediction AND is_scored",
+  "averaging": "Equal sequence weight, then equal target weight",
+  "errors": "Raw predictions minus targets clipped to [-2,2]",
+  "score": "Reference weighted Pearson; clips both predictions and targets; degenerate scores are zero"
+}
