@@ -2,3 +2,5 @@ datasets/*
 __pycache__
 /submissions/
 *.npz
+/analysis/*.pt
+/analysis/profiling
