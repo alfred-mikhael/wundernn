@@ -72,6 +72,23 @@ class AlphaScheduleTests(unittest.TestCase):
         self.assertEqual((phase['start_epoch'], phase['epochs']), (6, 3))
         self.assertEqual(cosine_loss_alpha(epoch=8, **phase), 1.)
 
+    def test_changed_resume_alpha_warns_and_restarts_schedule(self):
+        checkpoint = dict(config=dict(loss='weighted_clipped_mse', loss_alpha=1.,
+                                      loss_alpha_final=0., epochs=10), epoch=3)
+        with patch('models.resume.load_resume_checkpoint',
+                   return_value=(Path('/tmp/run/last.pt'), checkpoint)):
+            with self.assertWarnsRegex(UserWarning, 'Changing --loss-alpha'):
+                args = parse_args(['--resume', '/tmp/run', '--loss-alpha', '.5'])
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                parse_args(['--resume', '/tmp/run', '--loss-alpha-final', '.2'])
+        state = dict(history=[], loss_alpha_schedule=dict(
+            initial=1., final=0., start_epoch=1, epochs=10))
+        phase = prepare_loss_schedule(args, state, 4)
+        self.assertEqual(phase, dict(initial=.5, final=0., start_epoch=4, epochs=7))
+        self.assertEqual(cosine_loss_alpha(epoch=4, **phase), .5)
+        self.assertEqual(cosine_loss_alpha(epoch=10, **phase), 0.)
+        self.assertEqual(prepare_loss_schedule(args, state, 5), phase)
+
     def test_cli_defaults_and_invalid_settings(self):
         args = parse_args([])
         self.assertEqual(args.loss_alpha, 1.)
